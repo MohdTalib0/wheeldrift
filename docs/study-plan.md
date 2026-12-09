@@ -24,7 +24,7 @@ This would be the first measurement of capability drift across consecutive **PyP
 - **Per rule and per group:** the share of release pairs flagged.
 - **False-alarm rate:** the share of normal release pairs with any finding at or above `high`.
 - **Catch rate:** the share of malicious releases with at least one finding at or above `high`.
-- **Baselines** (from RogueOne, npm):
+- **Baselines** (from [RogueOne](https://doi.org/10.1145/3597503.3639199), npm, Tables 1–3):
   - Maloss-SDIFF flags 0.6–2.7% of normal updates and catches 12–14% of rogue ones.
   - RogueOne flags about 5% of normal updates and catches about 76% of rogue ones.
 

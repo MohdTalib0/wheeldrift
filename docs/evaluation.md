@@ -21,7 +21,7 @@ The 2 high pairs:
 
 Both are real capability changes, and both are benign.
 
-For comparison, RogueOne's npm benign false-positive rate is about 5%, and Maloss-SDIFF's is 0.6–2.7%. Those are different ecosystems and different definitions, so this is context, not a head-to-head comparison.
+For comparison, [RogueOne](https://doi.org/10.1145/3597503.3639199) (ICSE 2024) flags 5.2% of benign npm updates on its multi-version dataset and 5% on its single-update dataset (Tables 1 and 2). In the same tables, the differential mode of MalOSS (Maloss-SDIFF) flags 0.6% and 2.7%, but catches 14% and 12% of rogue updates. Those are a different ecosystem and different definitions, so this is context, not a head-to-head comparison.
 
 ## False-alarm causes found and fixed during this run
 
