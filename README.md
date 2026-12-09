@@ -95,6 +95,8 @@ Each changed `.py` file is parsed with Ruff's parser; nothing is executed. The t
 
 Base64, zlib and gzip literals are decoded recursively, and any Python found inside them is analysed too.
 
+"Code that runs on import" means module-level code, plus the bodies of module-level functions that module-level code calls, directly, through other functions, or as a `threading.Thread`, `Timer`, `multiprocessing.Process` or `atexit` target. Code under `if __name__ == "__main__":` is not counted.
+
 | Rule | Severity |
 |---|---|
 | `code.import-time.decode-exec` (e.g. `exec(b64decode(...))` on import) | critical |
@@ -128,7 +130,8 @@ This only helps packages that already attest: about 35–43% of release pairs in
 | `startup-hook.pth-import` | critical | A `.pth` file with an `import` line that wasn't there before (runs at every Python start) |
 | `startup-hook.start-file` | critical | A new or changed PEP 829 `.start` file (Python 3.15+) |
 | `startup-hook.customize` | critical | A new `sitecustomize` or `usercustomize` |
-| `native-code.new` | high | New `.so`, `.pyd`, `.dylib` or `.dll` files |
+| `native-code.new` | high | New native code: `.so`, `.pyd`, `.dylib`, `.dll`, `.exe`, or any file with an ELF, Mach-O or PE header |
+| `native-code.disguised` | critical | Native code under an extension that claims source, text or media (e.g. a DLL named `_build.py`) |
 | `bytecode.new` | high | New `.pyc` or `.pyo` files |
 | `opaque-data.new` | high | New non-Python files containing pickle, compressed or high-entropy data |
 | `record.mismatch` | high | Files missing from RECORD, or with the wrong hash |
@@ -151,7 +154,9 @@ The rules are tuned on one set of benign release pairs, then frozen before being
 | Held-out: ranks 501–1,000 | 1,282 | 0.31% | about 1.1% |
 | Fresh: ranks 1,001–1,500 | 1,339 | 0.67% | 0.82% |
 
-Every high finding reviewed so far was a real change in what the package does or who publishes it. Malicious-release recall is still being measured. Method, per-finding review and threats to validity are in [docs/evaluation.md](docs/evaluation.md), and the study design is in [docs/study-plan.md](docs/study-plan.md).
+Every high finding reviewed so far was a real change in what the package does or who publishes it.
+
+**Known-malicious releases** (Experiment 4, Datadog malware dataset, analysed statically in a disposable VM): on 27 hijacked releases of legitimate packages, such as litellm, telnyx, mistralai and ultralytics, each compared with its last good version, the frozen v0.2.1 rules failed the default gate on **18 (67%)**. The rules after that experiment (ruleset 2026.12.2) fail it on 25 (93%) with no new benign false alarms. That second figure was tuned on the same samples. Without a baseline (`inspect` on 2,467 new malicious packages), critical findings catch 12.8% at a 0.3% benign rate. Most new-package malware attacks through `setup.py`, which wheel installs never run. Method, per-finding review and threats to validity are in [docs/evaluation.md](docs/evaluation.md), and the study design is in [docs/study-plan.md](docs/study-plan.md).
 
 ## Citing
 

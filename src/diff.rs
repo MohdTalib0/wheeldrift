@@ -68,7 +68,7 @@ pub struct WheelSummary {
     pub total_size: u64,
 }
 
-pub const RULESET_VERSION: &str = "2026.12.1";
+pub const RULESET_VERSION: &str = "2026.12.2";
 
 fn summary(w: &Wheel) -> WheelSummary {
     WheelSummary {
@@ -236,6 +236,15 @@ fn entry_findings(
                 "startup-hook.customize",
                 p,
                 "new sitecustomize/usercustomize runs at every Python start".into(),
+            );
+        }
+        Kind::DisguisedNative { format, ext } if old_kind != Some(kind) => {
+            push(
+                out,
+                Severity::Critical,
+                "native-code.disguised",
+                p,
+                format!("{format} native code in a {ext} file"),
             );
         }
         Kind::NativeCode if old_kind.is_none() => {
@@ -459,13 +468,20 @@ fn code_findings(old: Option<&Wheel>, new: &Wheel, out: &mut Vec<Finding>) {
             && (gained_import_time.contains(&Cap::Network)
                 || gained_import_time.contains(&Cap::CredentialPath))
         {
+            // Same test-module cap as the individual capabilities above.
+            let (sev, note) = if is_test_file(&e.install_path) {
+                (Severity::Low, " (test module, not imported by normal use)")
+            } else {
+                (Severity::Critical, "")
+            };
             push(
                 out,
-                Severity::Critical,
+                sev,
                 "code.import-time.secrets-and-network",
                 &e.archive_path,
-                "code that runs on import now reads secrets or environment and uses the network"
-                    .into(),
+                format!(
+                    "code that runs on import now reads secrets or environment and uses the network{note}"
+                ),
             );
         }
     }

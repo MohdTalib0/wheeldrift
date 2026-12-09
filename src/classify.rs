@@ -13,8 +13,11 @@ pub enum Kind {
     StartFile { entry_points: Vec<String> },
     /// `sitecustomize` / `usercustomize` module or package at the site-packages root.
     Customize,
-    /// Compiled native code (.so, .pyd, .dylib, .dll).
+    /// Compiled native code (.so, .pyd, .dylib, .dll, .exe, or an ELF/Mach-O/PE header).
     NativeCode,
+    /// A native executable or library under an extension that claims something else
+    /// (e.g. a Windows DLL named `_build.py`).
+    DisguisedNative { format: String, ext: String },
     /// Shipped Python bytecode (.pyc, .pyo).
     Bytecode,
     /// Non-Python file whose content looks executable or packed (pickle, compressed, high entropy).
@@ -29,7 +32,43 @@ pub enum Kind {
     Other,
 }
 
-const NATIVE_EXTS: &[&str] = &[".so", ".pyd", ".dylib", ".dll"];
+const NATIVE_EXTS: &[&str] = &[".so", ".pyd", ".dylib", ".dll", ".exe"];
+/// Extensions that claim reviewable source, text or media; native code under one of these
+/// is disguised.
+const CLAIMS_NOT_NATIVE: &[&str] = &[
+    ".py", ".pyw", ".pyi", ".pth", ".txt", ".md", ".rst", ".json", ".toml", ".cfg", ".ini",
+    ".yaml", ".yml", ".csv", ".xml", ".html", ".css", ".js", ".png", ".jpg", ".jpeg", ".gif",
+    ".svg", ".ico", ".typed",
+];
+
+/// Executable formats recognised by header: ELF, Mach-O (thin and fat) and PE.
+pub fn native_magic(head: &[u8]) -> Option<&'static str> {
+    if head.starts_with(b"\x7fELF") {
+        return Some("ELF");
+    }
+    if head.len() >= 4 {
+        match &head[..4] {
+            [0xfe, 0xed, 0xfa, 0xce | 0xcf] | [0xce | 0xcf, 0xfa, 0xed, 0xfe] => {
+                return Some("Mach-O")
+            }
+            // Also the Java class magic; a fat binary has a small architecture count next.
+            [0xca, 0xfe, 0xba, 0xbe] if head.len() >= 8 => {
+                let n = u32::from_be_bytes([head[4], head[5], head[6], head[7]]);
+                if (1..30).contains(&n) {
+                    return Some("Mach-O");
+                }
+            }
+            _ => {}
+        }
+    }
+    if head.starts_with(b"MZ") && head.len() >= 0x40 {
+        let off = u32::from_le_bytes([head[0x3c], head[0x3d], head[0x3e], head[0x3f]]) as usize;
+        if head.len() >= off + 4 && &head[off..off + 4] == b"PE\0\0" {
+            return Some("PE");
+        }
+    }
+    None
+}
 const PLAIN_TEXT_EXTS: &[&str] = &[
     ".txt", ".md", ".rst", ".json", ".toml", ".cfg", ".ini", ".yaml", ".yml", ".html", ".css",
     ".js", ".csv", ".typed", ".pyi", ".xml", ".svg", ".sh", ".bat", ".in", ".lock",
@@ -160,6 +199,15 @@ pub fn classify(e: &Entry) -> Kind {
             return Kind::Customize;
         }
     }
+    if let Some(format) = native_magic(&e.head) {
+        if CLAIMS_NOT_NATIVE.contains(&ext.as_str()) {
+            return Kind::DisguisedNative {
+                format: format.to_string(),
+                ext,
+            };
+        }
+        return Kind::NativeCode;
+    }
     if is_native(path) {
         return Kind::NativeCode;
     }
@@ -203,6 +251,26 @@ mod tests {
             Some("zlib data")
         );
         assert_eq!(sniff_opaque(b"hello world"), None);
+    }
+
+    #[test]
+    fn native_headers() {
+        assert_eq!(native_magic(b"\x7fELF\x02\x01\x01"), Some("ELF"));
+        assert_eq!(
+            native_magic(&[0xcf, 0xfa, 0xed, 0xfe, 7, 0, 0, 1]),
+            Some("Mach-O")
+        );
+        assert_eq!(
+            native_magic(&[0xca, 0xfe, 0xba, 0xbe, 0, 0, 0, 2]),
+            Some("Mach-O")
+        );
+        assert_eq!(native_magic(&[0xca, 0xfe, 0xba, 0xbe, 0, 0, 0, 61]), None); // Java class
+        let mut pe = vec![0u8; 0x90];
+        pe[..2].copy_from_slice(b"MZ");
+        pe[0x3c] = 0x80;
+        pe[0x80..0x84].copy_from_slice(b"PE\0\0");
+        assert_eq!(native_magic(&pe), Some("PE"));
+        assert_eq!(native_magic(b"MZ is a text file that happens to start like this, padded out well past sixty four bytes."), None);
     }
 
     #[test]

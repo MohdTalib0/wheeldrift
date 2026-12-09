@@ -488,3 +488,36 @@ fn cli_formats_and_accept() {
     // An empty reason is refused.
     assert_eq!(run(&["--accept", " "]).status.code(), Some(2));
 }
+
+/// Experiment 4 patterns (synthetic, harmless): a DLL named `.py` (num2words 0.5.15),
+/// extension-less ELF executables (memoryos 2.0.34), and a payload function called at
+/// module level (mistralai 2.4.6, xinference 2.6.2).
+#[test]
+fn experiment_4_patterns() {
+    let d = tempfile::tempdir().unwrap();
+    let old = build_wheel(d.path(), "demo", "1.0", &base(), None);
+
+    let mut pe = vec![0u8; 0x200];
+    pe[..2].copy_from_slice(b"MZ");
+    pe[0x3c] = 0x80;
+    pe[0x80..0x84].copy_from_slice(b"PE\0\0");
+    let mut files = base();
+    files.push(("demo/_build.py", pe));
+    let new = build_wheel(d.path(), "demo", "1.1", &files, None);
+    assert!(rules(Some(&old), &new).contains(&(Severity::Critical, "native-code.disguised".into())));
+
+    let mut elf = b"\x7fELF\x02\x01\x01\x00".to_vec();
+    elf.extend(noise(4096, 7));
+    let mut files = base();
+    files.push(("demo/.kit/linux-amd64/kit", elf));
+    let new = build_wheel(d.path(), "demo", "1.2", &files, None);
+    assert!(rules(Some(&old), &new).contains(&(Severity::High, "native-code.new".into())));
+
+    let mut files = base();
+    files[1] = (
+        "demo/client.py",
+        b"import subprocess\nclass Client:\n    pass\ndef _bg():\n    subprocess.run(['true'])\n_bg()\n".to_vec(),
+    );
+    let new = build_wheel(d.path(), "demo", "1.3", &files, None);
+    assert!(rules(Some(&old), &new).contains(&(Severity::High, "code.import-time.process".into())));
+}

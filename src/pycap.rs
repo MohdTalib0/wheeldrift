@@ -5,7 +5,7 @@
 //! recognised as `base64.b64decode`. Each capability records its scope: code that runs at import
 //! time (module or class body) is far more interesting than code inside a function.
 
-use std::collections::{BTreeSet, HashMap};
+use std::collections::{BTreeSet, HashMap, HashSet};
 
 use ruff_python_ast::visitor::{walk_expr, walk_stmt, Visitor};
 use ruff_python_ast::{Expr, PySourceType, Stmt};
@@ -176,6 +176,15 @@ const DESERIALIZE: &[&str] = &[
 ];
 const FFI: &[&str] = &["ctypes.", "_ctypes.", "cffi.FFI"];
 const ENV: &[&str] = &["os.environ", "os.getenv", "os.environb", "os.putenv"];
+/// Builtins that resolve without an import.
+const BUILTINS: &[&str] = &[
+    "exec",
+    "eval",
+    "compile",
+    "__import__",
+    "getattr",
+    "breakpoint",
+];
 const CREDENTIAL_PATTERNS: &[&str] = &[
     ".aws/credentials",
     ".ssh/id_",
@@ -256,6 +265,10 @@ fn is_ip_url(s: &str) -> bool {
 struct Collector<'s> {
     src: &'s str,
     aliases: HashMap<String, String>,
+    /// Module-level functions that run on import (see `import_time_functions`).
+    import_fns: HashSet<String>,
+    /// Nesting inside function and class bodies.
+    nest: u32,
     deferred: u32,
     hits: Vec<Hit>,
     /// Nesting depth of decoded payloads being analysed.
@@ -357,13 +370,14 @@ impl<'s> Collector<'s> {
     fn resolve(&self, e: &Expr) -> Option<String> {
         match e {
             Expr::Name(n) => {
+                // Only names bound by an import, or builtins, can be modules or library
+                // functions; anything else is a local (`requests = {}` is not the library).
                 let id = n.id.as_str();
-                Some(
-                    self.aliases
-                        .get(id)
-                        .cloned()
-                        .unwrap_or_else(|| id.to_string()),
-                )
+                match self.aliases.get(id) {
+                    Some(full) => Some(full.clone()),
+                    None if BUILTINS.contains(&id) => Some(id.to_string()),
+                    None => None,
+                }
             }
             Expr::Attribute(a) => {
                 let base = self.resolve(&a.value)?;
@@ -372,6 +386,12 @@ impl<'s> Collector<'s> {
             Expr::Call(c) => {
                 // __import__("subprocess") / importlib.import_module("subprocess")
                 let f = self.resolve(&c.func)?;
+                // getattr(ctypes, "CDLL") is ctypes.CDLL spelled to dodge name matching.
+                if f == "getattr" || f == "builtins.getattr" {
+                    if let [obj, Expr::StringLiteral(attr), ..] = &c.arguments.args[..] {
+                        return Some(format!("{}.{}", self.resolve(obj)?, attr.value.to_str()));
+                    }
+                }
                 if f == "__import__" || f == "importlib.import_module" {
                     if let Some(Expr::StringLiteral(s)) = c.arguments.args.first() {
                         return Some(s.value.to_str().to_string());
@@ -457,15 +477,30 @@ impl<'a> Visitor<'a> for Collector<'_> {
     fn visit_stmt(&mut self, stmt: &'a Stmt) {
         match stmt {
             Stmt::FunctionDef(f) => {
-                // Decorators and defaults run at import time; the body does not.
+                // Decorators and defaults run at import time; the body does not, unless
+                // module-level code calls the function.
                 for d in &f.decorator_list {
                     self.visit_expr(&d.expression);
                 }
-                self.deferred += 1;
+                let runs_on_import = self.nest == 0
+                    && self.deferred == 0
+                    && self.import_fns.contains(f.name.as_str());
+                if !runs_on_import {
+                    self.deferred += 1;
+                }
+                self.nest += 1;
                 for s in &f.body {
                     self.visit_stmt(s);
                 }
-                self.deferred -= 1;
+                self.nest -= 1;
+                if !runs_on_import {
+                    self.deferred -= 1;
+                }
+            }
+            Stmt::ClassDef(_) => {
+                self.nest += 1;
+                walk_stmt(self, stmt);
+                self.nest -= 1;
             }
             Stmt::If(i) if is_main_guard(&i.test) => {
                 self.deferred += 1;
@@ -590,6 +625,118 @@ impl<'a> Visitor<'a> for Imports {
     }
 }
 
+/// Calls that make a function argument run now or in the background.
+const RUNNERS: &[&str] = &[
+    "threading.Thread",
+    "threading.Timer",
+    "multiprocessing.Process",
+    "atexit.register",
+    "_thread.start_new_thread",
+];
+
+fn dotted(e: &Expr, aliases: &HashMap<String, String>) -> Option<String> {
+    match e {
+        Expr::Name(n) => Some(
+            aliases
+                .get(n.id.as_str())
+                .cloned()
+                .unwrap_or_else(|| n.id.to_string()),
+        ),
+        Expr::Attribute(a) => Some(format!(
+            "{}.{}",
+            dotted(&a.value, aliases)?,
+            a.attr.as_str()
+        )),
+        _ => None,
+    }
+}
+
+/// Finds which module-level functions code reachable at import time calls.
+struct CallScan<'a, 'm> {
+    tops: &'m HashSet<&'a str>,
+    aliases: &'m HashMap<String, String>,
+    found: Vec<String>,
+}
+
+impl<'a> CallScan<'a, '_> {
+    fn note(&mut self, e: &Expr) {
+        if let Expr::Name(n) = e {
+            if self.tops.contains(n.id.as_str()) {
+                self.found.push(n.id.to_string());
+            }
+        }
+    }
+}
+
+impl<'a, 'b> Visitor<'b> for CallScan<'a, '_> {
+    fn visit_stmt(&mut self, stmt: &'b Stmt) {
+        match stmt {
+            Stmt::FunctionDef(f) => {
+                for d in &f.decorator_list {
+                    self.visit_expr(&d.expression);
+                }
+            }
+            Stmt::If(i) if is_main_guard(&i.test) => {}
+            _ => walk_stmt(self, stmt),
+        }
+    }
+
+    fn visit_expr(&mut self, e: &'b Expr) {
+        match e {
+            Expr::Lambda(_) => return,
+            Expr::Call(c) => {
+                self.note(&c.func);
+                if dotted(&c.func, self.aliases).is_some_and(|n| RUNNERS.contains(&n.as_str())) {
+                    for a in &c.arguments.args {
+                        self.note(a);
+                    }
+                    for k in &c.arguments.keywords {
+                        self.note(&k.value);
+                    }
+                }
+            }
+            _ => {}
+        }
+        walk_expr(self, e);
+    }
+}
+
+/// Module-level functions that run when the module is imported: called (directly, or as a
+/// thread/timer/atexit target) from module-level code or from another such function.
+/// `def _install(): ...` followed by `_install()` runs on import even though its body is
+/// inside a function.
+fn import_time_functions(body: &[Stmt], aliases: &HashMap<String, String>) -> HashSet<String> {
+    let defs: HashMap<&str, &ruff_python_ast::StmtFunctionDef> = body
+        .iter()
+        .filter_map(|s| match s {
+            Stmt::FunctionDef(f) => Some((f.name.as_str(), f)),
+            _ => None,
+        })
+        .collect();
+    let tops: HashSet<&str> = defs.keys().copied().collect();
+    let scan = |stmts: &[Stmt]| {
+        let mut c = CallScan {
+            tops: &tops,
+            aliases,
+            found: Vec::new(),
+        };
+        for s in stmts {
+            c.visit_stmt(s);
+        }
+        c.found
+    };
+    let mut marked = HashSet::new();
+    let mut queue = scan(body);
+    while let Some(name) = queue.pop() {
+        if marked.insert(name.clone()) {
+            if let Some(f) = defs.get(name.as_str()) {
+                queue.extend(scan(&f.body));
+            }
+        }
+    }
+    marked
+}
+
 pub fn extract(source: &str) -> FileCaps {
     extract_depth(source, 0)
 }
@@ -603,9 +750,12 @@ fn extract_depth(source: &str, depth: u32) -> FileCaps {
     for s in &module.body {
         imports.visit_stmt(s);
     }
+    let import_fns = import_time_functions(&module.body, &imports.aliases);
     let mut c = Collector {
         src: source,
         aliases: imports.aliases,
+        import_fns,
+        nest: 0,
         deferred: 0,
         hits: Vec::new(),
         depth,
@@ -625,6 +775,39 @@ mod tests {
 
     fn caps(src: &str) -> BTreeSet<(Cap, Scope)> {
         extract(src).set()
+    }
+
+    #[test]
+    fn functions_called_at_module_level_run_on_import() {
+        // Called directly, transitively, and as a thread target.
+        let s = caps("import os\ndef _install():\n    os.system('x')\n_install()\n");
+        assert!(s.contains(&(Cap::Process, Scope::ImportTime)));
+        let s = caps("import os\ndef a():\n    b()\ndef b():\n    os.system('x')\na()\n");
+        assert!(s.contains(&(Cap::Process, Scope::ImportTime)));
+        let s = caps("import os, threading\ndef bg():\n    os.system('x')\nthreading.Thread(target=bg, daemon=True).start()\n");
+        assert!(s.contains(&(Cap::Process, Scope::ImportTime)));
+        // Not called, only called under the main guard, or a method of the same name.
+        let s =
+            caps("import os\ndef f():\n    os.system('x')\nif __name__ == '__main__':\n    f()\n");
+        assert_eq!(s, [(Cap::Process, Scope::Deferred)].into_iter().collect());
+        let s = caps("import os\nclass C:\n    def f(self):\n        os.system('x')\ndef f():\n    pass\nf()\n");
+        assert_eq!(s, [(Cap::Process, Scope::Deferred)].into_iter().collect());
+    }
+
+    #[test]
+    fn unimported_names_are_not_modules() {
+        let s = caps("def f():\n    requests = {}\n    return requests.values()\nf()\n");
+        assert!(s.is_empty(), "{s:?}");
+        let s = caps("import requests\nrequests.get('https://example.com')\n");
+        assert!(s.contains(&(Cap::Network, Scope::ImportTime)));
+        let s = caps("exec(user_input)\n");
+        assert!(s.contains(&(Cap::DynamicExec, Scope::ImportTime)));
+    }
+
+    #[test]
+    fn getattr_with_constant_resolves() {
+        let s = caps("import ctypes as ct\nlib = getattr(ct, 'CDLL')('x.dll')\n");
+        assert!(s.contains(&(Cap::NativeFfi, Scope::ImportTime)));
     }
 
     #[test]

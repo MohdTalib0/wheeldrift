@@ -187,3 +187,121 @@ The rate after the fixes (0.52%) was measured on the set the fixes came from, so
 | Fresh 1,001–1,500 | 0.67% | 0.82% |
 
 Every high finding reviewed so far reflects a real change in what the package does or who publishes it. The noise is benign change, not misparsing. The exceptions are the bugs listed above, now fixed.
+
+
+# Experiment 4: known-malicious releases (9 Dec 2026)
+
+**Question:** how many real malicious PyPI releases does wheeldrift flag, and what does it miss?
+
+## Data and method
+
+- **Source:** the Datadog malicious-software-packages dataset (Apache-2.0, cloned 9 Dec 2026), the largest public set of PyPI malware *samples* (OSV/OpenSSF reports carry no files). Every sample was triaged by Datadog analysts; most were first found by GuardDog, so the set inherits GuardDog's selection bias.
+- **Group B, hijacked legitimate packages** (`compromised_lib`): 29 samples, 17 packages (litellm, telnyx, mistralai, ultralytics, lightning, xinference, durabletask and others). Each is compared with the latest earlier release that the dataset does not list as malicious, downloaded from PyPI (hash-checked). This is wheeldrift's intended use.
+- **Group A, malicious-intent packages:** 2,503 samples (1,816 packages). There is no good earlier release, so each is run through `inspect`, which reports capabilities in absolute terms.
+- **Group C, DevGating (2026):** not measurable. None of these packages is in the Datadog dataset or in pypi_malregistry; they were removed from PyPI before being archived. They remain covered only by synthetic fixtures.
+- **Isolation:** samples were fetched, extracted and analysed only inside a disposable Lima VM (no host folders mounted, no port forwarding, no agent forwarding). Nothing was installed, imported or executed. Benign baseline files were downloaded on the host and copied in; only result JSON came out. The VM was deleted afterwards. Harness: [`scripts/malicious_eval.py`](../scripts/malicious_eval.py).
+
+### Reconstructing wheels from the dataset
+
+The dataset stores unpacked file trees, not the original archives. Wheels were rebuilt from the trees with two corrections for artefacts of the dataset's extraction, found while checking early results:
+
+1. **Doubled paths.** Every file `X` is stored as a directory `X/` holding a copy at `X/X` (e.g. `tests/conftest.py/tests/conftest.py`). These are mapped back to `X`.
+2. **An added file.** Each sample includes the dataset's own `package_info-<name>-<version>.json` at the root. It is dropped.
+
+Before the corrections, `record.mismatch` fired on almost every sample, which would have inflated the result. 26 samples are unpacked wheels. litellm 1.82.7 is an unpacked sdist, and xinference 2.6.1 and 2.6.2 are bare source trees. Those three are turned into wheel-shaped archives, and so is the baseline release's sdist, using the same transform on both sides so that packaging differences do not appear as findings.
+
+## Group B results: hijacked releases against their last good version
+
+27 of the 29 samples have a usable baseline. embiggen has no earlier pure-Python wheel, and nhmpy has been removed from PyPI. Both are excluded from the rates below.
+
+| | Failed the default gate (high or above) | Critical | Medium or above | No finding |
+|---|---|---|---|---|
+| **v0.2.1, frozen** | **18 / 27 (67%)** | 9 | 25 / 27 (93%) | 2 |
+| Fixed rules (ruleset 2026.12.2) | 25 / 27 (93%) | 14 | 25 / 27 (93%) | 2 |
+
+By package, v0.2.1 caught 11 of 15 in at least one malicious version and the fixed rules caught 15 of 15. Every remaining miss is ultralytics 8.3.41 and 8.3.42.
+
+**The frozen result is the honest headline.** The fixes were developed on these samples, so the fixed-rule figure is optimistic; it is checked on unseen data below.
+
+| Package | Version | Sample layout | Baseline | v0.2.1 (frozen) | fixed rules | What was missed (frozen) |
+|---|---|---|---|---|---|---|
+| durabletask | 1.4.1 | wheel | 1.4.0 | high | high |  |
+| durabletask | 1.4.2 | wheel | 1.4.0 | high | high |  |
+| durabletask | 1.4.3 | wheel | 1.4.0 | high | high |  |
+| elementary-data | 0.23.3 | wheel | 0.23.2 | critical | critical |  |
+| embiggen | 0.11.97 | wheel | none | – | – |  |
+| gpsea | 0.9.14 | wheel | 0.9.13 | critical | critical |  |
+| guardrails-ai | 0.10.1 | wheel | 0.10.0 | high | high |  |
+| lightning | 2.6.2 | wheel | 2.6.1 | medium | high | new JS payload, run by a new `start.py` called at import |
+| lightning | 2.6.3 | wheel | 2.6.1 | medium | high | new JS payload, run by a new `start.py` called at import |
+| litellm | 1.82.7 | sdist | 1.82.6 | critical | critical |  |
+| litellm | 1.82.8 | wheel | 1.82.6 | critical | critical |  |
+| memoryos | 2.0.34 | wheel | 2.0.33 | medium | high | new extension-less ELF/Mach-O/PE executables |
+| mflux-streamlit | 0.0.3 | wheel | 0.0.2 | critical | critical |  |
+| mflux-streamlit | 0.0.4 | wheel | 0.0.2 | critical | critical |  |
+| mistralai | 2.4.6 | wheel | 2.4.5 | medium | high | download-and-run in a function called at module level |
+| nhmpy | 2.4.7 | wheel | none | – | – |  |
+| num2words | 0.5.15 | wheel | 0.5.14 | medium | critical | Windows DLL named `_build.py`, loaded via `getattr(ctypes, "CDLL")` |
+| num2words | 0.5.16 | wheel | 0.5.14 | medium | critical | Windows DLL named `_build.py`, loaded via `getattr(ctypes, "CDLL")` |
+| ppkt2synergy | 0.1.1 | wheel | 0.1.0 | critical | critical |  |
+| pyphetools | 0.9.120 | wheel | 0.9.119 | critical | critical |  |
+| telnyx | 4.87.1 | wheel | 4.87.0 | high | high |  |
+| telnyx | 4.87.2 | wheel | 4.87.0 | high | critical |  |
+| ultralytics | 8.3.41 | wheel | 8.3.40 | – | – | edits existing code; no capability the package lacked |
+| ultralytics | 8.3.42 | wheel | 8.3.40 | – | – | edits existing code; no capability the package lacked |
+| ultralytics | 8.3.45 | wheel | 8.3.44 | high | high |  |
+| ultralytics | 8.3.46 | wheel | 8.3.44 | high | high |  |
+| xinference | 2.6.0 | wheel | 2.5.0 | critical | critical |  |
+| xinference | 2.6.1 | tree | 2.5.0 | high | critical |  |
+| xinference | 2.6.2 | tree | 2.5.0 | medium | critical | encoded payload in a function called at module level |
+
+### Why nine samples fell below the gate under the frozen rules
+
+Seven were flagged only at medium, and two had no finding. The seven reveal four general gaps, each fixed in ruleset 2026.12.2:
+
+1. **A payload function called at module level** (mistralai 2.4.6, xinference 2.6.2, lightning). `def _run(): ...` followed by `_run()` runs on import, but the function body was scored as deferred (medium). Functions called from module-level code, directly, transitively, or as a `threading.Thread`, `Timer`, `multiprocessing.Process` or `atexit` target, are now import-time.
+2. **Native code without a native extension** (memoryos 2.0.34 shipped ELF, Mach-O and PE executables with no extension or `.exe`). Native code is now recognised by its ELF, Mach-O or PE header as well as by extension.
+3. **Native code disguised as source** (num2words 0.5.15 and 0.5.16: a Windows DLL named `_build.py`). Native code under an extension that claims source, text or media is now reported as `native-code.disguised` (critical).
+4. **`getattr(ctypes, "CDLL")`**, used by num2words to avoid the name `ctypes.CDLL`, now resolves like the attribute access.
+
+A fifth fix came from the benign check: names not bound by an import (a local `requests = {}`) are no longer treated as modules.
+
+**The remaining miss, ultralytics 8.3.41 and 8.3.42, is a real limit of capability diffing.** The attack (a cryptominer added through the project's build pipeline) edited code paths that already used subprocess and network calls. Nothing the package could do was new. Catching it needs a semantic code diff or source-to-wheel comparison (roadmap Phase 3). Provenance would not help either, because the release came from the project's own pipeline.
+
+Other things seen in the data:
+
+- **RECORD tampering is real.** In gpsea, mflux-streamlit, ppkt2synergy and pyphetools, the malicious wheel carries the *previous* version's dist-info, with a RECORD that does not match. xinference 2.6.0 changed code files without updating RECORD.
+- **Provenance could not be assessed.** PyPI has removed the malicious files, so the Integrity API has nothing to return for them.
+
+## Checks on data the fixes were not tuned on
+
+**Benign release pairs** (same three sets as Experiments 0–3; content rules):
+
+| Set | Pairs | v0.2.1 high+ | Fixed high+ | Fixed critical |
+|---|---|---|---|---|
+| Top 500 | 1,431 | 3 (0.21%) | 3 (0.21%) | 0 |
+| Ranks 501–1,000 | 1,282 | 3 (0.23%) | 3 (0.23%) | 0 |
+| Ranks 1,001–1,500 | 1,339 | 5 (0.37%) | 5 (0.37%) | 0 |
+
+The fixes added no high or critical finding on any benign set. Two notes:
+- The v0.2.1 figures are lower than those in Experiments 1 and 3 because v0.2.1 already includes fixes made on those sets. The frozen held-out figures of 0.31% and 0.67% remain the ones to quote.
+- One extra benign high appeared during development (a local variable named `requests`), and it led to fix 5 above. That fix was made on the held-out set.
+
+**Group A, new malicious packages, `inspect` only** (2,467 analysed; 36 samples had no recognisable package layout):
+
+| | Critical | High or above |
+|---|---|---|
+| Malicious-intent, v0.2.1 | 216 (8.8%) | 1,306 (52.9%) |
+| Malicious-intent, fixed rules | 316 (12.8%) | 1,428 (57.9%) |
+| Malicious-intent wheels only (378), fixed | 49 (13%) | 202 (53%) |
+| Benign newest wheels, ranks 501–1,500 (894), fixed | 3 (0.3%) | 202 (22.6%) |
+
+Without a baseline, `high` separates malicious from benign packages poorly, because import-time network and process use is common in ordinary packages. `critical` is specific (0.3% of benign wheels), but it catches only about one new malicious package in eight. 2,089 of the 2,503 samples (83%) are sdists whose attack lives in `setup.py` install hooks (`cmdclass`). A wheel install never runs those, and wheeldrift does not analyse them. wheeldrift is a release-diff tool. Malware published as a new package is better caught by registry scanners and install-time tools, and these figures are reported to make that limit explicit.
+
+## Threats to validity
+
+- **Reconstructed archives.** Wheels were rebuilt from unpacked trees. File contents and paths are preserved, but zip-level details are not; wheeldrift does not use them.
+- **Small group B.** 27 samples from 15 packages, with several versions of the same attack, so per-sample rates over-weight repeated campaigns. Per-package figures are given alongside.
+- **Fixes tuned on group B.** Only the frozen v0.2.1 figure is unbiased for group B.
+- **Test-file cap.** Findings in test modules (`test_*.py`, `conftest.py`) are capped at low. An attacker could name a payload `test_x.py` and import it.
+- **Dataset bias.** Most samples were found by one ruleset (GuardDog), so attacks it misses are under-represented.

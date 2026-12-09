@@ -2,6 +2,18 @@
 
 Release dates refer to tags. Versions before a tag are development milestones.
 
+## Unreleased
+
+Ruleset 2026.12.2, from Experiment 4 (known-malicious releases):
+
+- Functions called from module-level code (directly, transitively, or as a thread, timer, process or `atexit` target) are analysed as import-time code.
+- Native code is recognised by its ELF, Mach-O or PE header, not only by extension; `.exe` counts as native.
+- New rule `native-code.disguised` (critical): native code under an extension that claims source, text or media.
+- `getattr(module, "name")` resolves like `module.name`.
+- Names not bound by an import are no longer treated as modules (fixes a false `network` finding for a local variable called `requests`).
+- `code.import-time.secrets-and-network` in test modules is capped at low, like the other code rules.
+- `scripts/malicious_eval.py`: the Experiment 4 harness.
+
 ## 0.2.1 (2026-12-09)
 
 GitHub Action fixes; the CLI is unchanged apart from the version.
