@@ -305,3 +305,59 @@ Without a baseline, `high` separates malicious from benign packages poorly, beca
 - **Fixes tuned on group B.** Only the frozen v0.2.1 figure is unbiased for group B.
 - **Test-file cap.** Findings in test modules (`test_*.py`, `conftest.py`) are capped at low. An attacker could name a payload `test_x.py` and import it.
 - **Dataset bias.** Most samples were found by one ruleset (GuardDog), so attacks it misses are under-represented.
+
+# Experiment 5: unseen hijacks and a comparison with GuardDog and chaincanary (9 Dec 2026)
+
+**Questions:** do the ruleset 2026.12.2 fixes hold on hijacks they were not tuned on? How do two other open-source tools do on the same data?
+
+## Method
+
+- **Frozen rules.** Ruleset 2026.12.2 was tagged `freeze-2026.12.2` (commit `fb94cb4`) before any new sample was fetched.
+- **Unseen hijacks.** These are releases of legitimate packages, confirmed as hijacks by an independent advisory (OSV `MAL-` entries, or vendor reports of the June 2026 Hades wave), whose original files survive in [pypi_malregistry](https://github.com/lxyeternal/pypi_malregistry) and that have a clean earlier release on PyPI.
+  - Only 5 samples qualified: bramin 0.0.3, pantheon-agents 0.6.1 and 0.6.2, and pantheon-toolsets 0.5.5 and 0.5.6. They come from 3 packages, all in the Hades campaign.
+  - The Datadog dataset lists ensmallen 0.8.101 but holds no file for it.
+  - pypi_malregistry also lists versions of live projects that no advisory reports as malicious (for example 16 litellm releases after 1.82.8, and xinference 2.5.0). Those were not used.
+- **Tools.**
+  - wheeldrift v0.2.1 and ruleset 2026.12.2.
+  - [GuardDog](https://github.com/DataDog/guarddog) 3.2.0: YARA rules, with its sandbox on.
+  - [chaincanary](https://github.com/AetherCore-Dev/chaincanary) 0.2.0: its analysis steps 0–3 run on local files. Its `diff` command fetches by name from PyPI, where the malicious files are gone. Its optional Docker step installs the package and was never run.
+  - All tools were static, inside a disposable VM. Harness: [`scripts/compare_tools.py`](../scripts/compare_tools.py).
+- **Two readings of each single-version tool:**
+  - **Single:** the tool's verdict on the new release. This is how the tool is designed to be used.
+  - **Differential:** the verdict rose from the clean release to the new one. This reading is ours, not the tool's.
+- **Flag thresholds:** GuardDog `high_risk`, chaincanary `HIGH_RISK` or `MALICIOUS`, wheeldrift high or above.
+- **Benign data:** the 2,621 held-out release pairs (ranks 501–1,500) from Experiments 0b and 3.
+
+## Results
+
+| Tool and reading | 27 hijacks (Exp. 4) | 5 unseen hijacks | 2,621 normal upgrades |
+|---|---|---|---|
+| **wheeldrift v0.2.1** (frozen) | 18 (67%) | **5** | 0.31% (8 pairs) |
+| wheeldrift ruleset 2026.12.2 | 25 (93%)¹ | **5** | 0.31% (8 pairs) |
+| GuardDog 3.2.0, single | 22 (81%)² | 2 | 6.3% (164) |
+| GuardDog 3.2.0, differential | 10 (37%) | 0³ | 0.04% (1) |
+| chaincanary 0.2.0, single | 18 (67%) | 5 | 20.5% (538) |
+| chaincanary 0.2.0, differential | 6 (22%) | 1 | 2.7% (70) |
+
+1. Tuned on these samples.
+2. Selection bias in GuardDog's favour: most Datadog samples were first found by GuardDog.
+3. GuardDog could not scan the clean pantheon-agents 0.6.0 wheel ("multiple End-Of-Central-Directory records"), so 2 of the 5 pairs have no differential result.
+
+**The clean previous release looks as bad as the hijack to a single-version scanner.**
+- GuardDog rates 12 of the 27 clean baselines `high_risk`, including litellm 1.82.6, ultralytics 8.3.40, xinference 2.5.0 and lightning 2.6.1.
+- chaincanary rates 12 of them `HIGH_RISK` or above.
+
+A verdict that is the same for the good and the bad release of a package cannot tell a user which one to install. Read differentially, both tools become precise but miss most hijacks.
+
+**On the unseen hijacks**, ruleset 2026.12.2 flags all five (critical, a new `.pth` startup hook), as v0.2.1 did. This confirms nothing about the four fixes, because none of the five needed them. The unbiased evidence for the fixes is still only the benign check: the same 11 benign pairs reached high before and after the fixes.
+
+**What the other tools catch that wheeldrift does not.** GuardDog flags ultralytics 8.3.41 and 8.3.42, which wheeldrift misses. It flags the clean 8.3.40 just as strongly.
+
+**Cost:** median time per pair is 0.01 s for wheeldrift, 0.03 s for chaincanary and 0.29 s for GuardDog (two scans).
+
+## Threats to validity
+
+- **Five unseen samples from one campaign.** Read the unseen column as a check, not a rate.
+- **Thresholds.** Lower thresholds raise each tool's detection and false-alarm rates together; we used each tool's highest-risk label. GuardDog at `suspicious` or above flags 8.2% of normal upgrades.
+- **Not each tool's intended use.** GuardDog targets new malicious packages, where it has no baseline to compare with. chaincanary also checks known-bad hashes and typosquats, which do not apply here. Its own `diff` was replaced by its library calls on local files.
+- **Rebuilt archives.** The Experiment 4 reconstruction caveats apply to all tools equally.
