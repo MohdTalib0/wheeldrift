@@ -159,6 +159,7 @@ pub fn sarif(run: &Run) -> String {
         .map(|(id, s)| json!({
             "id": id,
             "shortDescription": { "text": id },
+            "helpUri": "https://github.com/MohdTalib0/wheeldrift#what-it-detects",
             "defaultConfiguration": { "level": level(*s) },
             "properties": { "security-severity": security_severity(*s), "tags": ["security", "supply-chain"] }
         }))
@@ -170,6 +171,7 @@ pub fn sarif(run: &Run) -> String {
             "tool": { "driver": {
                 "name": "wheeldrift",
                 "version": env!("CARGO_PKG_VERSION"),
+                "informationUri": "https://github.com/MohdTalib0/wheeldrift",
                 "rules": rules
             }},
             "results": results

@@ -20,6 +20,11 @@ classifiers = [
   "Topic :: Software Development :: Quality Assurance",
 ]
 dynamic = ["version"]
+authors = [{ name = "Mohd Talib" }]
+
+[project.urls]
+Repository = "https://github.com/MohdTalib0/wheeldrift"
+Changelog = "https://github.com/MohdTalib0/wheeldrift/blob/main/CHANGELOG.md"
 
 [tool.maturin]
 bindings = "bin"

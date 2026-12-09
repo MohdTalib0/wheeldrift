@@ -1,6 +1,6 @@
 name: wheeldrift
 description: Flag new capabilities (startup hooks, native code, import-time network/exec, publisher changes) in upgraded Python dependencies.
-author: wheeldrift contributors
+author: Mohd Talib
 branding:
   icon: shield
   color: orange

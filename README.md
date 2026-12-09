@@ -71,7 +71,7 @@ expires = "2027-03-01"          # optional
 
 ```yaml
 - uses: actions/checkout@<sha>
-- uses: OWNER/wheeldrift@<sha>   # pin by commit SHA
+- uses: MohdTalib0/wheeldrift@<sha>   # pin to a release commit SHA
   with:
     fail-on: high
     sarif: wheeldrift.sarif        # optional; upload with github/codeql-action/upload-sarif
@@ -140,6 +140,22 @@ This only helps packages that already attest: about 35–43% of release pairs in
 | `size.jump` | medium | Unpacked size more than doubled, by more than 1 MB |
 
 Files are matched across versions by install location, not by archive path, so `*.data` and `*.dist-info` directory names changing with the version do not cause noise.
+
+## Evaluation
+
+The rules are tuned on one set of benign release pairs, then frozen before being measured on sets they have never seen. Each pair is two consecutive releases of a top PyPI package.
+
+| Set | Pairs | High or above, content rules | Including `--provenance` |
+|---|---|---|---|
+| Tuning: top 500 | 1,431 | 0.21% | n/a |
+| Held-out: ranks 501–1,000 | 1,282 | 0.31% | about 1.1% |
+| Fresh: ranks 1,001–1,500 | 1,339 | 0.67% | 0.82% |
+
+Every high finding reviewed so far was a real change in what the package does or who publishes it. Malicious-release recall is still being measured. Method, per-finding review and threats to validity are in [docs/evaluation.md](docs/evaluation.md), and the study design is in [docs/study-plan.md](docs/study-plan.md).
+
+## Citing
+
+See [CITATION.cff](CITATION.cff).
 
 ## Safety
 
