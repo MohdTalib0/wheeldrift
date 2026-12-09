@@ -2,7 +2,7 @@
 
 Release dates refer to tags. Versions before a tag are development milestones.
 
-## Unreleased
+## 0.3.0 (2026-12-10)
 
 Ruleset 2026.12.2, from Experiment 4 (known-malicious releases):
 
@@ -13,6 +13,9 @@ Ruleset 2026.12.2, from Experiment 4 (known-malicious releases):
 - Names not bound by an import are no longer treated as modules (fixes a false `network` finding for a local variable called `requests`).
 - `code.import-time.secrets-and-network` in test modules is capped at low, like the other code rules.
 - `scripts/malicious_eval.py`: the Experiment 4 harness.
+- `scripts/compare_tools.py`: runs wheeldrift, GuardDog and chaincanary on the same release pairs (Experiment 5).
+- `scripts/watch.py`: checks new releases of a fixed set of popular packages as they appear.
+- Evaluation: Experiment 5 (unseen hijacks, comparison with GuardDog and chaincanary) and a release-by-release record of known hijacks.
 
 ## 0.2.1 (2026-12-09)
 
