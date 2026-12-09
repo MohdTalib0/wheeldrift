@@ -79,6 +79,8 @@ The ranking weighs attacks caught against false-alarm risk and effort. After eac
 
 ### Phase 2: workflow (late Dec to mid Jan)
 
+**Status (2026-12-09): implemented locally, not published.** `check`, `lock-diff` (uv, pylock, poetry, pdm, requirements), SARIF / GitHub / Markdown output, `wheeldrift.toml` with `--accept` (a flag, not a separate command), the composite action, CI and release workflows, and maturin `bin` packaging. Not yet done: Homebrew, the updating PR comment, and the auditor noise mode. Repeated file-level findings in one directory (e.g. 11 test pickles) are now grouped into one finding.
+
 5. **`wheeldrift check PKG OLD NEW`. Effort: S.** Downloads both wheels from PyPI by name, verifies their hashes and caches them. No local files needed.
 6. **`wheeldrift lock-diff --base REF`. Effort: M.**
    - Parse `uv.lock`, `pylock.toml` (PEP 751, final) and hashed `requirements.txt` at both git refs.

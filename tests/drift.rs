@@ -432,3 +432,59 @@ fn nspkg_pth_with_new_python_tag_is_not_new() {
     let r = rules(Some(&old), &new);
     assert!(r.iter().all(|(s, _)| *s < Severity::High), "{r:?}");
 }
+
+#[test]
+fn cli_formats_and_accept() {
+    let d = tempfile::tempdir().unwrap();
+    let old = build_wheel(d.path(), "demo", "1.0", &base(), None);
+    let mut files = base();
+    files.push(("demo_init.pth", b"import demo_placeholder\n".to_vec()));
+    let bad = build_wheel(d.path(), "demo", "1.1", &files, None);
+    let bin = env!("CARGO_BIN_EXE_wheeldrift");
+    let cfg = d.path().join("wheeldrift.toml");
+    let sarif = d.path().join("out.sarif");
+    let summary = d.path().join("summary.md");
+    let run = |extra: &[&str]| {
+        Command::new(bin)
+            .arg("diff")
+            .arg(&old)
+            .arg(&bad)
+            .arg("--config")
+            .arg(&cfg)
+            .args(extra)
+            .output()
+            .unwrap()
+    };
+
+    // GitHub annotations + SARIF file + Markdown summary.
+    let out = run(&[
+        "--format",
+        "github",
+        "--sarif",
+        sarif.to_str().unwrap(),
+        "--summary",
+        summary.to_str().unwrap(),
+    ]);
+    assert_eq!(out.status.code(), Some(1));
+    assert!(String::from_utf8_lossy(&out.stdout).contains("::error title=wheeldrift"));
+    let s: serde_json::Value =
+        serde_json::from_str(&std::fs::read_to_string(&sarif).unwrap()).unwrap();
+    assert_eq!(s["version"], "2.1.0");
+    assert!(!s["runs"][0]["results"].as_array().unwrap().is_empty());
+    assert!(std::fs::read_to_string(&summary)
+        .unwrap()
+        .contains("<!-- wheeldrift-report -->"));
+
+    // Accepting records entries, after which the same diff passes.
+    let out = run(&["--accept", "reviewed in test"]);
+    assert_eq!(out.status.code(), Some(0));
+    let toml = std::fs::read_to_string(&cfg).unwrap();
+    assert!(toml.contains("reason = \"reviewed in test\"") && toml.contains("version = \"1.1\""));
+    let out = run(&["--format", "json"]);
+    assert_eq!(out.status.code(), Some(0));
+    let j: serde_json::Value = serde_json::from_slice(&out.stdout).unwrap();
+    assert!(!j["accepted"].as_array().unwrap().is_empty());
+
+    // An empty reason is refused.
+    assert_eq!(run(&["--accept", " "]).status.code(), Some(2));
+}

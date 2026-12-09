@@ -1,0 +1,25 @@
+# .github/workflows/wheeldrift.yml: check dependency upgrades in pull requests.
+name: wheeldrift
+on:
+  pull_request:
+    paths: ["uv.lock", "pylock*.toml", "poetry.lock", "pdm.lock", "requirements*.txt"]
+
+permissions:
+  contents: read
+  security-events: write   # only needed for the SARIF upload step
+
+jobs:
+  wheeldrift:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+      - uses: OWNER/wheeldrift@<commit-sha> # v0.2.0  (pin by SHA)
+        with:
+          fail-on: high
+          sarif: wheeldrift.sarif
+      - if: always() && hashFiles('wheeldrift.sarif') != ''
+        uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+        with:
+          sarif_file: wheeldrift.sarif
+          category: wheeldrift

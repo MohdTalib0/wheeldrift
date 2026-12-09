@@ -1,0 +1,103 @@
+name: wheeldrift
+description: Flag new capabilities (startup hooks, native code, import-time network/exec, publisher changes) in upgraded Python dependencies.
+author: wheeldrift contributors
+branding:
+  icon: shield
+  color: orange
+
+inputs:
+  version:
+    description: wheeldrift release to install (without the leading v).
+    default: "0.2.0"
+  lockfile:
+    description: Lockfile to check (uv.lock, pylock.toml, poetry.lock, pdm.lock, requirements*.txt); empty means auto-detect.
+    default: ""
+  base:
+    description: Git revision with the known-good lockfile. Default on pull requests is the PR base branch, otherwise HEAD~1.
+    default: ""
+  fail-on:
+    description: Fail the step on findings at or above this severity (low, medium, high, critical, never).
+    default: high
+  provenance:
+    description: Also compare PEP 740 Trusted Publisher provenance ("true" / "false").
+    default: "true"
+  sarif:
+    description: Path to write a SARIF file to (upload it with github/codeql-action/upload-sarif). Empty = none.
+    default: ""
+  args:
+    description: Extra arguments for `wheeldrift lock-diff`.
+    default: ""
+
+outputs:
+  sarif:
+    description: Path of the SARIF file, if written.
+    value: ${{ inputs.sarif }}
+
+runs:
+  using: composite
+  steps:
+    - name: Install wheeldrift
+      shell: bash
+      env:
+        WD_VERSION: ${{ inputs.version }}
+        WD_REPO: ${{ github.action_repository }}
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        set -euo pipefail
+        case "${RUNNER_OS}-${RUNNER_ARCH}" in
+          Linux-X64)   target=x86_64-unknown-linux-gnu ;;
+          Linux-ARM64) target=aarch64-unknown-linux-gnu ;;
+          macOS-ARM64) target=aarch64-apple-darwin ;;
+          *) echo "::error::wheeldrift: unsupported runner ${RUNNER_OS}-${RUNNER_ARCH}"; exit 2 ;;
+        esac
+        if [[ ! "$WD_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+          echo "::error::wheeldrift: invalid version input"; exit 2
+        fi
+        dir="${RUNNER_TEMP}/wheeldrift"
+        mkdir -p "$dir"
+        base="https://github.com/${WD_REPO}/releases/download/v${WD_VERSION}"
+        curl -fsSL --retry 3 -o "$dir/wd.tar.gz" "$base/wheeldrift-${target}.tar.gz"
+        curl -fsSL --retry 3 -o "$dir/wd.sha256" "$base/wheeldrift-${target}.tar.gz.sha256"
+        (cd "$dir" && echo "$(cut -d' ' -f1 wd.sha256)  wd.tar.gz" | sha256sum -c -)
+        # Verify the build provenance attestation when the gh CLI is available.
+        if command -v gh >/dev/null; then
+          gh attestation verify "$dir/wd.tar.gz" --repo "$WD_REPO"
+        fi
+        tar -xzf "$dir/wd.tar.gz" -C "$dir"
+        echo "$dir" >> "$GITHUB_PATH"
+
+    - name: Fetch base revision
+      shell: bash
+      env:
+        WD_BASE: ${{ inputs.base }}
+        WD_BASE_REF: ${{ github.base_ref }}
+      run: |
+        set -euo pipefail
+        if [[ -z "$WD_BASE" && -n "$WD_BASE_REF" ]]; then
+          git fetch --no-tags --depth=1 origin "refs/heads/${WD_BASE_REF}:refs/remotes/origin/${WD_BASE_REF}"
+          echo "WD_RESOLVED_BASE=origin/${WD_BASE_REF}" >> "$GITHUB_ENV"
+        elif [[ -z "$WD_BASE" ]]; then
+          git rev-parse --verify -q HEAD~1 >/dev/null || git fetch --no-tags --deepen=1 origin
+          echo "WD_RESOLVED_BASE=HEAD~1" >> "$GITHUB_ENV"
+        else
+          echo "WD_RESOLVED_BASE=${WD_BASE}" >> "$GITHUB_ENV"
+        fi
+
+    - name: Run wheeldrift lock-diff
+      shell: bash
+      env:
+        WD_LOCKFILE: ${{ inputs.lockfile }}
+        WD_FAIL_ON: ${{ inputs.fail-on }}
+        WD_PROVENANCE: ${{ inputs.provenance }}
+        WD_SARIF: ${{ inputs.sarif }}
+        WD_ARGS: ${{ inputs.args }}
+      run: |
+        set -euo pipefail
+        args=(lock-diff --base "$WD_RESOLVED_BASE" --fail-on "$WD_FAIL_ON" --format github --summary "$GITHUB_STEP_SUMMARY")
+        [[ -n "$WD_LOCKFILE" ]] && args=("${args[@]:0:1}" "$WD_LOCKFILE" "${args[@]:1}")
+        [[ "$WD_PROVENANCE" == "true" ]] && args+=(--provenance)
+        [[ -n "$WD_SARIF" ]] && args+=(--sarif "$WD_SARIF")
+        # Word-split extra args deliberately; they come from the workflow author, not the PR.
+        # shellcheck disable=SC2206
+        [[ -n "$WD_ARGS" ]] && args+=($WD_ARGS)
+        wheeldrift "${args[@]}"

@@ -18,18 +18,66 @@ The 2026 PyPI compromises (litellm 1.82.8, litellm 1.107.0, the DevGating packag
 ## Usage
 
 ```bash
-# Compare a candidate wheel with the last known-good one
-wheeldrift diff demo-1.0-py3-none-any.whl demo-1.1-py3-none-any.whl
+# Check a release by name: downloads both wheels from PyPI (hash-verified, cached)
+wheeldrift check requests 2.34.2            # vs the previous final release
+wheeldrift check requests 2.34.1 2.34.2     # two given versions
 
-# Inspect a single wheel (first releases, brand-new packages)
+# Check every package upgraded in a lockfile since a git revision
+# (uv.lock, pylock.toml, poetry.lock, pdm.lock, pinned requirements*.txt)
+wheeldrift lock-diff --base origin/main
+
+# Local files
+wheeldrift diff demo-1.0-py3-none-any.whl demo-1.1-py3-none-any.whl
 wheeldrift inspect demo-1.1-py3-none-any.whl --format json
 
 # Also compare Trusted Publisher provenance (queries pypi.org)
-wheeldrift diff old.whl new.whl --provenance
+wheeldrift check requests 2.34.2 --provenance
 
 # Audit-only: report, never fail
-wheeldrift diff old.whl new.whl --fail-on never
+wheeldrift lock-diff --fail-on never
 ```
+
+Options shared by all commands:
+
+| Option | Purpose |
+|---|---|
+| `--format text\|json\|sarif\|github\|markdown` | stdout format (`github` = workflow annotations) |
+| `--sarif PATH`, `--summary PATH` | also write SARIF 2.1.0 / append a Markdown summary (e.g. `$GITHUB_STEP_SUMMARY`) |
+| `--fail-on LEVEL` | exit 1 at or above `low`, `medium`, `high` (default), `critical`; `never` = audit only |
+| `--strict` | also fail when a package could not be checked (e.g. sdist-only) |
+| `--index-url`, `--python`, `--platform` | index and wheel selection for `check` / `lock-diff` |
+
+### Accepting reviewed changes (`wheeldrift.toml`)
+
+When a finding is expected, record it so the gate passes again:
+
+```bash
+wheeldrift lock-diff --accept "duckdb 2.0 moved its extension module; reviewed"
+```
+
+This appends entries like the one below to `wheeldrift.toml` (commit it with the lockfile). Each entry needs a `reason`; `version` pins it to the reviewed release, and `expires` makes it lapse. Expired entries stop applying and print a warning.
+
+```toml
+[[accept]]
+package = "duckdb"
+rule = "native-code.new"        # exact, prefix "code.*", or "*"
+path = "_duckdb.abi3.so"        # file, or a directory ending in "/"
+version = "2.0.0"               # optional
+reason = "duckdb 2.0 moved its extension module; reviewed"
+expires = "2027-03-01"          # optional
+```
+
+### GitHub Action
+
+```yaml
+- uses: actions/checkout@<sha>
+- uses: OWNER/wheeldrift@<sha>   # pin by commit SHA
+  with:
+    fail-on: high
+    sarif: wheeldrift.sarif        # optional; upload with github/codeql-action/upload-sarif
+```
+
+On pull requests it compares the lockfile with the PR base branch, annotates findings, writes a job summary and fails at `fail-on`. The action downloads a release binary, checks its SHA-256 and verifies its build attestation. See [examples/github-workflow.yml](examples/github-workflow.yml).
 
 Exit codes:
 
@@ -99,10 +147,6 @@ Wheels are treated as untrusted zip archives. wheeldrift never extracts, install
 
 ## Status
 
-v0.1 (pre-release), Apache-2.0.
+v0.2 (pre-release, not yet published), Apache-2.0.
 
-Planned next:
-- recursive base64/zlib decoding
-- code-level checks: network, subprocess, credential paths, `pickle.loads`, decode-then-exec
-- a GitHub Action
-- a measurement study of how often normal releases gain these capabilities
+Planned next: a held-out evaluation write-up, sdist support, and an opt-in PR comment.

@@ -1,0 +1,25 @@
+# Publishes the Rust binary to PyPI as a wheel (like ruff and uv), so
+# `uvx wheeldrift` and `pipx run wheeldrift` work.
+[build-system]
+requires = ["maturin>=1.9,<2"]
+build-backend = "maturin"
+
+[project]
+name = "wheeldrift"
+description = "Flags what a new Python package release can do that the previous one could not."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.9"
+keywords = ["security", "supply-chain", "pypi", "wheel", "ci"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Programming Language :: Rust",
+  "Topic :: Security",
+  "Topic :: Software Development :: Quality Assurance",
+]
+dynamic = ["version"]
+
+[tool.maturin]
+bindings = "bin"

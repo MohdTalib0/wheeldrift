@@ -39,6 +39,16 @@ pub struct Report {
     /// PEP 740 provenance of (old, new), when looked up with `--provenance`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub provenance: Option<(crate::provenance::Provenance, crate::provenance::Provenance)>,
+    /// Findings suppressed by a `wheeldrift.toml` accept entry (not counted for --fail-on).
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub accepted: Vec<Accepted>,
+}
+
+#[derive(Debug, Clone, Serialize)]
+pub struct Accepted {
+    #[serde(flatten)]
+    pub finding: Finding,
+    pub reason: String,
 }
 
 impl Report {
@@ -58,7 +68,7 @@ pub struct WheelSummary {
     pub total_size: u64,
 }
 
-pub const RULESET_VERSION: &str = "2026.12.0";
+pub const RULESET_VERSION: &str = "2026.12.1";
 
 fn summary(w: &Wheel) -> WheelSummary {
     WheelSummary {
@@ -522,6 +532,65 @@ fn metadata_findings(old: &Wheel, new: &Wheel, out: &mut Vec<Finding>) {
     }
 }
 
+/// File-level rules that can fire once per file; many hits in one directory become one finding.
+const GROUPABLE: &[&str] = &[
+    "opaque-data.new",
+    "opaque-data.high-entropy",
+    "native-code.new",
+    "bytecode.new",
+    "known-kind.new-file",
+    "install-location.outside-site-packages",
+    "scripts.new",
+];
+const GROUP_MIN: usize = 4;
+
+fn group_findings(findings: Vec<Finding>) -> Vec<Finding> {
+    let dir = |p: &str| {
+        p.rsplit_once('/')
+            .map(|(d, _)| format!("{d}/"))
+            .unwrap_or_default()
+    };
+    let mut counts: BTreeMap<(String, Severity, String), Vec<String>> = BTreeMap::new();
+    for f in &findings {
+        if GROUPABLE.contains(&f.rule.as_str()) {
+            counts
+                .entry((f.rule.clone(), f.severity, dir(&f.path)))
+                .or_default()
+                .push(f.path.clone());
+        }
+    }
+    let mut out = Vec::new();
+    let mut emitted = BTreeSet::new();
+    for f in findings {
+        let key = (f.rule.clone(), f.severity, dir(&f.path));
+        match counts.get(&key) {
+            Some(paths) if paths.len() >= GROUP_MIN && !key.2.is_empty() => {
+                if emitted.insert(key.clone()) {
+                    let names: Vec<&str> = paths
+                        .iter()
+                        .take(3)
+                        .map(|p| p.rsplit('/').next().unwrap_or(p))
+                        .collect();
+                    out.push(Finding {
+                        severity: f.severity,
+                        rule: f.rule.clone(),
+                        path: key.2.clone(),
+                        message: format!(
+                            "{} files: {} (e.g. {}{})",
+                            paths.len(),
+                            f.message,
+                            names.join(", "),
+                            if paths.len() > 3 { ", ..." } else { "" }
+                        ),
+                    });
+                }
+            }
+            _ => out.push(f),
+        }
+    }
+    out
+}
+
 pub fn diff(old: Option<&Wheel>, new: &Wheel) -> Report {
     let mut findings = Vec::new();
 
@@ -621,6 +690,7 @@ pub fn diff(old: Option<&Wheel>, new: &Wheel) -> Report {
         }
     }
 
+    let mut findings = group_findings(findings);
     findings.sort_by(|x, y| y.severity.cmp(&x.severity).then(x.path.cmp(&y.path)));
     Report {
         tool: "wheeldrift",
@@ -630,5 +700,6 @@ pub fn diff(old: Option<&Wheel>, new: &Wheel) -> Report {
         new: summary(new),
         findings,
         provenance: None,
+        accepted: Vec::new(),
     }
 }

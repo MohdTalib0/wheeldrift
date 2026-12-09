@@ -1,14 +1,21 @@
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::process::ExitCode;
+use std::sync::Mutex;
 
+use anyhow::{anyhow, bail, Context, Result};
 use clap::{Parser, Subcommand, ValueEnum};
 
+use wheeldrift::config::Config;
 use wheeldrift::diff::{diff, Report, Severity};
+use wheeldrift::index::{default_cache_dir, Index, IndexFile, WheelPrefs};
+use wheeldrift::lock::{self, LockKind};
+use wheeldrift::output::{self, Run};
+use wheeldrift::provenance;
 use wheeldrift::wheel::read_wheel;
 
-/// Report what a new Python wheel can do that the previous one could not.
+/// Report what a new Python package release can do that the previous one could not.
 ///
-/// Exit codes: 0 = no findings at or above --fail-on, 1 = drift found, 2 = error.
+/// Exit codes: 0 = nothing at or above --fail-on, 1 = drift found, 2 = error.
 #[derive(Parser)]
 #[command(version, about)]
 struct Cli {
@@ -18,7 +25,7 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Cmd {
-    /// Compare a new wheel against the last known-good wheel of the same package.
+    /// Compare two local wheel files of the same package.
     Diff {
         /// Last known-good wheel.
         old: PathBuf,
@@ -27,35 +34,109 @@ enum Cmd {
         #[command(flatten)]
         opts: Opts,
     },
-    /// Report every capability in a single wheel (no baseline; for first releases and new packages).
+    /// Report every capability in a single local wheel (no baseline).
     Inspect {
         wheel: PathBuf,
         #[command(flatten)]
         opts: Opts,
     },
+    /// Download two releases of a package from the index and compare them.
+    ///
+    /// `check requests 2.34.2` compares with the previous final release;
+    /// `check requests 2.34.1 2.34.2` compares the two given versions.
+    Check {
+        package: String,
+        /// One version (compare with the release before it) or two (OLD NEW).
+        #[arg(num_args = 1..=2, required = true)]
+        versions: Vec<String>,
+        #[command(flatten)]
+        opts: Opts,
+        #[command(flatten)]
+        net: Net,
+    },
+    /// Compare every package upgraded in a lockfile between two git revisions.
+    ///
+    /// Supports uv.lock, pylock.toml, poetry.lock, pdm.lock and pinned requirements*.txt.
+    LockDiff {
+        /// Lockfile (default: the first of uv.lock, pylock.toml, poetry.lock, pdm.lock,
+        /// requirements.txt in the current directory).
+        lockfile: Option<PathBuf>,
+        /// Git revision holding the known-good lockfile.
+        #[arg(long, default_value = "HEAD")]
+        base: String,
+        /// Git revision with the candidate lockfile (default: the working tree).
+        #[arg(long)]
+        head: Option<String>,
+        /// Also inspect packages new to the lockfile (no baseline; noisier).
+        #[arg(long)]
+        inspect_new: bool,
+        /// Parallel downloads.
+        #[arg(long, default_value_t = 4)]
+        jobs: usize,
+        #[command(flatten)]
+        opts: Opts,
+        #[command(flatten)]
+        net: Net,
+    },
 }
 
 #[derive(clap::Args)]
 struct Opts {
-    /// Output format.
+    /// Output format for stdout.
     #[arg(long, value_enum, default_value_t = Format::Text)]
     format: Format,
-    /// Exit 1 if any finding is at or above this severity. Use `never` for audit-only mode.
+    /// Exit 1 if any finding is at or above this severity. `never` = audit only.
     #[arg(long, value_enum, default_value_t = FailOn::High)]
     fail_on: FailOn,
-    /// Also compare PEP 740 Trusted Publisher provenance via the index's Integrity API
-    /// (network access; `diff` only). Both wheels must be the files the index serves.
+    /// Also compare PEP 740 Trusted Publisher provenance (network).
     #[arg(long)]
     provenance: bool,
-    /// Index base URL for --provenance.
+    /// PyPI-compatible JSON/Integrity API base, used by --provenance.
     #[arg(long, default_value = "https://pypi.org")]
+    pypi_url: String,
+    /// Accepted-changes file. Used if it exists; --accept creates it.
+    #[arg(long, default_value = "wheeldrift.toml")]
+    config: PathBuf,
+    /// Record every finding at or above --fail-on (medium if `never`) as accepted in the
+    /// config file, with this reason, for the versions seen. Review the diff before committing.
+    #[arg(long, value_name = "REASON")]
+    accept: Option<String>,
+    /// Also write a SARIF 2.1.0 file (for GitHub code scanning).
+    #[arg(long, value_name = "PATH")]
+    sarif: Option<PathBuf>,
+    /// Also append a Markdown summary to this file (e.g. "$GITHUB_STEP_SUMMARY").
+    #[arg(long, value_name = "PATH")]
+    summary: Option<PathBuf>,
+    /// Treat packages that could not be checked as failures.
+    #[arg(long)]
+    strict: bool,
+}
+
+#[derive(clap::Args)]
+struct Net {
+    /// PEP 691 Simple API index to download from.
+    #[arg(long, default_value = "https://pypi.org/simple")]
     index_url: String,
+    /// Python version used to pick binary wheels.
+    #[arg(long, default_value = "3.12")]
+    python: String,
+    /// Platform used to pick binary wheels: manylinux_x86_64, manylinux_aarch64,
+    /// musllinux_x86_64, macosx_arm64, macosx_x86_64, win_amd64.
+    #[arg(long, default_value = "manylinux_x86_64")]
+    platform: String,
+    /// Download cache (default: $WHEELDRIFT_CACHE or ~/.cache/wheeldrift).
+    #[arg(long)]
+    cache_dir: Option<PathBuf>,
 }
 
 #[derive(Clone, Copy, ValueEnum)]
 enum Format {
     Text,
     Json,
+    Sarif,
+    /// GitHub Actions annotations.
+    Github,
+    Markdown,
 }
 
 #[derive(Clone, Copy, ValueEnum)]
@@ -79,64 +160,330 @@ impl FailOn {
     }
 }
 
-fn print_text(r: &Report) {
-    match &r.old {
-        Some(o) => println!("wheeldrift {} -> {}", o.filename, r.new.filename),
-        None => println!("wheeldrift inspect {}", r.new.filename),
+/// Compare two local wheels (or inspect one), optionally with provenance.
+fn analyse(old: Option<&Path>, new: &Path, prov: Option<&provenance::Client>) -> Result<Report> {
+    let new_w = read_wheel(new)?;
+    let old_w = old.map(read_wheel).transpose()?;
+    if let Some(o) = &old_w {
+        if o.dist_name != new_w.dist_name {
+            bail!("different packages: {} vs {}", o.dist_name, new_w.dist_name);
+        }
     }
-    if r.findings.is_empty() {
-        println!("  no findings");
-        return;
+    let mut report = diff(old_w.as_ref(), &new_w);
+    if let (Some(client), Some(o), Some(op)) = (prov, &old_w, old) {
+        let po = client.lookup(
+            &o.dist_name,
+            &o.version,
+            &o.filename,
+            &provenance::sha256_hex(op)?,
+        );
+        let pn = client.lookup(
+            &new_w.dist_name,
+            &new_w.version,
+            &new_w.filename,
+            &provenance::sha256_hex(new)?,
+        );
+        report.add_findings(provenance::compare(&po, &pn, &new_w.filename));
+        report.provenance = Some((po, pn));
     }
-    for f in &r.findings {
-        let sev = format!("{:?}", f.severity).to_uppercase();
-        println!("  [{sev:<8}] {:<40} {}", f.rule, f.path);
-        println!("             {}", f.message);
-    }
-    println!("  {} finding(s)", r.findings.len());
+    Ok(report)
 }
 
-fn run(cli: Cli) -> anyhow::Result<bool> {
-    let (report, opts) = match cli.cmd {
-        Cmd::Diff { old, new, opts } => {
-            let old_w = read_wheel(&old)?;
-            let new_w = read_wheel(&new)?;
-            if old_w.dist_name != new_w.dist_name {
-                anyhow::bail!(
-                    "different packages: {} vs {}",
-                    old_w.dist_name,
-                    new_w.dist_name
-                );
-            }
-            let mut report = diff(Some(&old_w), &new_w);
-            if opts.provenance {
-                let client = wheeldrift::provenance::Client::new(&opts.index_url);
-                let look =
-                    |w: &wheeldrift::wheel::Wheel, p: &std::path::Path| -> anyhow::Result<_> {
-                        Ok(client.lookup(
-                            &w.dist_name,
-                            &w.version,
-                            &w.filename,
-                            &wheeldrift::provenance::sha256_hex(p)?,
-                        ))
-                    };
-                let (po, pn) = (look(&old_w, &old)?, look(&new_w, &new)?);
-                report.add_findings(wheeldrift::provenance::compare(&po, &pn, &new_w.filename));
-                report.provenance = Some((po, pn));
-            }
-            (report, opts)
-        }
-        Cmd::Inspect { wheel, opts } => (diff(None, &read_wheel(&wheel)?), opts),
-    };
-    match opts.format {
-        Format::Text => print_text(&report),
-        Format::Json => println!("{}", serde_json::to_string_pretty(&report)?),
+struct Fetcher {
+    index: Index,
+    prefs: WheelPrefs,
+}
+
+impl Fetcher {
+    fn new(net: &Net) -> Result<Fetcher> {
+        Ok(Fetcher {
+            index: Index::new(
+                &net.index_url,
+                net.cache_dir.clone().unwrap_or_else(default_cache_dir),
+            ),
+            prefs: WheelPrefs::new(&net.python, &net.platform)?,
+        })
     }
-    let failed = opts
-        .fail_on
-        .threshold()
-        .is_some_and(|t| report.findings.iter().any(|f| f.severity >= t));
-    Ok(failed)
+
+    /// Download the wheels for `old` (or the previous release) and `new` of a package.
+    fn fetch(
+        &self,
+        package: &str,
+        old: Option<&str>,
+        new: &str,
+        need_old: bool,
+    ) -> Result<(Option<PathBuf>, PathBuf)> {
+        let files = self.index.files(package)?;
+        let pick = |version: &str, pure: Option<bool>| -> Result<IndexFile> {
+            let candidates = Index::wheels_for(&files, version);
+            if candidates.is_empty() {
+                bail!("{package} {version}: no wheels on the index (sdist-only releases are not analysed)");
+            }
+            self.prefs.pick(&candidates, pure).cloned().ok_or_else(|| {
+                anyhow!(
+                    "{package} {version}: no wheel for {} on {}",
+                    self.prefs.python_tag,
+                    self.prefs.platform.join("_")
+                )
+            })
+        };
+        let new_f = pick(new, None)?;
+        let old_version = match old {
+            Some(v) => Some(v.to_string()),
+            None if need_old => Some(Index::previous_release(&files, new).ok_or_else(|| {
+                anyhow!("{package} {new}: no earlier release with wheels to compare against")
+            })?),
+            None => None,
+        };
+        let old_path = match old_version {
+            Some(v) => {
+                let f = pick(&v, Some(new_f.filename.ends_with("-none-any.whl")))?;
+                Some(self.index.download(&f)?)
+            }
+            None => None,
+        };
+        Ok((old_path, self.index.download(&new_f)?))
+    }
+}
+
+fn find_lockfile() -> Result<PathBuf> {
+    for name in [
+        "uv.lock",
+        "pylock.toml",
+        "poetry.lock",
+        "pdm.lock",
+        "requirements.txt",
+    ] {
+        let p = PathBuf::from(name);
+        if p.exists() {
+            return Ok(p);
+        }
+    }
+    bail!("no lockfile found in the current directory; pass one explicitly")
+}
+
+fn lock_diff(
+    lockfile: Option<PathBuf>,
+    base: &str,
+    head: Option<&str>,
+    inspect_new: bool,
+    jobs: usize,
+    net: &Net,
+    prov: Option<&provenance::Client>,
+) -> Result<Run> {
+    let path = match lockfile {
+        Some(p) => p,
+        None => find_lockfile()?,
+    };
+    let kind = LockKind::detect(&path)?;
+    let old_text = lock::read_at_rev(&path, base)?;
+    let new_text = match head {
+        Some(rev) => lock::read_at_rev(&path, rev)?,
+        None => {
+            std::fs::read_to_string(&path).with_context(|| format!("read {}", path.display()))?
+        }
+    };
+    let (old_l, new_l) = (lock::parse(kind, &old_text)?, lock::parse(kind, &new_text)?);
+    let changes = lock::changes(&old_l, &new_l);
+    let fetcher = Fetcher::new(net)?;
+
+    let mut run = Run {
+        anchor: Some(path.to_string_lossy().into_owned()),
+        ..Run::default()
+    };
+    run.skipped_sources = new_l
+        .skipped
+        .iter()
+        .filter(|n| !old_l.skipped.contains(*n))
+        .cloned()
+        .collect();
+    let mut todo = Vec::new();
+    for c in changes {
+        if c.old.is_none() && !inspect_new {
+            run.new_packages.push(format!("{} {}", c.package, c.new));
+        } else {
+            todo.push(c);
+        }
+    }
+
+    let results = Mutex::new(Vec::new());
+    let next = Mutex::new(0usize);
+    std::thread::scope(|s| {
+        for _ in 0..jobs.clamp(1, 16) {
+            s.spawn(|| loop {
+                let i = {
+                    let mut n = next.lock().unwrap();
+                    *n += 1;
+                    *n - 1
+                };
+                let Some(c) = todo.get(i) else { break };
+                let label = match &c.old {
+                    Some(o) => format!("{} {} -> {}", c.package, o, c.new),
+                    None => format!("{} {}", c.package, c.new),
+                };
+                let r = fetcher
+                    .fetch(&c.package, c.old.as_deref(), &c.new, false)
+                    .and_then(|(o, n)| analyse(o.as_deref(), &n, prov));
+                results.lock().unwrap().push((i, label, r));
+            });
+        }
+    });
+    let mut results = results.into_inner().unwrap();
+    results.sort_by_key(|(i, _, _)| *i);
+    for (_, label, r) in results {
+        match r {
+            Ok(rep) => run.reports.push(rep),
+            Err(e) => run.not_checked.push((label, format!("{e:#}"))),
+        }
+    }
+    Ok(run)
+}
+
+fn emit(run: &Run, opts: &Opts, single: bool) -> Result<()> {
+    let out = match opts.format {
+        Format::Text => output::text(run),
+        Format::Json => output::json(run, single),
+        Format::Sarif => output::sarif(run),
+        Format::Github => output::github(run),
+        Format::Markdown => output::markdown(run),
+    };
+    print!("{out}");
+    if !out.ends_with('\n') {
+        println!();
+    }
+    if let Some(p) = &opts.sarif {
+        std::fs::write(p, output::sarif(run)).with_context(|| format!("write {}", p.display()))?;
+    }
+    if let Some(p) = &opts.summary {
+        use std::io::Write;
+        let mut f = std::fs::OpenOptions::new()
+            .create(true)
+            .append(true)
+            .open(p)
+            .with_context(|| format!("open {}", p.display()))?;
+        f.write_all(output::markdown(run).as_bytes())?;
+    }
+    Ok(())
+}
+
+fn run(cli: Cli) -> Result<bool> {
+    let (mut run, opts, single) = match cli.cmd {
+        Cmd::Diff { old, new, opts } => {
+            let client = opts
+                .provenance
+                .then(|| provenance::Client::new(&opts.pypi_url));
+            let r = analyse(Some(&old), &new, client.as_ref())?;
+            (
+                Run {
+                    reports: vec![r],
+                    ..Run::default()
+                },
+                opts,
+                true,
+            )
+        }
+        Cmd::Inspect { wheel, opts } => {
+            let r = analyse(None, &wheel, None)?;
+            (
+                Run {
+                    reports: vec![r],
+                    ..Run::default()
+                },
+                opts,
+                true,
+            )
+        }
+        Cmd::Check {
+            package,
+            versions,
+            opts,
+            net,
+        } => {
+            let client = opts
+                .provenance
+                .then(|| provenance::Client::new(&opts.pypi_url));
+            let (old, new) = match versions.as_slice() {
+                [n] => (None, n.as_str()),
+                [o, n] => (Some(o.as_str()), n.as_str()),
+                _ => unreachable!(),
+            };
+            let (op, np) = Fetcher::new(&net)?.fetch(&package, old, new, true)?;
+            let r = analyse(op.as_deref(), &np, client.as_ref())?;
+            (
+                Run {
+                    reports: vec![r],
+                    ..Run::default()
+                },
+                opts,
+                true,
+            )
+        }
+        Cmd::LockDiff {
+            lockfile,
+            base,
+            head,
+            inspect_new,
+            jobs,
+            opts,
+            net,
+        } => {
+            let client = opts
+                .provenance
+                .then(|| provenance::Client::new(&opts.pypi_url));
+            let run = lock_diff(
+                lockfile,
+                &base,
+                head.as_deref(),
+                inspect_new,
+                jobs,
+                &net,
+                client.as_ref(),
+            )?;
+            (run, opts, false)
+        }
+    };
+
+    let config = if opts.config.exists() {
+        Config::load(&opts.config)?
+    } else {
+        Config::default()
+    };
+    let today = wheeldrift::config::today();
+    for r in &mut run.reports {
+        let w = config.apply(r, &today);
+        run.warnings.extend(w);
+    }
+    if let Some(reason) = &opts.accept {
+        if reason.trim().is_empty() {
+            bail!("--accept needs a non-empty reason");
+        }
+        let min = opts.fail_on.threshold().unwrap_or(Severity::Medium);
+        let entries = Config::entries_for(&run.reports, min, reason);
+        if !entries.is_empty() {
+            Config::append(&opts.config, &entries)?;
+            eprintln!(
+                "wheeldrift: wrote {} accept entr{} to {}",
+                entries.len(),
+                if entries.len() == 1 { "y" } else { "ies" },
+                opts.config.display()
+            );
+            let config = Config::load(&opts.config)?;
+            for r in &mut run.reports {
+                config.apply(r, &today);
+            }
+        }
+    }
+    run.warnings.sort();
+    run.warnings.dedup();
+    emit(&run, &opts, single)?;
+
+    let failed = opts.fail_on.threshold().is_some_and(|t| {
+        run.reports
+            .iter()
+            .flat_map(|r| &r.findings)
+            .any(|f| f.severity >= t)
+    });
+    Ok(failed || (opts.strict && !run.not_checked.is_empty()))
 }
 
 fn main() -> ExitCode {
