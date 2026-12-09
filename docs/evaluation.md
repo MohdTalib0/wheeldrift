@@ -361,3 +361,49 @@ A verdict that is the same for the good and the bad release of a package cannot 
 - **Thresholds.** Lower thresholds raise each tool's detection and false-alarm rates together; we used each tool's highest-risk label. GuardDog at `suspicious` or above flags 8.2% of normal upgrades.
 - **Not each tool's intended use.** GuardDog targets new malicious packages, where it has no baseline to compare with. chaincanary also checks known-bad hashes and typosquats, which do not apply here. Its own `diff` was replaced by its library calls on local files.
 - **Rebuilt archives.** The Experiment 4 reconstruction caveats apply to all tools equally.
+
+## Release-by-release record of known hijacks (2024–2026)
+
+For each hijacked release with a usable clean baseline (Experiments 4 and 5), this records whether `wheeldrift lock-diff` with v0.2.1 would have failed CI on an upgrade from the last clean release. Dates are those in the Datadog sample file names, which record when the sample was captured. The Hades samples come from pypi_malregistry, dated June 2026 from vendor reports.
+
+**This is coverage, not foresight.** v0.2.1's rules were written in late 2026, after all of these attacks were public. The `.pth` startup-hook rule, for example, was designed with litellm in mind. The table shows what the rules cover, not what they would have caught in advance.
+
+| Date | Release | Last clean | v0.2.1 | Rules at high or above (v0.2.1) | Ruleset 2026.12.2 |
+|---|---|---|---|---|---|
+| 2024-12-04 | ultralytics 8.3.41 | 8.3.40 | none | – | none |
+| 2024-12-05 | ultralytics 8.3.42 | 8.3.40 | none | – | none |
+| 2024-12-07 | ultralytics 8.3.45 | 8.3.44 | **high** | `code.import-time.process` | high |
+| 2024-12-07 | ultralytics 8.3.46 | 8.3.44 | **high** | `code.import-time.process` | high |
+| 2025-07-28 | num2words 0.5.15 | 0.5.14 | medium | – | critical |
+| 2025-07-28 | num2words 0.5.16 | 0.5.14 | medium | – | critical |
+| 2026-03-24 | litellm 1.82.7 | 1.82.6 | **critical** | `code.import-time.encoded-code`, `code.import-time.ip-url`, `code.import-time.secrets-and-network` | critical |
+| 2026-03-24 | litellm 1.82.8 | 1.82.6 | **critical** | `code.import-time.encoded-code`, `code.import-time.ip-url`, `code.import-time.secrets-and-network`, `startup-hook.pth-import` | critical |
+| 2026-03-27 | telnyx 4.87.1 | 4.87.0 | **high** | `code.import-time.encoded-code`, `code.import-time.ip-url`, `code.import-time.process` | high |
+| 2026-03-27 | telnyx 4.87.2 | 4.87.0 | **high** | `code.import-time.encoded-code`, `code.import-time.ip-url`, `code.import-time.process` | critical |
+| 2026-04-24 | elementary-data 0.23.3 | 0.23.2 | **critical** | `startup-hook.pth-import` | critical |
+| 2026-04-30 | lightning 2.6.2 | 2.6.1 | medium | – | high |
+| 2026-04-30 | lightning 2.6.3 | 2.6.1 | medium | – | high |
+| 2026-04-21 | xinference 2.6.0 | 2.5.0 | **critical** | `code.import-time.encoded-code`, `code.import-time.ip-url`, `code.import-time.process`, `code.import-time.secrets-and-network`, `record.mismatch` | critical |
+| 2026-04-21 | xinference 2.6.1 | 2.5.0 | **high** | `code.new-capability.decode-exec` | critical |
+| 2026-04-21 | xinference 2.6.2 | 2.5.0 | medium | – | critical |
+| 2026-05-19 | durabletask 1.4.1 | 1.4.0 | **high** | `code.import-time.network`, `code.import-time.process` | high |
+| 2026-05-19 | durabletask 1.4.2 | 1.4.0 | **high** | `code.import-time.network`, `code.import-time.process` | high |
+| 2026-05-19 | durabletask 1.4.3 | 1.4.0 | **high** | `code.import-time.network`, `code.import-time.process` | high |
+| 2026-05-12 | guardrails-ai 0.10.1 | 0.10.0 | **high** | `code.import-time.network`, `code.import-time.process` | high |
+| 2026-05-12 | mistralai 2.4.6 | 2.4.5 | medium | – | high |
+| 2026-06 (Hades) | bramin 0.0.3 | 0.0.1 | **critical** | `record.mismatch`, `startup-hook.pth-import` | critical |
+| 2026-06-08 | gpsea 0.9.14 | 0.9.13 | **critical** | `record.mismatch`, `startup-hook.pth-import` | critical |
+| 2026-06-07 | mflux-streamlit 0.0.3 | 0.0.2 | **critical** | `record.mismatch`, `startup-hook.pth-import` | critical |
+| 2026-06-07 | mflux-streamlit 0.0.4 | 0.0.2 | **critical** | `record.mismatch`, `startup-hook.pth-import` | critical |
+| 2026-06 (Hades) | pantheon-agents 0.6.1 | 0.6.0 | **critical** | `record.mismatch`, `startup-hook.pth-import` | critical |
+| 2026-06 (Hades) | pantheon-agents 0.6.2 | 0.6.0 | **critical** | `record.mismatch`, `startup-hook.pth-import` | critical |
+| 2026-06 (Hades) | pantheon-toolsets 0.5.5 | 0.5.4 | **critical** | `record.mismatch`, `startup-hook.pth-import` | critical |
+| 2026-06 (Hades) | pantheon-toolsets 0.5.6 | 0.5.4 | **critical** | `record.mismatch`, `startup-hook.pth-import` | critical |
+| 2026-06-08 | ppkt2synergy 0.1.1 | 0.1.0 | **critical** | `record.mismatch`, `startup-hook.pth-import` | critical |
+| 2026-06-08 | pyphetools 0.9.120 | 0.9.119 | **critical** | `record.mismatch`, `startup-hook.pth-import` | critical |
+| 2026-09-23 | memoryos 2.0.34 | 2.0.33 | medium | – | high |
+
+By package, counting a package as caught when at least one malicious release fails the gate:
+- **2026:** v0.2.1 catches 13 of 16 packages. It misses lightning, mistralai and memoryos, which ruleset 2026.12.2 catches.
+- **Across 2024–2026:** v0.2.1 catches 14 of 18 packages, and ruleset 2026.12.2 catches 18 of 18.
+- **ultralytics:** caught only for 8.3.45 and 8.3.46, which were published with a stolen token. The pipeline-built 8.3.41 and 8.3.42 are missed by both rule versions.
