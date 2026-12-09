@@ -11,20 +11,39 @@ use wheeldrift::diff::{diff, Severity};
 use wheeldrift::wheel::{read_wheel, record_hash};
 
 /// Build a wheel with a correct RECORD unless `skip_record` names a file to leave out.
-fn build_wheel(dir: &Path, name: &str, version: &str, files: &[(&str, Vec<u8>)], skip_record: Option<&str>) -> PathBuf {
+fn build_wheel(
+    dir: &Path,
+    name: &str,
+    version: &str,
+    files: &[(&str, Vec<u8>)],
+    skip_record: Option<&str>,
+) -> PathBuf {
     let path = dir.join(format!("{name}-{version}-py3-none-any.whl"));
     let mut zw = zip::ZipWriter::new(std::fs::File::create(&path).unwrap());
     let opts = zip::write::SimpleFileOptions::default();
     let dist_info = format!("{name}-{version}.dist-info");
-    let mut all: Vec<(String, Vec<u8>)> = files.iter().map(|(p, b)| (p.to_string(), b.clone())).collect();
-    all.push((format!("{dist_info}/METADATA"), format!("Metadata-Version: 2.1\nName: {name}\nVersion: {version}\n").into_bytes()));
-    all.push((format!("{dist_info}/WHEEL"), b"Wheel-Version: 1.0\nRoot-Is-Purelib: true\n".to_vec()));
+    let mut all: Vec<(String, Vec<u8>)> = files
+        .iter()
+        .map(|(p, b)| (p.to_string(), b.clone()))
+        .collect();
+    all.push((
+        format!("{dist_info}/METADATA"),
+        format!("Metadata-Version: 2.1\nName: {name}\nVersion: {version}\n").into_bytes(),
+    ));
+    all.push((
+        format!("{dist_info}/WHEEL"),
+        b"Wheel-Version: 1.0\nRoot-Is-Purelib: true\n".to_vec(),
+    ));
     let mut record = String::new();
     for (p, b) in &all {
         if Some(p.as_str()) == skip_record {
             continue;
         }
-        record.push_str(&format!("{p},{},{}\n", record_hash(&Sha256::digest(b)), b.len()));
+        record.push_str(&format!(
+            "{p},{},{}\n",
+            record_hash(&Sha256::digest(b)),
+            b.len()
+        ));
     }
     record.push_str(&format!("{dist_info}/RECORD,,\n"));
     all.push((format!("{dist_info}/RECORD"), record.into_bytes()));
@@ -40,7 +59,9 @@ fn noise(n: usize, seed: u64) -> Vec<u8> {
     let mut x = seed;
     (0..n)
         .map(|_| {
-            x = x.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+            x = x
+                .wrapping_mul(6364136223846793005)
+                .wrapping_add(1442695040888963407);
             (x >> 33) as u8
         })
         .collect()
@@ -56,7 +77,11 @@ fn base() -> Vec<(&'static str, Vec<u8>)> {
 fn rules(old: Option<&Path>, new: &Path) -> Vec<(Severity, String)> {
     let new_w = read_wheel(new).unwrap();
     let old_w = old.map(|p| read_wheel(p).unwrap());
-    diff(old_w.as_ref(), &new_w).findings.into_iter().map(|f| (f.severity, f.rule)).collect()
+    diff(old_w.as_ref(), &new_w)
+        .findings
+        .into_iter()
+        .map(|f| (f.severity, f.rule))
+        .collect()
 }
 
 #[test]
@@ -76,10 +101,16 @@ fn litellm_1_82_8_style_pth_import() {
     let d = tempfile::tempdir().unwrap();
     let old = build_wheel(d.path(), "demo", "1.0", &base(), None);
     let mut files = base();
-    files.push(("demo_init.pth", b"import demo_placeholder_payload\n".to_vec()));
+    files.push((
+        "demo_init.pth",
+        b"import demo_placeholder_payload\n".to_vec(),
+    ));
     let new = build_wheel(d.path(), "demo", "1.1", &files, None);
     let r = rules(Some(&old), &new);
-    assert!(r.contains(&(Severity::Critical, "startup-hook.pth-import".into())), "{r:?}");
+    assert!(
+        r.contains(&(Severity::Critical, "startup-hook.pth-import".into())),
+        "{r:?}"
+    );
 }
 
 #[test]
@@ -88,13 +119,31 @@ fn litellm_1_107_style_data_purelib_hooks() {
     let old = build_wheel(d.path(), "demo", "1.0", &base(), None);
     let mut files = base();
     files.push(("demo-1.1.data/purelib/cook.pth", b"import cook\n".to_vec()));
-    files.push(("demo-1.1.data/purelib/cook.py", b"PLACEHOLDER = 1\n".to_vec()));
-    files.push(("demo-1.1.data/purelib/sitecustomize.py", b"PLACEHOLDER = 2\n".to_vec()));
+    files.push((
+        "demo-1.1.data/purelib/cook.py",
+        b"PLACEHOLDER = 1\n".to_vec(),
+    ));
+    files.push((
+        "demo-1.1.data/purelib/sitecustomize.py",
+        b"PLACEHOLDER = 2\n".to_vec(),
+    ));
     let new = build_wheel(d.path(), "demo", "1.1", &files, None);
     let r = rules(Some(&old), &new);
-    assert!(r.contains(&(Severity::Critical, "startup-hook.pth-import".into())), "{r:?}");
-    assert!(r.contains(&(Severity::Critical, "startup-hook.customize".into())), "{r:?}");
-    assert!(r.iter().filter(|(_, x)| x == "install-location.new-top-level").count() >= 2, "{r:?}");
+    assert!(
+        r.contains(&(Severity::Critical, "startup-hook.pth-import".into())),
+        "{r:?}"
+    );
+    assert!(
+        r.contains(&(Severity::Critical, "startup-hook.customize".into())),
+        "{r:?}"
+    );
+    assert!(
+        r.iter()
+            .filter(|(_, x)| x == "install-location.new-top-level")
+            .count()
+            >= 2,
+        "{r:?}"
+    );
 }
 
 #[test]
@@ -109,8 +158,14 @@ fn devgating_style_opaque_config_and_native() {
     files.push(("demo/_native.so", noise(2000, 9)));
     let new = build_wheel(d.path(), "demo", "1.1", &files, None);
     let r = rules(Some(&old), &new);
-    assert!(r.contains(&(Severity::High, "opaque-data.new".into())), "{r:?}");
-    assert!(r.contains(&(Severity::High, "native-code.new".into())), "{r:?}");
+    assert!(
+        r.contains(&(Severity::High, "opaque-data.new".into())),
+        "{r:?}"
+    );
+    assert!(
+        r.contains(&(Severity::High, "native-code.new".into())),
+        "{r:?}"
+    );
 }
 
 #[test]
@@ -145,6 +200,35 @@ fn new_file_of_known_kind_is_low() {
 }
 
 #[test]
+fn versioned_nspkg_pth_is_not_new() {
+    let d = tempfile::tempdir().unwrap();
+    let line = b"import sys, types, os;p = 1\n".to_vec();
+    let mut a = base();
+    a.push(("demo-1.0-py3.12-nspkg.pth", line.clone()));
+    let mut b = base();
+    b.push(("demo-1.1-py3.12-nspkg.pth", line));
+    let old = build_wheel(d.path(), "demo", "1.0", &a, None);
+    let new = build_wheel(d.path(), "demo", "1.1", &b, None);
+    let r = rules(Some(&old), &new);
+    assert!(r.is_empty(), "{r:?}");
+}
+
+#[test]
+fn entropy_only_data_is_medium() {
+    let d = tempfile::tempdir().unwrap();
+    let old = build_wheel(d.path(), "demo", "1.0", &base(), None);
+    let mut files = base();
+    files.push(("demo/model.onnx", noise(4000, 3)));
+    let new = build_wheel(d.path(), "demo", "1.1", &files, None);
+    let r = rules(Some(&old), &new);
+    assert!(
+        r.contains(&(Severity::Medium, "opaque-data.high-entropy".into())),
+        "{r:?}"
+    );
+    assert!(r.iter().all(|(s, _)| *s < Severity::High), "{r:?}");
+}
+
+#[test]
 fn pep829_start_file() {
     let d = tempfile::tempdir().unwrap();
     let old = build_wheel(d.path(), "demo", "1.0", &base(), None);
@@ -152,7 +236,10 @@ fn pep829_start_file() {
     files.push(("demo.start", b"demo.boot:main\n".to_vec()));
     let new = build_wheel(d.path(), "demo", "1.1", &files, None);
     let r = rules(Some(&old), &new);
-    assert!(r.contains(&(Severity::Critical, "startup-hook.start-file".into())), "{r:?}");
+    assert!(
+        r.contains(&(Severity::Critical, "startup-hook.start-file".into())),
+        "{r:?}"
+    );
 }
 
 #[test]
@@ -162,7 +249,10 @@ fn record_mismatch_is_reported() {
     files.push(("demo/hidden.py", b"X = 1\n".to_vec()));
     let new = build_wheel(d.path(), "demo", "1.1", &files, Some("demo/hidden.py"));
     let r = rules(None, &new);
-    assert!(r.contains(&(Severity::High, "record.mismatch".into())), "{r:?}");
+    assert!(
+        r.contains(&(Severity::High, "record.mismatch".into())),
+        "{r:?}"
+    );
 }
 
 #[test]
@@ -185,15 +275,40 @@ fn cli_exit_codes() {
     let bad = build_wheel(d.path(), "demo", "1.1", &files, None);
     let bin = env!("CARGO_BIN_EXE_wheeldrift");
 
-    let st = Command::new(bin).args(["diff"]).arg(&old).arg(&old).status().unwrap();
+    let st = Command::new(bin)
+        .args(["diff"])
+        .arg(&old)
+        .arg(&old)
+        .status()
+        .unwrap();
     assert_eq!(st.code(), Some(0));
-    let st = Command::new(bin).args(["diff"]).arg(&old).arg(&bad).status().unwrap();
+    let st = Command::new(bin)
+        .args(["diff"])
+        .arg(&old)
+        .arg(&bad)
+        .status()
+        .unwrap();
     assert_eq!(st.code(), Some(1));
-    let st = Command::new(bin).args(["diff", "--fail-on", "never"]).arg(&old).arg(&bad).status().unwrap();
+    let st = Command::new(bin)
+        .args(["diff", "--fail-on", "never"])
+        .arg(&old)
+        .arg(&bad)
+        .status()
+        .unwrap();
     assert_eq!(st.code(), Some(0));
-    let st = Command::new(bin).args(["diff"]).arg(&old).arg(d.path().join("missing.whl")).status().unwrap();
+    let st = Command::new(bin)
+        .args(["diff"])
+        .arg(&old)
+        .arg(d.path().join("missing.whl"))
+        .status()
+        .unwrap();
     assert_eq!(st.code(), Some(2));
-    let out = Command::new(bin).args(["diff", "--format", "json"]).arg(&old).arg(&bad).output().unwrap();
+    let out = Command::new(bin)
+        .args(["diff", "--format", "json"])
+        .arg(&old)
+        .arg(&bad)
+        .output()
+        .unwrap();
     let v: serde_json::Value = serde_json::from_slice(&out.stdout).unwrap();
     assert_eq!(v["findings"][0]["rule"], "startup-hook.pth-import");
 }

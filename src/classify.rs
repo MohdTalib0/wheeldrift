@@ -115,7 +115,11 @@ pub fn sniff_opaque(head: &[u8]) -> Option<String> {
         return Some("pickle data".into());
     }
     // Payloads often sit behind a short header, so also look a little way in.
-    if let Some(i) = head.windows(2).take(64).position(|w| w[0] == 0x78 && matches!(w[1], 0x9c | 0xda)) {
+    if let Some(i) = head
+        .windows(2)
+        .take(64)
+        .position(|w| w[0] == 0x78 && matches!(w[1], 0x9c | 0xda))
+    {
         if i > 0 && head.len() >= 512 && entropy(&head[i..]) > 7.0 {
             return Some(format!("zlib data at offset {i}"));
         }
@@ -141,10 +145,14 @@ pub fn classify(e: &Entry) -> Kind {
 
     if e.scheme == InstallScheme::SitePackages {
         if is_root(path) && ext == ".pth" {
-            return Kind::PthFile { import_lines: pth_import_lines(&e.head) };
+            return Kind::PthFile {
+                import_lines: pth_import_lines(&e.head),
+            };
         }
         if is_root(path) && ext == ".start" {
-            return Kind::StartFile { entry_points: start_entry_points(&e.head) };
+            return Kind::StartFile {
+                entry_points: start_entry_points(&e.head),
+            };
         }
         let top = path.split('/').next().unwrap_or("");
         let top_mod = top.strip_suffix(".py").unwrap_or(top);
@@ -167,7 +175,9 @@ pub fn classify(e: &Entry) -> Kind {
         }
     } else if let Some(reason) = sniff_opaque(&e.head) {
         // A "text" extension holding binary/packed content is itself suspicious.
-        return Kind::OpaqueData { reason: format!("{reason} in a {ext} file") };
+        return Kind::OpaqueData {
+            reason: format!("{reason} in a {ext} file"),
+        };
     }
     Kind::Other
 }
@@ -184,8 +194,14 @@ mod tests {
 
     #[test]
     fn sniffs_pickle_and_zlib() {
-        assert_eq!(sniff_opaque(&[0x80, 0x04, 0x95]).as_deref(), Some("pickle data"));
-        assert_eq!(sniff_opaque(&[0x78, 0x9c, 0x01]).as_deref(), Some("zlib data"));
+        assert_eq!(
+            sniff_opaque(&[0x80, 0x04, 0x95]).as_deref(),
+            Some("pickle data")
+        );
+        assert_eq!(
+            sniff_opaque(&[0x78, 0x9c, 0x01]).as_deref(),
+            Some("zlib data")
+        );
         assert_eq!(sniff_opaque(b"hello world"), None);
     }
 

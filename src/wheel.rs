@@ -178,7 +178,11 @@ pub fn read_wheel(path: &Path) -> Result<Wheel> {
     let mut archive = zip::ZipArchive::new(BufReader::new(file))
         .with_context(|| format!("not a valid zip archive: {}", path.display()))?;
     if archive.len() > MAX_ENTRIES {
-        bail!("{} has {} entries (limit {MAX_ENTRIES})", filename, archive.len());
+        bail!(
+            "{} has {} entries (limit {MAX_ENTRIES})",
+            filename,
+            archive.len()
+        );
     }
 
     let mut entries = BTreeMap::new();
@@ -198,7 +202,11 @@ pub fn read_wheel(path: &Path) -> Result<Wheel> {
         }
 
         let is_record = name.ends_with(".dist-info/RECORD");
-        let keep = if is_record { RECORD_MAX_BYTES } else { SNIFF_BYTES };
+        let keep = if is_record {
+            RECORD_MAX_BYTES
+        } else {
+            SNIFF_BYTES
+        };
         let mut hasher = Sha256::new();
         let mut head = Vec::new();
         let mut buf = [0u8; 64 * 1024];
@@ -281,12 +289,11 @@ fn check_record(entries: &BTreeMap<String, Entry>, record: Option<&str>) -> Vec<
                 path: path.clone(),
                 problem: "file in archive but not listed in RECORD".into(),
             }),
-            Some((hash, _)) if !hash.is_empty() && !e.truncated && *hash != e.sha256 => {
-                issues.push(RecordIssue {
+            Some((hash, _)) if !hash.is_empty() && !e.truncated && *hash != e.sha256 => issues
+                .push(RecordIssue {
                     path: path.clone(),
                     problem: "hash does not match RECORD".into(),
-                })
-            }
+                }),
             _ => {}
         }
     }
@@ -337,6 +344,9 @@ mod tests {
 
     #[test]
     fn csv_quotes() {
-        assert_eq!(split_csv_line("\"a,b\",sha256=x,3"), vec!["a,b", "sha256=x", "3"]);
+        assert_eq!(
+            split_csv_line("\"a,b\",sha256=x,3"),
+            vec!["a,b", "sha256=x", "3"]
+        );
     }
 }
