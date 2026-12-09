@@ -1,0 +1,198 @@
+//! Classify each wheel entry into a kind that matters for capability drift.
+
+use serde::Serialize;
+
+use crate::wheel::{Entry, InstallScheme};
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[serde(tag = "kind", rename_all = "snake_case")]
+pub enum Kind {
+    /// `.pth` at the site-packages root. Lines starting with `import` run at every interpreter start.
+    PthFile { import_lines: Vec<String> },
+    /// PEP 829 `.start` file at the site-packages root: entry points called at every interpreter start.
+    StartFile { entry_points: Vec<String> },
+    /// `sitecustomize` / `usercustomize` module or package at the site-packages root.
+    Customize,
+    /// Compiled native code (.so, .pyd, .dylib, .dll).
+    NativeCode,
+    /// Shipped Python bytecode (.pyc, .pyo).
+    Bytecode,
+    /// Non-Python file whose content looks executable or packed (pickle, compressed, high entropy).
+    OpaqueData { reason: String },
+    /// Installed into the environment's bin/Scripts directory.
+    Script,
+    /// Python source.
+    Python,
+    /// dist-info metadata.
+    Metadata,
+    /// Anything else.
+    Other,
+}
+
+const NATIVE_EXTS: &[&str] = &[".so", ".pyd", ".dylib", ".dll"];
+const PLAIN_TEXT_EXTS: &[&str] = &[
+    ".txt", ".md", ".rst", ".json", ".toml", ".cfg", ".ini", ".yaml", ".yml", ".html", ".css",
+    ".js", ".csv", ".typed", ".pyi", ".xml", ".svg", ".sh", ".bat", ".in", ".lock",
+];
+
+fn file_name(path: &str) -> &str {
+    path.rsplit('/').next().unwrap_or(path)
+}
+
+fn is_root(path: &str) -> bool {
+    !path.contains('/')
+}
+
+fn ext_lower(path: &str) -> String {
+    let name = file_name(path);
+    match name.rfind('.') {
+        Some(i) if i > 0 => name[i..].to_ascii_lowercase(),
+        _ => String::new(),
+    }
+}
+
+fn is_native(path: &str) -> bool {
+    let name = file_name(path).to_ascii_lowercase();
+    NATIVE_EXTS.iter().any(|e| name.ends_with(e)) || name.contains(".so.")
+}
+
+/// `site.py` executes a `.pth` line if it starts with `import` followed by a space or tab.
+pub fn pth_import_lines(content: &[u8]) -> Vec<String> {
+    String::from_utf8_lossy(content)
+        .lines()
+        .filter(|l| l.starts_with("import ") || l.starts_with("import\t"))
+        .map(|l| l.chars().take(200).collect())
+        .collect()
+}
+
+fn start_entry_points(content: &[u8]) -> Vec<String> {
+    String::from_utf8_lossy(content)
+        .lines()
+        .map(str::trim)
+        .filter(|l| !l.is_empty() && !l.starts_with('#'))
+        .map(|l| l.chars().take(200).collect())
+        .collect()
+}
+
+/// Shannon entropy in bits per byte.
+pub fn entropy(bytes: &[u8]) -> f64 {
+    if bytes.is_empty() {
+        return 0.0;
+    }
+    let mut counts = [0u64; 256];
+    for &b in bytes {
+        counts[b as usize] += 1;
+    }
+    let n = bytes.len() as f64;
+    counts
+        .iter()
+        .filter(|&&c| c > 0)
+        .map(|&c| {
+            let p = c as f64 / n;
+            -p * p.log2()
+        })
+        .sum()
+}
+
+/// Recognize packed or serialized content by magic bytes, then by entropy.
+pub fn sniff_opaque(head: &[u8]) -> Option<String> {
+    let magic: &[(&[u8], &str)] = &[
+        (b"\x1f\x8b", "gzip"),
+        (b"BZh", "bzip2"),
+        (b"\xfd7zXZ\x00", "xz"),
+        (b"PK\x03\x04", "zip"),
+        (b"\x28\xb5\x2f\xfd", "zstd"),
+    ];
+    for (m, name) in magic {
+        if head.starts_with(m) {
+            return Some(format!("{name} data"));
+        }
+    }
+    if head.len() >= 2 && head[0] == 0x78 && matches!(head[1], 0x01 | 0x5e | 0x9c | 0xda) {
+        return Some("zlib data".into());
+    }
+    if head.len() >= 2 && head[0] == 0x80 && (2..=5).contains(&head[1]) {
+        return Some("pickle data".into());
+    }
+    // Payloads often sit behind a short header, so also look a little way in.
+    if let Some(i) = head.windows(2).take(64).position(|w| w[0] == 0x78 && matches!(w[1], 0x9c | 0xda)) {
+        if i > 0 && head.len() >= 512 && entropy(&head[i..]) > 7.0 {
+            return Some(format!("zlib data at offset {i}"));
+        }
+    }
+    if head.len() >= 512 {
+        let e = entropy(head);
+        if e > 7.2 {
+            return Some(format!("high entropy ({e:.2} bits/byte)"));
+        }
+    }
+    None
+}
+
+pub fn classify(e: &Entry) -> Kind {
+    let path = e.install_path.as_str();
+    match e.scheme {
+        InstallScheme::DistInfo => return Kind::Metadata,
+        InstallScheme::Scripts => return Kind::Script,
+        _ => {}
+    }
+    let name = file_name(path);
+    let ext = ext_lower(path);
+
+    if e.scheme == InstallScheme::SitePackages {
+        if is_root(path) && ext == ".pth" {
+            return Kind::PthFile { import_lines: pth_import_lines(&e.head) };
+        }
+        if is_root(path) && ext == ".start" {
+            return Kind::StartFile { entry_points: start_entry_points(&e.head) };
+        }
+        let top = path.split('/').next().unwrap_or("");
+        let top_mod = top.strip_suffix(".py").unwrap_or(top);
+        if top_mod == "sitecustomize" || top_mod == "usercustomize" {
+            return Kind::Customize;
+        }
+    }
+    if is_native(path) {
+        return Kind::NativeCode;
+    }
+    if ext == ".pyc" || ext == ".pyo" {
+        return Kind::Bytecode;
+    }
+    if ext == ".py" || ext == ".pyw" {
+        return Kind::Python;
+    }
+    if !PLAIN_TEXT_EXTS.contains(&ext.as_str()) || name.is_empty() {
+        if let Some(reason) = sniff_opaque(&e.head) {
+            return Kind::OpaqueData { reason };
+        }
+    } else if let Some(reason) = sniff_opaque(&e.head) {
+        // A "text" extension holding binary/packed content is itself suspicious.
+        return Kind::OpaqueData { reason: format!("{reason} in a {ext} file") };
+    }
+    Kind::Other
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn pth_import_detection() {
+        let lines = pth_import_lines(b"/some/path\nimport os; os.system('x')\nimportlib\n");
+        assert_eq!(lines, vec!["import os; os.system('x')"]);
+    }
+
+    #[test]
+    fn sniffs_pickle_and_zlib() {
+        assert_eq!(sniff_opaque(&[0x80, 0x04, 0x95]).as_deref(), Some("pickle data"));
+        assert_eq!(sniff_opaque(&[0x78, 0x9c, 0x01]).as_deref(), Some("zlib data"));
+        assert_eq!(sniff_opaque(b"hello world"), None);
+    }
+
+    #[test]
+    fn entropy_bounds() {
+        assert!(entropy(&[0u8; 100]) < 0.01);
+        let all: Vec<u8> = (0..=255).collect();
+        assert!((entropy(&all) - 8.0).abs() < 1e-9);
+    }
+}
