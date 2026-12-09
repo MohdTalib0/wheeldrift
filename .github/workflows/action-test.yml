@@ -1,0 +1,88 @@
+# Runs the composite action from this checkout against two scratch repositories:
+# one with a benign upgrade (must pass) and one with known capability drift (must fail
+# and produce SARIF). Uses the released binary named in action.yml.
+name: action-test
+on:
+  push:
+    branches: [main]
+    paths: ["action.yml", ".github/workflows/action-test.yml"]
+  pull_request:
+    paths: ["action.yml", ".github/workflows/action-test.yml"]
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  action:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-24.04-arm, macos-15]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { persist-credentials: false }
+
+      - name: Build scratch repositories
+        shell: bash
+        run: |
+          set -euo pipefail
+          lock() {
+            printf 'version = 1\n'
+            while [ $# -gt 0 ]; do
+              printf '[[package]]\nname = "%s"\nversion = "%s"\nsource = { registry = "https://pypi.org/simple" }\n' "$1" "$2"
+              shift 2
+            done
+          }
+          mk() {  # dir, old lock args..., --, new lock args...
+            dir=$1; shift
+            old=(); while [ "$1" != "--" ]; do old+=("$1"); shift; done; shift
+            mkdir -p "$dir" && cd "$dir"
+            git init -q -b main
+            git -c user.name=ci -c user.email=ci@example.invalid commit -q --allow-empty -m init
+            lock "${old[@]}" > uv.lock
+            git add uv.lock
+            git -c user.name=ci -c user.email=ci@example.invalid commit -q -m base
+            lock "$@" > uv.lock
+            cd - >/dev/null
+          }
+          mk "$RUNNER_TEMP/clean" requests 2.34.1 -- requests 2.34.2
+          mk "$RUNNER_TEMP/drift" requests 2.34.1 duckdb 1.5.6 -- requests 2.34.2 duckdb 2.0.0
+
+      - name: Benign upgrade
+        id: clean
+        uses: ./
+        with:
+          working-directory: ${{ runner.temp }}/clean
+          base: HEAD
+
+      - name: Capability drift
+        id: drift
+        continue-on-error: true
+        uses: ./
+        with:
+          working-directory: ${{ runner.temp }}/drift
+          base: HEAD
+          sarif: wheeldrift.sarif
+
+      - name: Check outcomes
+        shell: bash
+        env:
+          CLEAN: ${{ steps.clean.outcome }}
+          DRIFT: ${{ steps.drift.outcome }}
+          SARIF: ${{ runner.temp }}/drift/wheeldrift.sarif
+        run: |
+          set -euo pipefail
+          echo "clean=$CLEAN drift=$DRIFT"
+          [ "$CLEAN" = success ] || { echo "::error::benign upgrade should pass"; exit 1; }
+          [ "$DRIFT" = failure ] || { echo "::error::duckdb 1.5.6 -> 2.0.0 should fail at high"; exit 1; }
+          python3 - "$SARIF" <<'PY'
+          import json, sys
+          run = json.load(open(sys.argv[1]))["runs"][0]
+          rules = {r["ruleId"] for r in run["results"]}
+          assert "native-code.new" in rules, rules
+          print("sarif ok:", sorted(rules))
+          PY

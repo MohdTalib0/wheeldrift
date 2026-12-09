@@ -27,10 +27,13 @@ inputs:
   args:
     description: Extra arguments for `wheeldrift lock-diff`.
     default: ""
+  working-directory:
+    description: Directory containing the lockfile (for monorepos). Paths in lockfile and sarif are relative to it.
+    default: "."
 
 outputs:
   sarif:
-    description: Path of the SARIF file, if written.
+    description: Path of the SARIF file, if written (relative to working-directory).
     value: ${{ inputs.sarif }}
 
 runs:
@@ -40,7 +43,7 @@ runs:
       shell: bash
       env:
         WD_VERSION: ${{ inputs.version }}
-        WD_REPO: ${{ github.action_repository }}
+        WD_REPO: ${{ github.action_repository || 'MohdTalib0/wheeldrift' }}
         GH_TOKEN: ${{ github.token }}
       run: |
         set -euo pipefail
@@ -58,7 +61,8 @@ runs:
         base="https://github.com/${WD_REPO}/releases/download/v${WD_VERSION}"
         curl -fsSL --retry 3 -o "$dir/wd.tar.gz" "$base/wheeldrift-${target}.tar.gz"
         curl -fsSL --retry 3 -o "$dir/wd.sha256" "$base/wheeldrift-${target}.tar.gz.sha256"
-        (cd "$dir" && echo "$(cut -d' ' -f1 wd.sha256)  wd.tar.gz" | sha256sum -c -)
+        if command -v sha256sum >/dev/null; then sum=(sha256sum); else sum=(shasum -a 256); fi
+        (cd "$dir" && echo "$(cut -d' ' -f1 wd.sha256)  wd.tar.gz" | "${sum[@]}" -c -)
         # Verify the build provenance attestation when the gh CLI is available.
         if command -v gh >/dev/null; then
           gh attestation verify "$dir/wd.tar.gz" --repo "$WD_REPO"
@@ -68,6 +72,7 @@ runs:
 
     - name: Fetch base revision
       shell: bash
+      working-directory: ${{ inputs.working-directory }}
       env:
         WD_BASE: ${{ inputs.base }}
         WD_BASE_REF: ${{ github.base_ref }}
@@ -85,6 +90,7 @@ runs:
 
     - name: Run wheeldrift lock-diff
       shell: bash
+      working-directory: ${{ inputs.working-directory }}
       env:
         WD_LOCKFILE: ${{ inputs.lockfile }}
         WD_FAIL_ON: ${{ inputs.fail-on }}
