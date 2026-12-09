@@ -333,14 +333,14 @@ pub fn diff(old: Option<&Wheel>, new: &Wheel) -> Report {
         );
     }
     for issue in &new.record_issues {
-        push(
-            &mut findings,
-            Severity::High,
-            "record.mismatch",
-            &issue.path,
-            issue.problem.clone(),
-        );
+        let (sev, rule) = if issue.serious {
+            (Severity::High, "record.mismatch")
+        } else {
+            (Severity::Low, "record.nonstandard")
+        };
+        push(&mut findings, sev, rule, &issue.path, issue.problem.clone());
     }
+
     if let Some(o) = old {
         let (a, b) = (o.total_size, new.total_size);
         if b > a.saturating_mul(2) && b - a > 1024 * 1024 {

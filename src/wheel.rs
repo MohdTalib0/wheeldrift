@@ -66,6 +66,8 @@ pub struct Entry {
 pub struct RecordIssue {
     pub path: String,
     pub problem: String,
+    /// false for cosmetic issues such as non-standard hash encodings.
+    pub serious: bool,
 }
 
 #[derive(Debug, Serialize)]
@@ -269,9 +271,11 @@ fn check_record(entries: &BTreeMap<String, Entry>, record: Option<&str>) -> Vec<
         issues.push(RecordIssue {
             path: "*.dist-info/RECORD".into(),
             problem: "RECORD missing".into(),
+            serious: true,
         });
         return issues;
     };
+    let mut nonstandard = 0usize;
     let mut listed: BTreeMap<String, (String, String)> = BTreeMap::new();
     for line in record.lines().filter(|l| !l.trim().is_empty()) {
         let f = split_csv_line(line);
@@ -288,29 +292,86 @@ fn check_record(entries: &BTreeMap<String, Entry>, record: Option<&str>) -> Vec<
             None if !is_record_or_sig => issues.push(RecordIssue {
                 path: path.clone(),
                 problem: "file in archive but not listed in RECORD".into(),
+                serious: true,
             }),
-            Some((hash, _)) if !hash.is_empty() && !e.truncated && *hash != e.sha256 => issues
-                .push(RecordIssue {
-                    path: path.clone(),
-                    problem: "hash does not match RECORD".into(),
-                }),
+            Some((hash, _)) if !hash.is_empty() && !e.truncated && *hash != e.sha256 => {
+                match hash_matches(hash, &e.sha256) {
+                    Some(true) => nonstandard += 1,
+                    Some(false) => issues.push(RecordIssue {
+                        path: path.clone(),
+                        problem: "hash does not match RECORD".into(),
+                        serious: true,
+                    }),
+                    None => {} // another algorithm (e.g. sha512): not verified by v0.1
+                }
+            }
             _ => {}
         }
+    }
+    if nonstandard > 0 {
+        issues.push(RecordIssue {
+            path: "*.dist-info/RECORD".into(),
+            problem: format!(
+                "{nonstandard} RECORD hash(es) use a non-standard encoding (hashes still match)"
+            ),
+            serious: false,
+        });
     }
     for path in listed.keys() {
         if !entries.contains_key(path) {
             issues.push(RecordIssue {
                 path: path.clone(),
                 problem: "listed in RECORD but missing from archive".into(),
+                serious: true,
             });
         }
     }
     issues
 }
 
+/// Compare a RECORD hash field with our standard `sha256=<urlsafe-b64>` value, tolerating
+/// encodings seen in the wild: upper-case algorithm names, padded base64 and hex digests.
+/// Returns None when the field uses an algorithm other than sha256.
+fn hash_matches(listed: &str, actual: &str) -> Option<bool> {
+    let (algo, digest) = listed.split_once('=')?;
+    if !algo.eq_ignore_ascii_case("sha256") {
+        return None;
+    }
+    let want = URL_SAFE_NO_PAD
+        .decode(actual.trim_start_matches("sha256="))
+        .ok()?;
+    let digest = digest.trim_end_matches('=');
+    let got = if digest.len() == 64 && digest.bytes().all(|b| b.is_ascii_hexdigit()) {
+        (0..32)
+            .map(|i| u8::from_str_radix(&digest[2 * i..2 * i + 2], 16).ok())
+            .collect::<Option<Vec<u8>>>()
+    } else {
+        URL_SAFE_NO_PAD
+            .decode(digest)
+            .or_else(|_| base64::engine::general_purpose::STANDARD_NO_PAD.decode(digest))
+            .ok()
+    };
+    Some(got.as_deref() == Some(want.as_slice()))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn tolerant_hash_compare() {
+        let actual = record_hash(&Sha256::digest(b"x"));
+        let b64 = actual.trim_start_matches("sha256=");
+        let hex: String = Sha256::digest(b"x")
+            .iter()
+            .map(|b| format!("{b:02x}"))
+            .collect();
+        assert_eq!(hash_matches(&format!("SHA256={b64}"), &actual), Some(true));
+        assert_eq!(hash_matches(&format!("sha256={hex}"), &actual), Some(true));
+        assert_eq!(hash_matches(&format!("sha256={b64}="), &actual), Some(true));
+        assert_eq!(hash_matches("sha256=AAAA", &actual), Some(false));
+        assert_eq!(hash_matches("sha512=AAAA", &actual), None);
+    }
 
     #[test]
     fn maps_data_dirs() {

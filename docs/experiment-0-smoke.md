@@ -40,3 +40,42 @@ For comparison, RogueOne's npm benign false-positive rate is about 5%, and Malos
   - Modified existing binaries are not reported.
   - Code-level changes in `.py` files are invisible to v0.1.
   - Malicious recall is not measured yet. That needs groups A, B and C.
+
+# Experiment 0b: held-out benign check (9 Dec 2026)
+
+**Setup:** packages ranked 501–1,000, none of which were used for tuning.
+- 435 usable packages (65 had fewer than two wheel releases), 1,282 pairs, 3.5 GB.
+- Same selection method as Experiment 0.
+- Ruleset frozen at commit `3054a43` before the data was downloaded.
+
+## Frozen-rules result (the honest number)
+
+| Level | Pairs | Rate |
+|---|---|---|
+| any finding | 44 | 3.43% |
+| medium or above | 21 | 1.64% |
+| **high or above** | **5** | **0.39%** |
+| critical | 0 | 0% |
+
+The 5 high pairs:
+- **aenum, 2 pairs:** `record.mismatch` on every file.
+- **bidict, 1 pair:** `record.mismatch` on every file.
+- **sentencepiece:** a new vendored `libgomp-<hash>.so.1.0.0`. The hash normalisation doesn't handle a `.so.N` suffix.
+- **hyperlink:** a new `.csv.gz` data file.
+
+## Parser bug found (fixed after the frozen measurement)
+
+The aenum and bidict RECORD files are not tampered with. They use non-standard hash encodings:
+- aenum writes the algorithm name in upper case (`SHA256=`).
+- bidict writes hex digests instead of urlsafe base64.
+
+wheeldrift compared the strings directly. It now decodes the digests and compares bytes. Encoding quirks are reported as `low` `record.nonstandard`, and real mismatches stay `high`.
+
+After that fix the held-out rate is **2 of 1,282 (0.16%) high or above**, close to the tuning set's 0.14%.
+
+**What to quote:** 0.39% with the ruleset frozen beforehand, and 0.16% after one parser bug fix. That fix corrects how RECORD is parsed; it doesn't change any detection threshold.
+
+## Still open
+
+- `libfoo-<hash>.so.N` hash normalisation (sentencepiece).
+- RECORD entries using sha384 or sha512 are not verified, because v0.1 only computes sha256. An attacker could exploit that. Fix this in v0.2.

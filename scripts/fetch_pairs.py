@@ -89,6 +89,7 @@ def main():
     ap.add_argument("out_dir")
     ap.add_argument("specs", nargs="*")
     ap.add_argument("--top", type=int, default=0)
+    ap.add_argument("--offset", type=int, default=0, help="skip the first N packages of the top list")
     ap.add_argument("--releases", type=int, default=4, help="releases per package (pairs = releases - 1)")
     ap.add_argument("--estimate", action="store_true", help="only report sizes, download nothing")
     ap.add_argument("--workers", type=int, default=8)
@@ -96,7 +97,7 @@ def main():
 
     specs = list(args.specs)
     if args.top:
-        rows = get_json(TOP_URL)["rows"][: args.top]
+        rows = get_json(TOP_URL)["rows"][args.offset : args.offset + args.top]
         specs += [r["project"] for r in rows]
 
     os.makedirs(args.out_dir, exist_ok=True)
