@@ -313,6 +313,9 @@ def group_b(ds, binary, out, limit):
                     base = pseudo_wheel(broot, name, bv, work / "base" / f"{norm(name)}-{bv}-py3-none-any.whl")
                     rec["baseline"] = {"version": bv, "file": f["filename"], "transform": "pseudo-wheel"}
                     rec["diff"] = run_wd(binary, ["diff", str(base), str(cand)])
+            rec["cand_path"] = str(cand)
+            if "baseline" in rec:
+                rec["base_path"] = str(base)
             rec["inspect"] = run_wd(binary, ["inspect", str(cand)])
             rec["diff_summary"] = summarise(rec.get("diff"))
             rec["inspect_summary"] = summarise(rec["inspect"])
