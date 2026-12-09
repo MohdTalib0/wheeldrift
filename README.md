@@ -4,14 +4,14 @@
 
 wheeldrift compares a new release of a PyPI package with the last version you trusted. It reports newly added ways to run code or hide behaviour:
 
-- startup hooks
-- native code
-- opaque data files
-- new install locations
+- startup hooks (`.pth` files, autoload entry points)
+- code that runs on import and gains network, process, exec, decode or credential access
+- native code, including native code disguised under another extension
+- opaque data files, new install locations, RECORD mismatches and publisher changes
 
 It is meant to run in CI before an upgrade lands.
 
-The 2026 PyPI compromises (litellm 1.82.8, litellm 1.107.0, the DevGating packages) all added something on this list. None of them needed a code review to spot.
+Of 32 known hijacked releases from 2024–2026 with a clean earlier release (litellm, telnyx, xinference, lightning, durabletask, the Hades wave and others), 30 added something on this list. The other two, ultralytics 8.3.41 and 8.3.42, changed code that already had those capabilities. See [Evaluation](#evaluation).
 
 > wheeldrift reports **changes**. It does not prove a wheel is safe, and it is not a sandbox.
 
@@ -89,7 +89,7 @@ Exit codes:
 
 ## What it detects
 
-### Code capabilities (v0.2)
+### Code capabilities
 
 Each changed `.py` file is parsed with Ruff's parser; nothing is executed. The tool reports capabilities the file gains: network, process, dynamic exec, decode, deserialize (pickle/marshal), ctypes, environment reads, credential paths and raw-IP URLs.
 
@@ -123,7 +123,7 @@ This looks up each wheel's PEP 740 Trusted Publisher attestation through PyPI's 
 
 This only helps packages that already attest: about 35–43% of release pairs in our samples.
 
-### File-level rules (v0.1)
+### File-level rules
 
 | Rule | Severity | Catches |
 |---|---|---|
@@ -170,6 +170,9 @@ Wheels are treated as untrusted zip archives. wheeldrift never extracts, install
 
 ## Status
 
-v0.2 (pre-release, not yet published), Apache-2.0.
+v0.3.0 (ruleset 2026.12.2), on [PyPI](https://pypi.org/project/wheeldrift/) and [GitHub Releases](https://github.com/MohdTalib0/wheeldrift/releases). Apache-2.0. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
-Planned next: a held-out evaluation write-up, sdist support, and an opt-in PR comment.
+Planned next:
+- comparing a wheel with its tagged source, for attacks that add no new capability (ultralytics 8.3.41);
+- sdist and `setup.py` support;
+- an opt-in pull-request comment.
