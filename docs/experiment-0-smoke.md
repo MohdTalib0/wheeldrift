@@ -115,3 +115,31 @@ All of these now fire:
 - **telnyx and durabletask style:** a download plus a process launch at import time. High.
 - **Secrets plus network on import:** critical.
 - **Metadata:** a new `pytest11` autoload plugin is high, and a new console script is medium.
+
+# Experiment 2: provenance drift (`--provenance`) on the benign sets (9 Dec 2026)
+
+**Method:** each wheel's sha256 was checked against PyPI, then its Integrity API provenance was fetched. The rules were adjusted once on the tuning set (a workflow change in the same repository went from high to medium) and frozen at `eda2b3a` before the held-out run.
+
+| Set | Pairs | Either side attested | `lost` (high) | `repository-changed` (high) | `workflow-changed` (medium) |
+|---|---|---|---|---|---|
+| Tuning (top 500) | 1,431 | 622 (43%) | 3 | 1 | 2 |
+| **Held-out (501–1,000), frozen** | 1,282 | 447 (35%) | 1 | 9 | 4 |
+
+On the held-out set, provenance adds **10 high pairs (0.78% of all pairs; 2.2% of attested pairs)**.
+
+## What the held-out highs were
+
+All of these look benign, and all are real publisher changes:
+- **Six explosion packages** (murmurhash, blis, preshed, cymem, confection, weasel) moved from per-package repositories to the central `explosion/wheelmonger` repository.
+- **Three projects moved owner:** msgspec (`jcrist` to `msgspec`), import-linter (`seddonym` to `import-linter`), and hydra (`facebookresearch` to `hydra-ecosystem`).
+- **databricks-labs-blueprint 0.13.0** lost its attestation.
+
+## Reading
+
+- **`lost` is rare and specific:** 4 of 2,713 pairs.
+- **`repository-changed` is mostly organisational change, but it is exactly what a lookalike-fork release looks like.** A change of repository within the same owner (the explosion case) could reasonably be medium. A change of owner should stay high. That refinement has not been applied yet; it needs a fresh held-out set.
+- **Each event happens once per package.** Once the Phase 2 baseline and `accept` command exist, accepting a publisher move silences it for later releases.
+
+## Coverage limit, verified
+
+litellm 1.82.4–1.82.6 and telnyx 4.86–4.87.0 had no attestations. The March 2026 attacks would therefore show `never-attested` (low), not `lost`. On these sets, 57–65% of pairs have no provenance on either side.

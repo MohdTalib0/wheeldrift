@@ -24,6 +24,9 @@ wheeldrift diff demo-1.0-py3-none-any.whl demo-1.1-py3-none-any.whl
 # Inspect a single wheel (first releases, brand-new packages)
 wheeldrift inspect demo-1.1-py3-none-any.whl --format json
 
+# Also compare Trusted Publisher provenance (queries pypi.org)
+wheeldrift diff old.whl new.whl --provenance
+
 # Audit-only: report, never fail
 wheeldrift diff old.whl new.whl --fail-on never
 ```
@@ -55,6 +58,20 @@ Base64, zlib and gzip literals are decoded recursively, and any Python found ins
 | `metadata.new-dependency` / `metadata.new-command` | medium |
 
 Test modules (`tests/`, `test_*.py`, `conftest.py`) are capped at low, because normal imports don't load them.
+
+### Publisher provenance (`--provenance`, network)
+
+This looks up each wheel's PEP 740 Trusted Publisher attestation through PyPI's Integrity API. It first checks that the local file is byte-identical to the copy on the index.
+
+| Rule | Severity |
+|---|---|
+| `provenance.lost` (previous release attested, this one not) | high |
+| `provenance.repository-changed` | high |
+| `provenance.workflow-changed` (same repository) | medium |
+| `provenance.unavailable` (file not on the index, hash differs, network error) | medium |
+| `provenance.environment-changed`, `provenance.gained`, `provenance.never-attested` | low |
+
+This only helps packages that already attest: about 35–43% of release pairs in our samples.
 
 ### File-level rules (v0.1)
 
