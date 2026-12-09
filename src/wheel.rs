@@ -13,7 +13,7 @@ use anyhow::{bail, Context, Result};
 use base64::engine::general_purpose::URL_SAFE_NO_PAD;
 use base64::Engine;
 use serde::Serialize;
-use sha2::{Digest, Sha256};
+use sha2::{Digest, Sha256, Sha384, Sha512};
 
 /// Max entries in one wheel.
 const MAX_ENTRIES: usize = 200_000;
@@ -25,6 +25,8 @@ const MAX_TOTAL_BYTES: u64 = 4 * 1024 * 1024 * 1024;
 const SNIFF_BYTES: usize = 64 * 1024;
 /// RECORD is read in full up to this size.
 const RECORD_MAX_BYTES: usize = 32 * 1024 * 1024;
+/// Python source, .pth and metadata files are kept in full up to this size for parsing.
+const SOURCE_MAX_BYTES: usize = 8 * 1024 * 1024;
 
 /// Where an entry ends up after `pip install`.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]
@@ -57,7 +59,12 @@ pub struct Entry {
     pub truncated: bool,
     /// urlsafe-base64 sha256 of the bytes read, in RECORD format.
     pub sha256: String,
-    /// First bytes of the entry, for sniffing. Not serialized.
+    /// sha384 and sha512 of the same bytes (urlsafe base64, no padding), for RECORDs that use them.
+    #[serde(skip)]
+    pub sha384: String,
+    #[serde(skip)]
+    pub sha512: String,
+    /// First bytes of the entry, for sniffing (full content for Python source and metadata). Not serialized.
     #[serde(skip)]
     pub head: Vec<u8>,
 }
@@ -204,12 +211,23 @@ pub fn read_wheel(path: &Path) -> Result<Wheel> {
         }
 
         let is_record = name.ends_with(".dist-info/RECORD");
+        let lower = name.to_ascii_lowercase();
+        let is_text_meta = lower.ends_with(".dist-info/metadata")
+            || lower.ends_with(".dist-info/entry_points.txt");
         let keep = if is_record {
             RECORD_MAX_BYTES
+        } else if lower.ends_with(".py")
+            || lower.ends_with(".pyw")
+            || lower.ends_with(".pth")
+            || is_text_meta
+        {
+            SOURCE_MAX_BYTES
         } else {
             SNIFF_BYTES
         };
         let mut hasher = Sha256::new();
+        let mut h384 = Sha384::new();
+        let mut h512 = Sha512::new();
         let mut head = Vec::new();
         let mut buf = [0u8; 64 * 1024];
         let mut read: u64 = 0;
@@ -224,6 +242,8 @@ pub fn read_wheel(path: &Path) -> Result<Wheel> {
                 break;
             }
             hasher.update(&buf[..n]);
+            h384.update(&buf[..n]);
+            h512.update(&buf[..n]);
             if head.len() < keep {
                 let take = (keep - head.len()).min(n);
                 head.extend_from_slice(&buf[..take]);
@@ -246,6 +266,8 @@ pub fn read_wheel(path: &Path) -> Result<Wheel> {
                 size: read,
                 truncated,
                 sha256: record_hash(&hasher.finalize()),
+                sha384: URL_SAFE_NO_PAD.encode(h384.finalize()),
+                sha512: URL_SAFE_NO_PAD.encode(h512.finalize()),
                 head,
             },
         );
@@ -295,14 +317,21 @@ fn check_record(entries: &BTreeMap<String, Entry>, record: Option<&str>) -> Vec<
                 serious: true,
             }),
             Some((hash, _)) if !hash.is_empty() && !e.truncated && *hash != e.sha256 => {
-                match hash_matches(hash, &e.sha256) {
+                match hash_matches(hash, e) {
                     Some(true) => nonstandard += 1,
                     Some(false) => issues.push(RecordIssue {
                         path: path.clone(),
                         problem: "hash does not match RECORD".into(),
                         serious: true,
                     }),
-                    None => {} // another algorithm (e.g. sha512): not verified by v0.1
+                    None => issues.push(RecordIssue {
+                        path: path.clone(),
+                        problem: format!(
+                            "RECORD uses an unsupported hash algorithm ({})",
+                            hash.split('=').next().unwrap_or("")
+                        ),
+                        serious: true,
+                    }),
                 }
             }
             _ => {}
@@ -329,20 +358,21 @@ fn check_record(entries: &BTreeMap<String, Entry>, record: Option<&str>) -> Vec<
     issues
 }
 
-/// Compare a RECORD hash field with our standard `sha256=<urlsafe-b64>` value, tolerating
-/// encodings seen in the wild: upper-case algorithm names, padded base64 and hex digests.
-/// Returns None when the field uses an algorithm other than sha256.
-fn hash_matches(listed: &str, actual: &str) -> Option<bool> {
+/// Compare a RECORD hash field with the entry's computed digests, tolerating encodings seen
+/// in the wild: upper-case algorithm names, padded base64 and hex digests.
+/// Returns None when the field uses an algorithm we do not compute.
+fn hash_matches(listed: &str, e: &Entry) -> Option<bool> {
     let (algo, digest) = listed.split_once('=')?;
-    if !algo.eq_ignore_ascii_case("sha256") {
-        return None;
-    }
-    let want = URL_SAFE_NO_PAD
-        .decode(actual.trim_start_matches("sha256="))
-        .ok()?;
+    let ours = match algo.to_ascii_lowercase().as_str() {
+        "sha256" => e.sha256.trim_start_matches("sha256="),
+        "sha384" => e.sha384.as_str(),
+        "sha512" => e.sha512.as_str(),
+        _ => return None,
+    };
+    let want = URL_SAFE_NO_PAD.decode(ours).ok()?;
     let digest = digest.trim_end_matches('=');
-    let got = if digest.len() == 64 && digest.bytes().all(|b| b.is_ascii_hexdigit()) {
-        (0..32)
+    let got = if digest.len() == want.len() * 2 && digest.bytes().all(|b| b.is_ascii_hexdigit()) {
+        (0..want.len())
             .map(|i| u8::from_str_radix(&digest[2 * i..2 * i + 2], 16).ok())
             .collect::<Option<Vec<u8>>>()
     } else {
@@ -360,17 +390,33 @@ mod tests {
 
     #[test]
     fn tolerant_hash_compare() {
-        let actual = record_hash(&Sha256::digest(b"x"));
-        let b64 = actual.trim_start_matches("sha256=");
-        let hex: String = Sha256::digest(b"x")
+        let data = b"x";
+        let e = Entry {
+            archive_path: "a.py".into(),
+            install_path: "a.py".into(),
+            scheme: InstallScheme::SitePackages,
+            size: 1,
+            truncated: false,
+            sha256: record_hash(&Sha256::digest(data)),
+            sha384: URL_SAFE_NO_PAD.encode(Sha384::digest(data)),
+            sha512: URL_SAFE_NO_PAD.encode(Sha512::digest(data)),
+            head: data.to_vec(),
+        };
+        let b64 = e.sha256.trim_start_matches("sha256=").to_string();
+        let hex: String = Sha256::digest(data)
             .iter()
             .map(|b| format!("{b:02x}"))
             .collect();
-        assert_eq!(hash_matches(&format!("SHA256={b64}"), &actual), Some(true));
-        assert_eq!(hash_matches(&format!("sha256={hex}"), &actual), Some(true));
-        assert_eq!(hash_matches(&format!("sha256={b64}="), &actual), Some(true));
-        assert_eq!(hash_matches("sha256=AAAA", &actual), Some(false));
-        assert_eq!(hash_matches("sha512=AAAA", &actual), None);
+        assert_eq!(hash_matches(&format!("SHA256={b64}"), &e), Some(true));
+        assert_eq!(hash_matches(&format!("sha256={hex}"), &e), Some(true));
+        assert_eq!(hash_matches(&format!("sha256={b64}="), &e), Some(true));
+        assert_eq!(hash_matches("sha256=AAAA", &e), Some(false));
+        assert_eq!(
+            hash_matches(&format!("sha512={}", e.sha512), &e),
+            Some(true)
+        );
+        assert_eq!(hash_matches("sha512=AAAA", &e), Some(false));
+        assert_eq!(hash_matches("md5=AAAA", &e), None);
     }
 
     #[test]

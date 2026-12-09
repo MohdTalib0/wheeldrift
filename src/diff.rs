@@ -5,6 +5,7 @@ use std::collections::{BTreeMap, BTreeSet};
 use serde::Serialize;
 
 use crate::classify::{classify, Kind};
+use crate::pycap::{self, Cap, FileCaps, Scope};
 use crate::wheel::{Entry, InstallScheme, Wheel};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, clap::ValueEnum)]
@@ -103,7 +104,9 @@ fn stable_key(e: &Entry, version: &str) -> String {
 /// A capability *kind* within a top-level directory, e.g. ("numpy", "native") or ("botocore", "opaque:gzip").
 /// A new file of a kind the package already had is much less interesting than a new kind.
 fn capability_tag(e: &Entry, kind: &Kind) -> Option<(String, String)> {
-    let top = e.install_path.split('/').next().unwrap_or("").to_string();
+    let top = e.install_path.split('/').next().unwrap_or("");
+    // auditwheel/delocate vendor libraries into `<pkg>.libs/` or `<pkg>/.dylibs/`.
+    let top = top.strip_suffix(".libs").unwrap_or(top).to_string();
     let tag = match kind {
         Kind::NativeCode => "native".to_string(),
         Kind::Bytecode => "bytecode".to_string(),
@@ -279,6 +282,232 @@ fn entry_findings(
 
 /// Compare `new` against `old`. With `old = None`, every capability in `new` is reported
 /// (useful for first releases and brand-new packages).
+fn is_python_source(e: &Entry) -> bool {
+    if e.scheme == InstallScheme::DistInfo {
+        return false;
+    }
+    let p = e.install_path.to_ascii_lowercase();
+    p.ends_with(".py") || p.ends_with(".pyw")
+}
+
+/// Test modules are not imported by normal use of a package (only by test runners).
+fn is_test_file(path: &str) -> bool {
+    let name = path.rsplit('/').next().unwrap_or(path);
+    name == "conftest.py"
+        || name.starts_with("test_")
+        || name.ends_with("_test.py")
+        || path
+            .split('/')
+            .any(|d| d == "tests" || d == "test" || d == "testing")
+}
+
+fn file_caps(e: &Entry) -> FileCaps {
+    pycap::extract(&String::from_utf8_lossy(&e.head))
+}
+
+/// Capabilities that matter when they newly appear in import-time code.
+fn import_time_severity(cap: Cap) -> Severity {
+    match cap {
+        Cap::DecodeExec => Severity::Critical,
+        Cap::EncodedCode => Severity::High,
+        Cap::Network
+        | Cap::Process
+        | Cap::DynamicExec
+        | Cap::Deserialize
+        | Cap::NativeFfi
+        | Cap::IpUrl => Severity::High,
+        // A path string alone is common in tooling; with network use it becomes critical below.
+        Cap::CredentialPath => Severity::Medium,
+        Cap::Env | Cap::Decode => Severity::Low,
+    }
+}
+
+/// Diff code capabilities file by file. A capability is reported when a file gains it.
+/// Severity depends on scope (import time vs inside a function) and on whether the
+/// package already had that capability elsewhere.
+fn code_findings(old: Option<&Wheel>, new: &Wheel, out: &mut Vec<Finding>) {
+    let mut old_files: BTreeMap<String, (&Entry, FileCaps)> = BTreeMap::new();
+    let mut pkg_import_time: BTreeSet<Cap> = BTreeSet::new();
+    let mut pkg_any: BTreeSet<Cap> = BTreeSet::new();
+    if let Some(o) = old {
+        for e in o.entries.values().filter(|e| is_python_source(e)) {
+            let fc = file_caps(e);
+            for (cap, scope) in fc.set() {
+                pkg_any.insert(cap);
+                if scope == Scope::ImportTime {
+                    pkg_import_time.insert(cap);
+                }
+            }
+            old_files.insert(stable_key(e, &o.version), (e, fc));
+        }
+    }
+
+    for e in new.entries.values().filter(|e| is_python_source(e)) {
+        let prev = old_files.get(&stable_key(e, &new.version));
+        if let Some((oe, _)) = prev {
+            if oe.sha256 == e.sha256 {
+                continue;
+            }
+        }
+        let fc = file_caps(e);
+        let before = prev.map(|(_, c)| c.set()).unwrap_or_default();
+        let mut gained_import_time = BTreeSet::new();
+        for h in &fc.hits {
+            if before.contains(&(h.cap, h.scope)) {
+                continue;
+            }
+            let loc = format!("{}:{}", e.archive_path, h.line);
+            let cap = h.cap.as_str();
+            match h.scope {
+                Scope::ImportTime => {
+                    gained_import_time.insert(h.cap);
+                    let mut sev = import_time_severity(h.cap);
+                    let mut note = "";
+                    if h.cap != Cap::DecodeExec
+                        && sev == Severity::High
+                        && pkg_import_time.contains(&h.cap)
+                    {
+                        sev = Severity::Low;
+                        note = " (package already does this at import time elsewhere)";
+                    }
+                    if h.cap != Cap::DecodeExec && is_test_file(&e.install_path) {
+                        sev = Severity::Low;
+                        note = " (test module, not imported by normal use)";
+                    }
+                    push(
+                        out,
+                        sev,
+                        &format!("code.import-time.{cap}"),
+                        &loc,
+                        format!(
+                            "file gains {cap} in code that runs on import: {}{note}",
+                            h.evidence
+                        ),
+                    );
+                }
+                Scope::Deferred => {
+                    let (sev, why) = match h.cap {
+                        Cap::DecodeExec => (Some(Severity::High), "decoded data is executed"),
+                        Cap::EncodedCode => (
+                            Some(Severity::Medium),
+                            "Python code hidden in an encoded string",
+                        ),
+                        Cap::CredentialPath | Cap::IpUrl if !pkg_any.contains(&h.cap) => {
+                            (Some(Severity::Medium), "first time in this package")
+                        }
+                        Cap::Network
+                        | Cap::Process
+                        | Cap::DynamicExec
+                        | Cap::Deserialize
+                        | Cap::NativeFfi
+                            if old.is_some() && !pkg_any.contains(&h.cap) =>
+                        {
+                            (Some(Severity::Medium), "first time in this package")
+                        }
+                        _ => (None, ""),
+                    };
+                    let sev = if is_test_file(&e.install_path) && h.cap != Cap::DecodeExec {
+                        sev.map(|_| Severity::Low)
+                    } else {
+                        sev
+                    };
+                    if let Some(sev) = sev {
+                        push(
+                            out,
+                            sev,
+                            &format!("code.new-capability.{cap}"),
+                            &loc,
+                            format!("file gains {cap} inside a function ({why}): {}", h.evidence),
+                        );
+                    }
+                }
+            }
+        }
+        // Reading secrets and talking to the network, both at import time, with at least one new.
+        let it: BTreeSet<Cap> = fc
+            .set()
+            .into_iter()
+            .filter(|(_, s)| *s == Scope::ImportTime)
+            .map(|(c, _)| c)
+            .collect();
+        if it.contains(&Cap::Network)
+            && (it.contains(&Cap::Env) || it.contains(&Cap::CredentialPath))
+            && (gained_import_time.contains(&Cap::Network)
+                || gained_import_time.contains(&Cap::CredentialPath))
+        {
+            push(
+                out,
+                Severity::Critical,
+                "code.import-time.secrets-and-network",
+                &e.archive_path,
+                "code that runs on import now reads secrets or environment and uses the network"
+                    .into(),
+            );
+        }
+    }
+}
+
+fn metadata_findings(old: &Wheel, new: &Wheel, out: &mut Vec<Finding>) {
+    let (a, b) = (crate::metadata::parse(old), crate::metadata::parse(new));
+    let meta_path = format!("{}-{}.dist-info/METADATA", new.dist_name, new.version);
+    for (name, (raw, extra_only)) in &b.requires {
+        if !a.requires.contains_key(name) {
+            let (sev, kind) = if *extra_only {
+                (Severity::Low, "optional")
+            } else {
+                (Severity::Medium, "required")
+            };
+            push(
+                out,
+                sev,
+                "metadata.new-dependency",
+                &meta_path,
+                format!("new {kind} dependency: {raw}"),
+            );
+        }
+    }
+    let ep_path = format!(
+        "{}-{}.dist-info/entry_points.txt",
+        new.dist_name, new.version
+    );
+    let old_groups: BTreeSet<&String> = a.entry_points.keys().map(|(g, _)| g).collect();
+    for ((group, name), target) in &b.entry_points {
+        if a.entry_points.contains_key(&(group.clone(), name.clone())) {
+            continue;
+        }
+        let (sev, rule) = if crate::metadata::AUTOLOAD_GROUPS.contains(&group.as_str()) {
+            (Severity::High, "metadata.new-autoload-plugin")
+        } else if group == "console_scripts" || group == "gui_scripts" {
+            (Severity::Medium, "metadata.new-command")
+        } else if !old_groups.contains(group) {
+            (Severity::Low, "metadata.new-entry-point-group")
+        } else {
+            continue;
+        };
+        push(
+            out,
+            sev,
+            rule,
+            &ep_path,
+            format!("new [{group}] entry point {name} = {target}"),
+        );
+    }
+    let removed: Vec<&String> = a.identity.difference(&b.identity).collect();
+    let added: Vec<&String> = b.identity.difference(&a.identity).collect();
+    if !added.is_empty() && !removed.is_empty() {
+        push(
+            out,
+            Severity::Low,
+            "metadata.identity-changed",
+            &meta_path,
+            format!(
+                "author/maintainer/URL metadata changed: removed {:?}, added {:?}",
+                removed, added
+            ),
+        );
+    }
+}
+
 pub fn diff(old: Option<&Wheel>, new: &Wheel) -> Report {
     let mut findings = Vec::new();
 
@@ -321,6 +550,11 @@ pub fn diff(old: Option<&Wheel>, new: &Wheel) -> Report {
                 );
             }
         }
+    }
+
+    code_findings(old, new, &mut findings);
+    if let Some(o) = old {
+        metadata_findings(o, new, &mut findings);
     }
 
     for path in &new.unsafe_paths {

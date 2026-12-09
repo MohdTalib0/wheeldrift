@@ -5,4 +5,6 @@
 
 pub mod classify;
 pub mod diff;
+pub mod metadata;
+pub mod pycap;
 pub mod wheel;
