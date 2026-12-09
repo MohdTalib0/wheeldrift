@@ -36,7 +36,27 @@ Exit codes:
 | `1` | Drift found |
 | `2` | Error |
 
-## What v0.1 detects (file-level, no code parsing yet)
+## What it detects
+
+### Code capabilities (v0.2)
+
+Each changed `.py` file is parsed with Ruff's parser; nothing is executed. The tool reports capabilities the file gains: network, process, dynamic exec, decode, deserialize (pickle/marshal), ctypes, environment reads, credential paths and raw-IP URLs.
+
+Base64, zlib and gzip literals are decoded recursively, and any Python found inside them is analysed too.
+
+| Rule | Severity |
+|---|---|
+| `code.import-time.decode-exec` (e.g. `exec(b64decode(...))` on import) | critical |
+| `code.import-time.secrets-and-network` | critical |
+| `code.import-time.<capability>`, new in code that runs on import, and the package never did it on import before | high |
+| `code.import-time.encoded-code` | high |
+| `code.new-capability.<capability>`, inside a function, and the package never had it | medium |
+| `metadata.new-autoload-plugin` (e.g. `pytest11`) | high |
+| `metadata.new-dependency` / `metadata.new-command` | medium |
+
+Test modules (`tests/`, `test_*.py`, `conftest.py`) are capped at low, because normal imports don't load them.
+
+### File-level rules (v0.1)
 
 | Rule | Severity | Catches |
 |---|---|---|

@@ -79,3 +79,39 @@ After that fix the held-out rate is **2 of 1,282 (0.16%) high or above**, close 
 
 - `libfoo-<hash>.so.N` hash normalisation (sentencepiece).
 - RECORD entries using sha384 or sha512 are not verified, because v0.1 only computes sha256. An attacker could exploit that. Fix this in v0.2.
+
+# Experiment 1: v0.2 engine on the benign sets (9 Dec 2026)
+
+**Engine:** v0.2. It adds Python code-capability diffing (Ruff parser), metadata drift, recursive decoding of encoded literals, and sha384/sha512 RECORD checks. The ruleset was frozen at commit `e841140` before the held-out run.
+
+| Set | Pairs | High or above | Critical | Medium or above | Run time |
+|---|---|---|---|---|---|
+| Tuning (top 500) | 1,431 | 3 (0.21%) | 0 | 51 (3.56%) | 23 s |
+| **Held-out (501–1,000), frozen** | 1,282 | **4 (0.31%)** | 0 | 80 (6.24%) | 12 s |
+
+Most medium findings are `metadata.new-dependency`: 43 held-out pairs, 3.4%. Mediums do not fail CI by default.
+
+## The held-out high findings
+
+| Pair | Finding | Real change? |
+|---|---|---|
+| triton 3.7.1→3.8.0 | `ctypes.POINTER` at import time in a new module | Yes, benign |
+| patsy 0.5.6→1.0.1 | module-level `exec("from patsy.builtins import *", …)` | Yes, benign. The executed string is a constant. |
+| locket 0.2.1→1.0.0 | `ctypes.WinDLL('kernel32')` at import time (Windows locking) | Yes, benign |
+| hyperlink 20.0.1→21.0.0 | new `.csv.gz` data file | Yes, benign |
+
+On the tuning set, torch 2.15.0 is flagged because a new module runs `nvidia-smi` through `subprocess` on import. That is also a real, benign capability gain.
+
+All 7 high findings across both sets are true capability changes. None is a parsing error. Whether they count as false alarms depends on policy: wheeldrift's job is to surface new import-time capabilities for review, and these are exactly that.
+
+## Possible refinement, not applied
+
+`exec`/`eval` of a constant string literal (patsy) could be downgraded, because no runtime data is executed. Any refinement must be judged on a new held-out set (ranks 1,001–1,500), not this one.
+
+## Incident fixtures (synthetic, harmless)
+
+All of these now fire:
+- **litellm 1.82.7 style:** decode→exec injected into an existing module. Critical.
+- **telnyx and durabletask style:** a download plus a process launch at import time. High.
+- **Secrets plus network on import:** critical.
+- **Metadata:** a new `pytest11` autoload plugin is high, and a new console script is medium.
