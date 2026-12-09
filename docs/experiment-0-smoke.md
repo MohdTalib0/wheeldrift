@@ -143,3 +143,47 @@ All of these look benign, and all are real publisher changes:
 ## Coverage limit, verified
 
 litellm 1.82.4–1.82.6 and telnyx 4.86–4.87.0 had no attestations. The March 2026 attacks would therefore show `never-attested` (low), not `lost`. On these sets, 57–65% of pairs have no provenance on either side.
+
+# Experiment 3: fresh set, ranks 1,001–1,500 (9 Dec 2026)
+
+**Setup:** 459 usable packages, 1,339 release pairs, 5.8 GB, none seen before. Both rule versions ran on this set with `--provenance`:
+- **f2eab48:** before the two refinements.
+- **068a89d:** with them, frozen before download.
+
+| Rules | Content high+ | Provenance high+ | All high+ | Critical |
+|---|---|---|---|---|
+| f2eab48 (before refinements) | 9 (0.67%) | 2 (0.15%) | 11 (0.82%) | 1 |
+| **068a89d (frozen refinements)** | 9 (0.67%) | 2 (0.15%) | **11 (0.82%)** | 1 |
+| after two fixes found on this set | 5 (0.37%) | 2 (0.15%) | 7 (0.52%) | 0 |
+
+**The refinements had no effect on this set.**
+- No constant-string `exec` appeared at import time.
+- No same-owner repository move appeared.
+
+They are kept because they are principled, but there is no evidence yet that they reduce noise.
+
+## Issues found on this set, and fixed afterwards
+
+1. **Bug: `.pth` files were matched by name only.** google-generativeai renamed its setuptools namespace shim from `...-py3.12-nspkg.pth` to `...-py3.13-nspkg.pth` with identical content. This produced the only critical finding. `.pth` import lines are now compared by content against every old `.pth` file.
+2. **Policy: METADATA-only RECORD mismatch moved from high to medium.** c7n-org's build rewrites METADATA after RECORD (10,598 bytes listed, 10,610 actual) in three consecutive releases. A mismatch in any installed file stays high.
+
+The rate after the fixes (0.52%) was measured on the set the fixes came from, so it is optimistic. The frozen figure to quote is 0.82%.
+
+## The remaining high findings (all real capability changes)
+
+- **jpype1:** new top-level `_jpype.so`.
+- **pyopengl 3.1.9:** a pure wheel newly ships 12 Windows DLLs.
+- **harbor-rewardkit 0.2.4:** new worker bootstrap modules call `ctypes.CDLL` and `os.execvpe` on import.
+- **plumbum 2.0.0:** `ctypes.WinDLL` on import.
+- **livekit 0.2.0:** `ctypes.CDLL` on import.
+- **pip-tools 7.7.0:** published from `pypa/pip-tools` instead of `jazzband/pip-tools`, a real change of owner.
+- **rasterio 1.5.1:** lost its attestation.
+
+## Summary across all three benign sets, rules frozen before each run
+
+| Set | Content high+ | With provenance |
+|---|---|---|
+| Held-out 501–1,000 | 0.31% | about 1.1% |
+| Fresh 1,001–1,500 | 0.67% | 0.82% |
+
+Every high finding reviewed so far reflects a real change in what the package does or who publishes it. The noise is benign change, not misparsing. The exceptions are the bugs listed above, now fixed.

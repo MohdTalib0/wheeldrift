@@ -154,6 +154,7 @@ fn entry_findings(
     kind: &Kind,
     old_kind: Option<&Kind>,
     known_kind: bool,
+    old_pth_lines: &BTreeSet<String>,
     out: &mut Vec<Finding>,
 ) {
     let p = e.archive_path.as_str();
@@ -177,7 +178,9 @@ fn entry_findings(
             };
             let added: Vec<&String> = import_lines
                 .iter()
-                .filter(|l| !old_imports.contains(l))
+                // Matched by content too: setuptools nspkg .pth names embed version and
+                // Python tag, so the same shim reappears under a new file name.
+                .filter(|l| !old_imports.contains(l) && !old_pth_lines.contains(*l))
                 .collect();
             if !added.is_empty() {
                 push(
@@ -194,7 +197,7 @@ fn entry_findings(
                             .join(" | ")
                     ),
                 );
-            } else if old_kind.is_none() {
+            } else if old_kind.is_none() && import_lines.is_empty() {
                 push(
                     out,
                     Severity::Medium,
@@ -542,13 +545,28 @@ pub fn diff(old: Option<&Wheel>, new: &Wheel) -> Report {
         .values()
         .filter_map(|(e, k)| capability_tag(e, k))
         .collect();
+    let old_pth_lines: BTreeSet<String> = old_by_key
+        .values()
+        .filter_map(|(_, k)| match k {
+            Kind::PthFile { import_lines } => Some(import_lines.clone()),
+            _ => None,
+        })
+        .flatten()
+        .collect();
 
     let mut new_tops_reported = BTreeSet::new();
     for e in new.entries.values() {
         let kind = classify(e);
         let old_kind = old_by_key.get(&stable_key(e, &new.version)).map(|(_, k)| k);
         let known_kind = capability_tag(e, &kind).is_some_and(|t| old_tags.contains(&t));
-        entry_findings(e, &kind, old_kind, known_kind, &mut findings);
+        entry_findings(
+            e,
+            &kind,
+            old_kind,
+            known_kind,
+            &old_pth_lines,
+            &mut findings,
+        );
 
         if let (Some(_), Some(top)) = (old, top_level(e, &new.version)) {
             if !old_tops.contains(&top) && new_tops_reported.insert(top.clone()) {
@@ -578,7 +596,11 @@ pub fn diff(old: Option<&Wheel>, new: &Wheel) -> Report {
         );
     }
     for issue in &new.record_issues {
-        let (sev, rule) = if issue.serious {
+        let metadata_only = issue.path.ends_with(".dist-info/METADATA");
+        let (sev, rule) = if issue.serious && metadata_only {
+            // METADATA is not installed code; build tools sometimes rewrite it after RECORD.
+            (Severity::Medium, "record.metadata-mismatch")
+        } else if issue.serious {
             (Severity::High, "record.mismatch")
         } else {
             (Severity::Low, "record.nonstandard")

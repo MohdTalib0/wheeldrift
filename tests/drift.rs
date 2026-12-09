@@ -418,3 +418,17 @@ fn metadata_drift() {
         "{r:?}"
     );
 }
+
+#[test]
+fn nspkg_pth_with_new_python_tag_is_not_new() {
+    let d = tempfile::tempdir().unwrap();
+    let line = b"import sys, types, os;p = 1\n".to_vec();
+    let mut a = base();
+    a.push(("demo-1.0-py3.12-nspkg.pth", line.clone()));
+    let mut b = base();
+    b.push(("demo-1.1-py3.13-nspkg.pth", line));
+    let old = build_wheel(d.path(), "demo", "1.0", &a, None);
+    let new = build_wheel(d.path(), "demo", "1.1", &b, None);
+    let r = rules(Some(&old), &new);
+    assert!(r.iter().all(|(s, _)| *s < Severity::High), "{r:?}");
+}
