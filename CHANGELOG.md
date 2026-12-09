@@ -2,6 +2,13 @@
 
 Release dates refer to tags. Versions before a tag are development milestones.
 
+## 0.3.1 (2026-12-10)
+
+Action metadata only; the CLI and ruleset are unchanged.
+
+- Shorter `action.yml` description, within the GitHub Marketplace limit of 125 characters.
+- README opening rewritten around the measured results, with each figure qualified as in docs/evaluation.md; package, crate and action descriptions updated to match.
+
 ## 0.3.0 (2026-12-10)
 
 Ruleset 2026.12.2, from Experiment 4 (known-malicious releases):

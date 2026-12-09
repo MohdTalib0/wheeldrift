@@ -2,18 +2,45 @@
 
 **What can this new Python wheel do that the last one couldn't?**
 
-wheeldrift compares a new release of a PyPI package with the last version you trusted. It reports newly added ways to run code or hide behaviour:
+A hijacked release has to do something the last release couldn't. wheeldrift fails CI when a dependency upgrade gains that ability.
 
-- startup hooks (`.pth` files, autoload entry points)
-- code that runs on import and gains network, process, exec, decode or credential access
-- native code, including native code disguised under another extension
-- opaque data files, new install locations, RECORD mismatches and publisher changes
+It compares each upgraded wheel with the version you already trusted. It flags a new `.pth` startup hook that runs on every Python start, network or process use on import, and native code. With `--provenance` (on in the Action), it also flags a change of publisher for packages that publish attestations. It reads the wheels and never installs or runs them.
 
-It is meant to run in CI before an upgrade lands.
+```yaml
+# .github/workflows/wheeldrift.yml (full example: examples/github-workflow.yml)
+on: pull_request
+jobs:
+  wheeldrift:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: MohdTalib0/wheeldrift@v0.3.1   # pin to the release commit SHA in production
+```
 
-Of 32 known hijacked releases from 2024–2026 with a clean earlier release (litellm, telnyx, xinference, lightning, durabletask, the Hades wave and others), 30 added something on this list. The other two, ultralytics 8.3.41 and 8.3.42, changed code that already had those capabilities. See [Evaluation](#evaluation).
+```bash
+pipx install wheeldrift
+wheeldrift lock-diff --base origin/main    # locally: every package your branch upgrades
+```
 
-> wheeldrift reports **changes**. It does not prove a wheel is safe, and it is not a sandbox.
+## Why compare releases
+
+A hijacked release ships under a name you already trust, so allow-lists and reputation checks pass it. In 32 public hijacked releases (18 packages, 2024 to September 2026) with a clean earlier release, 30 gained a capability the clean release lacked. The two that did not were ultralytics 8.3.41 and 8.3.42.
+
+Scanners that judge one release at a time don't use this signal. On the same 27 hijacks, GuardDog 3.2.0 flags 22, but it also flags the clean release before the hijack in 12 of the 27 pairs, and 6.3% of normal upgrades.¹
+
+| Public data; rules frozen before each detection and false-alarm test | Result |
+|---|---|
+| Hijacked releases that fail CI (high or above, the default), v0.2.1 | 18 of 27 |
+| Unseen hijacks, June 2026 Hades campaign (3 packages; v0.2.1 also catches all 5) | 5 of 5 |
+| Normal upgrades that fail CI, unseen packages ranked 501–1,500² | 0.31–0.67% (0.82–1.1% with `--provenance`) |
+| Analysis time per upgrade (median, excluding download) | about 10 ms |
+
+¹ GuardDog is built for new packages, and most of these samples were first found by GuardDog, which favours it. Read as a change between releases, GuardDog flags 10 of 27 hijacks and 0.04% of normal upgrades.
+² Measured with earlier frozen rule versions. Ruleset 2026.12.2 gives 0.31% (8 of 2,621), but was not frozen for those sets.
+
+Method, per-sample results and threats to validity: [docs/evaluation.md](docs/evaluation.md).
+
+> wheeldrift reports **changes**. It does not prove a wheel is safe, and it is not a sandbox. It does not analyse sdists or `setup.py`. An attack that only edits code which already had these capabilities passes (ultralytics 8.3.41). `--provenance` makes network calls to PyPI.
 
 ## Usage
 
@@ -170,7 +197,7 @@ Wheels are treated as untrusted zip archives. wheeldrift never extracts, install
 
 ## Status
 
-v0.3.0 (ruleset 2026.12.2), on [PyPI](https://pypi.org/project/wheeldrift/) and [GitHub Releases](https://github.com/MohdTalib0/wheeldrift/releases). Apache-2.0. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+v0.3.1 (ruleset 2026.12.2), on [PyPI](https://pypi.org/project/wheeldrift/) and [GitHub Releases](https://github.com/MohdTalib0/wheeldrift/releases). Apache-2.0. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 Planned next:
 - comparing a wheel with its tagged source, for attacks that add no new capability (ultralytics 8.3.41);

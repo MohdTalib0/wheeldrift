@@ -1,8 +1,8 @@
 [package]
 name = "wheeldrift"
-version = "0.3.0"
+version = "0.3.1"
 edition = "2021"
-description = "Flags what a new Python wheel can do that the previous one could not: startup hooks, native code, opaque data and new install locations."
+description = "Flag hijacked PyPI releases: what can a new Python wheel do that the last one couldn't? Startup hooks, native code, network or process use on import."
 license = "Apache-2.0"
 readme = "README.md"
 repository = "https://github.com/MohdTalib0/wheeldrift"

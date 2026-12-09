@@ -1,5 +1,5 @@
 name: wheeldrift
-description: Flag new capabilities (startup hooks, native code, import-time network/exec, publisher changes) in upgraded Python dependencies.
+description: "Flag hijacked PyPI releases in CI: fails when an upgrade gains a startup hook, native code, or network/process on import."
 author: Mohd Talib
 branding:
   icon: shield
@@ -8,7 +8,7 @@ branding:
 inputs:
   version:
     description: wheeldrift release to install (without the leading v).
-    default: "0.3.0"
+    default: "0.3.1"
   lockfile:
     description: Lockfile to check (uv.lock, pylock.toml, poetry.lock, pdm.lock, requirements*.txt); empty means auto-detect.
     default: ""

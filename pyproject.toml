@@ -6,7 +6,7 @@ build-backend = "maturin"
 
 [project]
 name = "wheeldrift"
-description = "Flags what a new Python package release can do that the previous one could not."
+description = "Flag hijacked PyPI releases: what can a new wheel do that the last one couldn't? Startup hooks, native code, network or process use on import."
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.9"
