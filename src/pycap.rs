@@ -488,12 +488,37 @@ impl<'a> Visitor<'a> for Collector<'_> {
                 if let Some(name) = self.resolve(&call.func) {
                     if let Some(cap) = classify_call(&name) {
                         let at = expr.range().start().to_u32();
+                        let is_exec = matches!(
+                            name.as_str(),
+                            "exec"
+                                | "eval"
+                                | "compile"
+                                | "builtins.exec"
+                                | "builtins.eval"
+                                | "builtins.compile"
+                        );
                         if cap == Cap::DynamicExec
                             && call.arguments.args.iter().any(|a| self.contains_decode(a))
                         {
                             self.hit(Cap::DecodeExec, at, format!("{name}(<decoded data>)"));
                         }
-                        self.hit(cap, at, name);
+                        match call.arguments.args.first() {
+                            // exec("...") of a constant: no runtime data is executed, so analyse
+                            // the constant as code instead of reporting dynamic execution.
+                            Some(Expr::StringLiteral(lit))
+                                if is_exec && self.depth < MAX_DECODE_DEPTH =>
+                            {
+                                let inner = extract_depth(lit.value.to_str(), self.depth + 1);
+                                for h in inner.hits {
+                                    self.hit(
+                                        h.cap,
+                                        at,
+                                        format!("in {name}'d constant: {}", h.evidence),
+                                    );
+                                }
+                            }
+                            _ => self.hit(cap, at, name),
+                        }
                     }
                 }
             }
@@ -676,6 +701,19 @@ mod tests {
         let png: Vec<u8> = (0..400u32).map(|i| (i * 7 % 251) as u8).collect();
         let b = base64::engine::general_purpose::STANDARD.encode(png);
         assert!(caps(&format!("ICON = '{b}'\n")).is_empty());
+    }
+
+    #[test]
+    fn constant_exec_is_analysed_as_code() {
+        assert!(caps("exec('from pkg.builtins import *', {}, {})\n").is_empty());
+        let s = caps("exec('import os; os.system(\\'x\\')')\n");
+        assert_eq!(
+            s,
+            [(Cap::Process, Scope::ImportTime)].into_iter().collect(),
+            "{s:?}"
+        );
+        let s = caps("code = input()\nexec(code)\n");
+        assert!(s.contains(&(Cap::DynamicExec, Scope::ImportTime)));
     }
 
     #[test]

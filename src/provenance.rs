@@ -194,11 +194,20 @@ pub fn compare(old: &Provenance, new: &Provenance, new_filename: &str) -> Vec<Fi
             let wf = |p: &Publisher| format!("{}:{}:{}", p.kind, p.repository, p.workflow);
             let was = a.iter().map(Publisher::describe).collect::<Vec<_>>().join("; ");
             let now = b.iter().map(Publisher::describe).collect::<Vec<_>>().join("; ");
-            if set(a, repo) != set(b, repo) {
+            let owner = |p: &Publisher| {
+                format!("{}:{}", p.kind, p.repository.split('/').next().unwrap_or(""))
+            };
+            if set(a, owner) != set(b, owner) {
                 vec![f(
                     Severity::High,
                     "provenance.repository-changed",
-                    format!("published from a different source repository: was {was}, now {now}"),
+                    format!("published from a repository with a different owner: was {was}, now {now}"),
+                )]
+            } else if set(a, repo) != set(b, repo) {
+                vec![f(
+                    Severity::Medium,
+                    "provenance.repository-moved",
+                    format!("published from a different repository of the same owner: was {was}, now {now}"),
                 )]
             } else if set(a, wf) != set(b, wf) {
                 vec![f(
@@ -277,6 +286,11 @@ mod tests {
         assert_eq!(
             rules(compare(&a, &fork, "x.whl")),
             vec![(Severity::High, "provenance.repository-changed".into())]
+        );
+        let moved = att("org/pkg-release", "release.yml", "pypi");
+        assert_eq!(
+            rules(compare(&a, &moved, "x.whl")),
+            vec![(Severity::Medium, "provenance.repository-moved".into())]
         );
         let wf = att("org/pkg", "deploy.yml", "pypi");
         assert_eq!(
