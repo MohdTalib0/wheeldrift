@@ -2,7 +2,16 @@
 
 Release dates refer to tags. Versions before a tag are development milestones.
 
-## 0.2.0 (unreleased)
+## 0.2.1 (2026-12-09)
+
+GitHub Action fixes; the CLI is unchanged apart from the version.
+
+- New `working-directory` input, for lockfiles outside the repository root.
+- The checksum check works on macOS runners that lack `sha256sum`.
+- The action works when used from a local path (`uses: ./`).
+- Self-test workflow that runs the action on a benign and a drifting lockfile on Linux x86_64, Linux ARM64 and macOS ARM.
+
+## 0.2.0 (2026-12-09)
 
 - `check PKG [OLD] NEW`: downloads wheels by name from a PEP 691 index, verifies their hashes and caches them.
 - `lock-diff`: compares `uv.lock`, `pylock.toml`, `poetry.lock`, `pdm.lock` or pinned `requirements*.txt` between git revisions.
