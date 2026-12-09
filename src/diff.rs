@@ -36,6 +36,17 @@ pub struct Report {
     pub old: Option<WheelSummary>,
     pub new: WheelSummary,
     pub findings: Vec<Finding>,
+    /// PEP 740 provenance of (old, new), when looked up with `--provenance`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub provenance: Option<(crate::provenance::Provenance, crate::provenance::Provenance)>,
+}
+
+impl Report {
+    pub fn add_findings(&mut self, extra: Vec<Finding>) {
+        self.findings.extend(extra);
+        self.findings
+            .sort_by(|x, y| y.severity.cmp(&x.severity).then(x.path.cmp(&y.path)));
+    }
 }
 
 #[derive(Debug, Serialize)]
@@ -596,5 +607,6 @@ pub fn diff(old: Option<&Wheel>, new: &Wheel) -> Report {
         old: old.map(summary),
         new: summary(new),
         findings,
+        provenance: None,
     }
 }

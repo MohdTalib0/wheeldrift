@@ -43,6 +43,13 @@ struct Opts {
     /// Exit 1 if any finding is at or above this severity. Use `never` for audit-only mode.
     #[arg(long, value_enum, default_value_t = FailOn::High)]
     fail_on: FailOn,
+    /// Also compare PEP 740 Trusted Publisher provenance via the index's Integrity API
+    /// (network access; `diff` only). Both wheels must be the files the index serves.
+    #[arg(long)]
+    provenance: bool,
+    /// Index base URL for --provenance.
+    #[arg(long, default_value = "https://pypi.org")]
+    index_url: String,
 }
 
 #[derive(Clone, Copy, ValueEnum)]
@@ -101,7 +108,23 @@ fn run(cli: Cli) -> anyhow::Result<bool> {
                     new_w.dist_name
                 );
             }
-            (diff(Some(&old_w), &new_w), opts)
+            let mut report = diff(Some(&old_w), &new_w);
+            if opts.provenance {
+                let client = wheeldrift::provenance::Client::new(&opts.index_url);
+                let look =
+                    |w: &wheeldrift::wheel::Wheel, p: &std::path::Path| -> anyhow::Result<_> {
+                        Ok(client.lookup(
+                            &w.dist_name,
+                            &w.version,
+                            &w.filename,
+                            &wheeldrift::provenance::sha256_hex(p)?,
+                        ))
+                    };
+                let (po, pn) = (look(&old_w, &old)?, look(&new_w, &new)?);
+                report.add_findings(wheeldrift::provenance::compare(&po, &pn, &new_w.filename));
+                report.provenance = Some((po, pn));
+            }
+            (report, opts)
         }
         Cmd::Inspect { wheel, opts } => (diff(None, &read_wheel(&wheel)?), opts),
     };

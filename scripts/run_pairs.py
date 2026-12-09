@@ -16,15 +16,19 @@ import time
 SEV_ORDER = ["low", "medium", "high", "critical"]
 
 
+EXTRA = []
+
+
 def run_pair(binary, pkg, old, new):
-    out = subprocess.run([binary, "diff", "--format", "json", "--fail-on", "never", old, new],
+    out = subprocess.run([binary, "diff", "--format", "json", "--fail-on", "never", *EXTRA, old, new],
                          capture_output=True, text=True, timeout=600)
     if out.returncode != 0:
         return {"package": pkg, "old_file": os.path.basename(old), "new_file": os.path.basename(new),
                 "error": out.stderr.strip()[:300]}
     rep = json.loads(out.stdout)
     return {"package": pkg, "old": rep["old"]["version"], "new": rep["new"]["version"],
-            "pure": new.endswith("-none-any.whl"), "findings": rep["findings"]}
+            "pure": new.endswith("-none-any.whl"), "findings": rep["findings"],
+            "provenance": rep.get("provenance")}
 
 
 def max_sev(findings):
@@ -33,10 +37,12 @@ def max_sev(findings):
 
 def main():
     samples, binary = sys.argv[1], sys.argv[2]
+    EXTRA.extend(sys.argv[3:])  # e.g. --provenance
     manifest = json.load(open(os.path.join(samples, "manifest.json")))
     jobs = [(pkg, a, b) for pkg, paths in manifest.items() for a, b in zip(paths, paths[1:])]
     t0 = time.time()
-    with cf.ThreadPoolExecutor(os.cpu_count() or 4) as ex:
+    workers = 6 if "--provenance" in EXTRA else (os.cpu_count() or 4)
+    with cf.ThreadPoolExecutor(workers) as ex:
         results = list(ex.map(lambda j: run_pair(binary, *j), jobs))
     elapsed = time.time() - t0
 
@@ -62,8 +68,9 @@ def main():
         "high_plus_binary": sum(1 for r in ok if not r["pure"] and max_sev(r["findings"]) >= 2),
         "pairs_per_rule": {f"{s} {rule}": n for (s, rule), n in rules_pairs.most_common()},
     }
-    json.dump(results, open(os.path.join(samples, "results.json"), "w"), indent=2)
-    json.dump(summary, open(os.path.join(samples, "summary.json"), "w"), indent=2)
+    tag = "_provenance" if "--provenance" in EXTRA else ""
+    json.dump(results, open(os.path.join(samples, f"results{tag}.json"), "w"), indent=2)
+    json.dump(summary, open(os.path.join(samples, f"summary{tag}.json"), "w"), indent=2)
     print(json.dumps(summary, indent=2))
     for r in errors[:10]:
         print("ERROR", r["package"], r["error"])
