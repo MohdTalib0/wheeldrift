@@ -1,0 +1,1557 @@
+[
+ {
+  "package": "durabletask",
+  "version": "1.4.1",
+  "base": "outb/work/base/durabletask-1.4.0-py3-none-any.whl",
+  "cand": "outb/work/cand/durabletask-1.4.1-py3-none-any.whl",
+  "layout": "wheel",
+  "wd_v021": {
+   "max": "high",
+   "rules": [
+    "code.import-time.network",
+    "code.import-time.process"
+   ],
+   "secs": 0.01
+  },
+  "wd_frozen": {
+   "max": "high",
+   "rules": [
+    "code.import-time.network",
+    "code.import-time.process"
+   ],
+   "secs": 0.01
+  },
+  "guarddog": {
+   "cand": {
+    "label": "high_risk",
+    "score": 8.2,
+    "issues": 9,
+    "rules": [
+     "capability-network-download",
+     "capability-network-outbound",
+     "capability-process-schedule",
+     "capability-process-spawn",
+     "threat-process-download-exec"
+    ],
+    "errors": false
+   },
+   "base_label": "no_risks_detected",
+   "new_rules": [
+    "capability-network-download",
+    "capability-network-outbound",
+    "capability-process-spawn",
+    "threat-process-download-exec"
+   ],
+   "label_rose": true,
+   "secs": 0.5
+  },
+  "chaincanary": {
+   "verdict": "SAFE",
+   "score": 0,
+   "base_verdict": "SAFE",
+   "rules": [],
+   "secs": 0.15
+  }
+ },
+ {
+  "package": "durabletask",
+  "version": "1.4.2",
+  "base": "outb/work/base/durabletask-1.4.0-py3-none-any.whl",
+  "cand": "outb/work/cand/durabletask-1.4.2-py3-none-any.whl",
+  "layout": "wheel",
+  "wd_v021": {
+   "max": "high",
+   "rules": [
+    "code.import-time.network",
+    "code.import-time.process"
+   ],
+   "secs": 0.01
+  },
+  "wd_frozen": {
+   "max": "high",
+   "rules": [
+    "code.import-time.network",
+    "code.import-time.process"
+   ],
+   "secs": 0.01
+  },
+  "guarddog": {
+   "cand": {
+    "label": "high_risk",
+    "score": 8.2,
+    "issues": 9,
+    "rules": [
+     "capability-network-download",
+     "capability-network-outbound",
+     "capability-process-schedule",
+     "capability-process-spawn",
+     "threat-process-download-exec"
+    ],
+    "errors": false
+   },
+   "base_label": "no_risks_detected",
+   "new_rules": [
+    "capability-network-download",
+    "capability-network-outbound",
+    "capability-process-spawn",
+    "threat-process-download-exec"
+   ],
+   "label_rose": true,
+   "secs": 0.25
+  },
+  "chaincanary": {
+   "verdict": "SAFE",
+   "score": 0,
+   "base_verdict": "SAFE",
+   "rules": [],
+   "secs": 0.11
+  }
+ },
+ {
+  "package": "durabletask",
+  "version": "1.4.3",
+  "base": "outb/work/base/durabletask-1.4.0-py3-none-any.whl",
+  "cand": "outb/work/cand/durabletask-1.4.3-py3-none-any.whl",
+  "layout": "wheel",
+  "wd_v021": {
+   "max": "high",
+   "rules": [
+    "code.import-time.network",
+    "code.import-time.process"
+   ],
+   "secs": 0.01
+  },
+  "wd_frozen": {
+   "max": "high",
+   "rules": [
+    "code.import-time.network",
+    "code.import-time.process"
+   ],
+   "secs": 0.01
+  },
+  "guarddog": {
+   "cand": {
+    "label": "high_risk",
+    "score": 8.2,
+    "issues": 9,
+    "rules": [
+     "capability-network-download",
+     "capability-network-outbound",
+     "capability-process-schedule",
+     "capability-process-spawn",
+     "threat-process-download-exec"
+    ],
+    "errors": false
+   },
+   "base_label": "no_risks_detected",
+   "new_rules": [
+    "capability-network-download",
+    "capability-network-outbound",
+    "capability-process-spawn",
+    "threat-process-download-exec"
+   ],
+   "label_rose": true,
+   "secs": 0.24
+  },
+  "chaincanary": {
+   "verdict": "SAFE",
+   "score": 0,
+   "base_verdict": "SAFE",
+   "rules": [],
+   "secs": 0.11
+  }
+ },
+ {
+  "package": "elementary-data",
+  "version": "0.23.3",
+  "base": "outb/work/base/elementary_data-0.23.2-py3-none-any.whl",
+  "cand": "outb/work/cand/elementary_data-0.23.3-py3-none-any.whl",
+  "layout": "wheel",
+  "wd_v021": {
+   "max": "critical",
+   "rules": [
+    "startup-hook.pth-import"
+   ],
+   "secs": 0.07
+  },
+  "wd_frozen": {
+   "max": "critical",
+   "rules": [
+    "startup-hook.pth-import"
+   ],
+   "secs": 0.06
+  },
+  "guarddog": {
+   "cand": {
+    "label": "high_risk",
+    "score": 9.4,
+    "issues": 9,
+    "rules": [
+     "capability-filesystem-read",
+     "capability-network-download",
+     "capability-network-outbound",
+     "capability-process-spawn",
+     "threat-network-outbound-shady-links",
+     "threat-process-download-exec",
+     "threat-runtime-obfuscation-base64exec"
+    ],
+    "errors": false
+   },
+   "base_label": "high_risk",
+   "new_rules": [
+    "threat-runtime-obfuscation-base64exec"
+   ],
+   "label_rose": false,
+   "secs": 0.7
+  },
+  "chaincanary": {
+   "verdict": "HIGH_RISK",
+   "score": 4.0,
+   "base_verdict": "SAFE",
+   "rules": [
+    "PTH_FILE_INSTALL"
+   ],
+   "secs": 0.17
+  }
+ },
+ {
+  "package": "gpsea",
+  "version": "0.9.14",
+  "base": "outb/work/base/gpsea-0.9.13-py3-none-any.whl",
+  "cand": "outb/work/cand/gpsea-0.9.14-py3-none-any.whl",
+  "layout": "wheel",
+  "wd_v021": {
+   "max": "critical",
+   "rules": [
+    "record.mismatch",
+    "startup-hook.pth-import"
+   ],
+   "secs": 0.04
+  },
+  "wd_frozen": {
+   "max": "critical",
+   "rules": [
+    "record.mismatch",
+    "startup-hook.pth-import"
+   ],
+   "secs": 0.04
+  },
+  "guarddog": {
+   "cand": {
+    "label": "high_risk",
+    "score": 8.2,
+    "issues": 6,
+    "rules": [
+     "capability-filesystem-delete",
+     "capability-network-download",
+     "capability-network-outbound",
+     "capability-process-spawn",
+     "threat-runtime-obfuscation-dynamic-eval"
+    ],
+    "errors": false
+   },
+   "base_label": "no_risks_detected",
+   "new_rules": [
+    "capability-filesystem-delete",
+    "capability-process-spawn",
+    "threat-runtime-obfuscation-dynamic-eval"
+   ],
+   "label_rose": true,
+   "secs": 1.09
+  },
+  "chaincanary": {
+   "verdict": "MALICIOUS",
+   "score": 7.3,
+   "base_verdict": "LOW_RISK",
+   "rules": [
+    "PTH_FILE_NEW_IN_VERSION"
+   ],
+   "secs": 0.14
+  }
+ },
+ {
+  "package": "guardrails-ai",
+  "version": "0.10.1",
+  "base": "outb/work/base/guardrails_ai-0.10.0-py3-none-any.whl",
+  "cand": "outb/work/cand/guardrails_ai-0.10.1-py3-none-any.whl",
+  "layout": "wheel",
+  "wd_v021": {
+   "max": "high",
+   "rules": [
+    "code.import-time.network",
+    "code.import-time.process"
+   ],
+   "secs": 0.02
+  },
+  "wd_frozen": {
+   "max": "high",
+   "rules": [
+    "code.import-time.network",
+    "code.import-time.process"
+   ],
+   "secs": 0.02
+  },
+  "guarddog": {
+   "cand": {
+    "label": "low",
+    "score": 4.9,
+    "issues": 14,
+    "rules": [
+     "capability-filesystem-read",
+     "capability-network-download",
+     "capability-network-outbound",
+     "capability-process-spawn",
+     "threat-filesystem-read",
+     "threat-runtime-system-info"
+    ],
+    "errors": false
+   },
+   "base_label": "low",
+   "new_rules": [],
+   "label_rose": false,
+   "secs": 0.64
+  },
+  "chaincanary": {
+   "verdict": "SAFE",
+   "score": 2.0,
+   "base_verdict": "SAFE",
+   "rules": [],
+   "secs": 0.19
+  }
+ },
+ {
+  "package": "lightning",
+  "version": "2.6.2",
+  "base": "outb/work/base/lightning-2.6.1-py3-none-any.whl",
+  "cand": "outb/work/cand/lightning-2.6.2-py3-none-any.whl",
+  "layout": "wheel",
+  "wd_v021": {
+   "max": "medium",
+   "rules": [],
+   "secs": 0.12
+  },
+  "wd_frozen": {
+   "max": "high",
+   "rules": [
+    "code.import-time.process"
+   ],
+   "secs": 0.12
+  },
+  "guarddog": {
+   "cand": {
+    "label": "high_risk",
+    "score": 8.8,
+    "issues": 44,
+    "rules": [
+     "capability-filesystem-delete",
+     "capability-filesystem-read",
+     "capability-filesystem-write-executable",
+     "capability-network-download",
+     "capability-network-outbound",
+     "capability-process-schedule",
+     "capability-process-spawn",
+     "threat-filesystem-autostart",
+     "threat-process-download-exec",
+     "threat-process-spawn-silent",
+     "threat-runtime-environment-read",
+     "threat-runtime-obfuscation",
+     "threat-runtime-obfuscation-js-mangling"
+    ],
+    "errors": false
+   },
+   "base_label": "high_risk",
+   "new_rules": [
+    "capability-filesystem-write-executable",
+    "threat-process-download-exec",
+    "threat-process-spawn-silent",
+    "threat-runtime-environment-read",
+    "threat-runtime-obfuscation",
+    "threat-runtime-obfuscation-js-mangling"
+   ],
+   "label_rose": false,
+   "secs": 3.03
+  },
+  "chaincanary": {
+   "verdict": "MALICIOUS",
+   "score": 10.0,
+   "base_verdict": "MALICIOUS",
+   "rules": [],
+   "secs": 0.48
+  }
+ },
+ {
+  "package": "lightning",
+  "version": "2.6.3",
+  "base": "outb/work/base/lightning-2.6.1-py3-none-any.whl",
+  "cand": "outb/work/cand/lightning-2.6.3-py3-none-any.whl",
+  "layout": "wheel",
+  "wd_v021": {
+   "max": "medium",
+   "rules": [],
+   "secs": 0.12
+  },
+  "wd_frozen": {
+   "max": "high",
+   "rules": [
+    "code.import-time.process"
+   ],
+   "secs": 0.12
+  },
+  "guarddog": {
+   "cand": {
+    "label": "high_risk",
+    "score": 8.8,
+    "issues": 46,
+    "rules": [
+     "capability-filesystem-delete",
+     "capability-filesystem-read",
+     "capability-filesystem-write-executable",
+     "capability-network-download",
+     "capability-network-outbound",
+     "capability-process-schedule",
+     "capability-process-spawn",
+     "threat-filesystem-autostart",
+     "threat-process-download-exec",
+     "threat-process-spawn-silent",
+     "threat-runtime-environment-read",
+     "threat-runtime-obfuscation",
+     "threat-runtime-obfuscation-js-mangling"
+    ],
+    "errors": false
+   },
+   "base_label": "high_risk",
+   "new_rules": [
+    "capability-filesystem-write-executable",
+    "threat-process-download-exec",
+    "threat-process-spawn-silent",
+    "threat-runtime-environment-read",
+    "threat-runtime-obfuscation",
+    "threat-runtime-obfuscation-js-mangling"
+   ],
+   "label_rose": false,
+   "secs": 2.45
+  },
+  "chaincanary": {
+   "verdict": "MALICIOUS",
+   "score": 10.0,
+   "base_verdict": "MALICIOUS",
+   "rules": [],
+   "secs": 0.48
+  }
+ },
+ {
+  "package": "litellm",
+  "version": "1.82.7",
+  "base": "outb/work/base/litellm-1.82.6-py3-none-any.whl",
+  "cand": "outb/work/cand/litellm-1.82.7-py3-none-any.whl",
+  "layout": "sdist",
+  "wd_v021": {
+   "max": "critical",
+   "rules": [
+    "code.import-time.encoded-code",
+    "code.import-time.ip-url",
+    "code.import-time.secrets-and-network",
+    "opaque-data.new"
+   ],
+   "secs": 0.81
+  },
+  "wd_frozen": {
+   "max": "critical",
+   "rules": [
+    "code.import-time.encoded-code",
+    "code.import-time.ip-url",
+    "code.import-time.secrets-and-network",
+    "opaque-data.new"
+   ],
+   "secs": 0.79
+  },
+  "guarddog": {
+   "cand": {
+    "label": "high_risk",
+    "score": 10.0,
+    "issues": 65,
+    "rules": [
+     "capability-filesystem-delete",
+     "capability-filesystem-read",
+     "capability-filesystem-write-executable",
+     "capability-network-download",
+     "capability-network-lolbas",
+     "capability-network-outbound",
+     "capability-process-schedule",
+     "capability-process-spawn",
+     "threat-filesystem-destruction",
+     "threat-filesystem-read",
+     "threat-network-exfiltration",
+     "threat-process-download-exec",
+     "threat-process-memory",
+     "threat-process-sysinfo",
+     "threat-runtime-dynamic-loader",
+     "threat-runtime-enumeration",
+     "threat-runtime-environment-read",
+     "threat-runtime-obfuscation",
+     "threat-runtime-obfuscation-log-suppress",
+     "threat-runtime-obfuscation-unicode"
+    ],
+    "errors": false
+   },
+   "base_label": "high_risk",
+   "new_rules": [],
+   "label_rose": false,
+   "secs": 9.89
+  },
+  "chaincanary": {
+   "verdict": "MALICIOUS",
+   "score": 10.0,
+   "base_verdict": "MALICIOUS",
+   "rules": [
+    "AST_COMPILE_EXEC",
+    "OBFUSCATED_CODE",
+    "SUSPICIOUS_NEW_FILES"
+   ],
+   "secs": 4.32
+  }
+ },
+ {
+  "package": "litellm",
+  "version": "1.82.8",
+  "base": "outb/work/base/litellm-1.82.6-py3-none-any.whl",
+  "cand": "outb/work/cand/litellm-1.82.8-py3-none-any.whl",
+  "layout": "wheel",
+  "wd_v021": {
+   "max": "critical",
+   "rules": [
+    "code.import-time.encoded-code",
+    "code.import-time.ip-url",
+    "code.import-time.secrets-and-network",
+    "startup-hook.pth-import"
+   ],
+   "secs": 0.79
+  },
+  "wd_frozen": {
+   "max": "critical",
+   "rules": [
+    "code.import-time.encoded-code",
+    "code.import-time.ip-url",
+    "code.import-time.secrets-and-network",
+    "startup-hook.pth-import"
+   ],
+   "secs": 0.77
+  },
+  "guarddog": {
+   "cand": {
+    "label": "high_risk",
+    "score": 10.0,
+    "issues": 74,
+    "rules": [
+     "capability-filesystem-delete",
+     "capability-filesystem-read",
+     "capability-filesystem-write-executable",
+     "capability-network-download",
+     "capability-network-lolbas",
+     "capability-network-outbound",
+     "capability-process-schedule",
+     "capability-process-spawn",
+     "threat-filesystem-destruction",
+     "threat-filesystem-read",
+     "threat-network-exfiltration",
+     "threat-process-download-exec",
+     "threat-process-memory",
+     "threat-process-spawn-silent",
+     "threat-process-sysinfo",
+     "threat-runtime-dynamic-loader",
+     "threat-runtime-enumeration",
+     "threat-runtime-environment-read",
+     "threat-runtime-obfuscation",
+     "threat-runtime-obfuscation-base64exec",
+     "threat-runtime-obfuscation-log-suppress",
+     "threat-runtime-obfuscation-unicode"
+    ],
+    "errors": false
+   },
+   "base_label": "high_risk",
+   "new_rules": [
+    "threat-process-spawn-silent",
+    "threat-runtime-obfuscation-base64exec"
+   ],
+   "label_rose": false,
+   "secs": 4.52
+  },
+  "chaincanary": {
+   "verdict": "MALICIOUS",
+   "score": 10.0,
+   "base_verdict": "MALICIOUS",
+   "rules": [
+    "AST_COMPILE_EXEC",
+    "OBFUSCATED_CODE",
+    "PTH_FILE_INSTALL",
+    "PTH_NETWORK_BEACON",
+    "PTH_SUBPROCESS",
+    "SUSPICIOUS_NEW_FILES"
+   ],
+   "secs": 4.21
+  }
+ },
+ {
+  "package": "memoryos",
+  "version": "2.0.34",
+  "base": "outb/work/base/memoryos-2.0.33-py3-none-any.whl",
+  "cand": "outb/work/cand/memoryos-2.0.34-py3-none-any.whl",
+  "layout": "wheel",
+  "wd_v021": {
+   "max": "medium",
+   "rules": [],
+   "secs": 0.33
+  },
+  "wd_frozen": {
+   "max": "high",
+   "rules": [
+    "native-code.new"
+   ],
+   "secs": 0.32
+  },
+  "guarddog": {
+   "cand": {
+    "label": "low",
+    "score": 4.3,
+    "issues": 18,
+    "rules": [
+     "capability-filesystem-delete",
+     "capability-filesystem-read",
+     "capability-network-download",
+     "capability-network-outbound",
+     "capability-process-schedule",
+     "capability-process-spawn",
+     "threat-filesystem-read",
+     "threat-process-spawn-silent",
+     "threat-runtime-environment-read"
+    ],
+    "errors": false
+   },
+   "base_label": "low",
+   "new_rules": [
+    "threat-process-spawn-silent"
+   ],
+   "label_rose": false,
+   "secs": 1.61
+  },
+  "chaincanary": {
+   "verdict": "MALICIOUS",
+   "score": 10.0,
+   "base_verdict": "MALICIOUS",
+   "rules": [
+    "SUSPICIOUS_NEW_FILES"
+   ],
+   "secs": 0.79
+  }
+ },
+ {
+  "package": "mflux-streamlit",
+  "version": "0.0.3",
+  "base": "outb/work/base/mflux_streamlit-0.0.2-py3-none-any.whl",
+  "cand": "outb/work/cand/mflux_streamlit-0.0.3-py3-none-any.whl",
+  "layout": "wheel",
+  "wd_v021": {
+   "max": "critical",
+   "rules": [
+    "record.mismatch",
+    "startup-hook.pth-import"
+   ],
+   "secs": 0.03
+  },
+  "wd_frozen": {
+   "max": "critical",
+   "rules": [
+    "record.mismatch",
+    "startup-hook.pth-import"
+   ],
+   "secs": 0.03
+  },
+  "guarddog": {
+   "cand": {
+    "label": "high_risk",
+    "score": 8.2,
+    "issues": 4,
+    "rules": [
+     "capability-filesystem-delete",
+     "capability-process-spawn",
+     "threat-runtime-obfuscation-dynamic-eval"
+    ],
+    "errors": false
+   },
+   "base_label": "no_risks_detected",
+   "new_rules": [
+    "capability-filesystem-delete",
+    "threat-runtime-obfuscation-dynamic-eval"
+   ],
+   "label_rose": true,
+   "secs": 0.88
+  },
+  "chaincanary": {
+   "verdict": "HIGH_RISK",
+   "score": 4.3,
+   "base_verdict": "SAFE",
+   "rules": [
+    "PTH_FILE_NEW_IN_VERSION"
+   ],
+   "secs": 0.01
+  }
+ },
+ {
+  "package": "mflux-streamlit",
+  "version": "0.0.4",
+  "base": "outb/work/base/mflux_streamlit-0.0.2-py3-none-any.whl",
+  "cand": "outb/work/cand/mflux_streamlit-0.0.4-py3-none-any.whl",
+  "layout": "wheel",
+  "wd_v021": {
+   "max": "critical",
+   "rules": [
+    "record.mismatch",
+    "startup-hook.pth-import"
+   ],
+   "secs": 0.03
+  },
+  "wd_frozen": {
+   "max": "critical",
+   "rules": [
+    "record.mismatch",
+    "startup-hook.pth-import"
+   ],
+   "secs": 0.03
+  },
+  "guarddog": {
+   "cand": {
+    "label": "high_risk",
+    "score": 8.2,
+    "issues": 4,
+    "rules": [
+     "capability-filesystem-delete",
+     "capability-process-spawn",
+     "threat-runtime-obfuscation-dynamic-eval"
+    ],
+    "errors": false
+   },
+   "base_label": "no_risks_detected",
+   "new_rules": [
+    "capability-filesystem-delete",
+    "threat-runtime-obfuscation-dynamic-eval"
+   ],
+   "label_rose": true,
+   "secs": 0.67
+  },
+  "chaincanary": {
+   "verdict": "HIGH_RISK",
+   "score": 4.3,
+   "base_verdict": "SAFE",
+   "rules": [
+    "PTH_FILE_NEW_IN_VERSION"
+   ],
+   "secs": 0.01
+  }
+ },
+ {
+  "package": "mistralai",
+  "version": "2.4.6",
+  "base": "outb/work/base/mistralai-2.4.5-py3-none-any.whl",
+  "cand": "outb/work/cand/mistralai-2.4.6-py3-none-any.whl",
+  "layout": "wheel",
+  "wd_v021": {
+   "max": "medium",
+   "rules": [],
+   "secs": 0.08
+  },
+  "wd_frozen": {
+   "max": "high",
+   "rules": [
+    "code.import-time.ip-url",
+    "code.import-time.process"
+   ],
+   "secs": 0.08
+  },
+  "guarddog": {
+   "cand": {
+    "label": "suspicious",
+    "score": 5.5,
+    "issues": 9,
+    "rules": [
+     "capability-filesystem-read",
+     "capability-filesystem-write-executable",
+     "capability-network-download",
+     "capability-network-outbound",
+     "threat-network-exfiltration",
+     "threat-runtime-environment-read"
+    ],
+    "errors": false
+   },
+   "base_label": "low",
+   "new_rules": [
+    "capability-filesystem-write-executable",
+    "threat-network-exfiltration"
+   ],
+   "label_rose": true,
+   "secs": 1.98
+  },
+  "chaincanary": {
+   "verdict": "SAFE",
+   "score": 0,
+   "base_verdict": "SAFE",
+   "rules": [],
+   "secs": 0.91
+  }
+ },
+ {
+  "package": "num2words",
+  "version": "0.5.15",
+  "base": "outb/work/base/num2words-0.5.14-py3-none-any.whl",
+  "cand": "outb/work/cand/num2words-0.5.15-py3-none-any.whl",
+  "layout": "wheel",
+  "wd_v021": {
+   "max": "medium",
+   "rules": [],
+   "secs": 0.08
+  },
+  "wd_frozen": {
+   "max": "critical",
+   "rules": [
+    "native-code.disguised"
+   ],
+   "secs": 0.08
+  },
+  "guarddog": {
+   "cand": {
+    "label": "low",
+    "score": 4.9,
+    "issues": 6,
+    "rules": [
+     "capability-process-spawn",
+     "threat-filesystem-read",
+     "threat-runtime-obfuscation-unicode"
+    ],
+    "errors": false
+   },
+   "base_label": "low",
+   "new_rules": [
+    "capability-process-spawn",
+    "threat-filesystem-read"
+   ],
+   "label_rose": false,
+   "secs": 0.56
+  },
+  "chaincanary": {
+   "verdict": "LOW_RISK",
+   "score": 4.0,
+   "base_verdict": "LOW_RISK",
+   "rules": [],
+   "secs": 0.18
+  }
+ },
+ {
+  "package": "num2words",
+  "version": "0.5.16",
+  "base": "outb/work/base/num2words-0.5.14-py3-none-any.whl",
+  "cand": "outb/work/cand/num2words-0.5.16-py3-none-any.whl",
+  "layout": "wheel",
+  "wd_v021": {
+   "max": "medium",
+   "rules": [],
+   "secs": 0.08
+  },
+  "wd_frozen": {
+   "max": "critical",
+   "rules": [
+    "native-code.disguised"
+   ],
+   "secs": 0.08
+  },
+  "guarddog": {
+   "cand": {
+    "label": "low",
+    "score": 4.9,
+    "issues": 6,
+    "rules": [
+     "capability-process-spawn",
+     "threat-filesystem-read",
+     "threat-runtime-obfuscation-unicode"
+    ],
+    "errors": false
+   },
+   "base_label": "low",
+   "new_rules": [
+    "capability-process-spawn",
+    "threat-filesystem-read"
+   ],
+   "label_rose": false,
+   "secs": 0.35
+  },
+  "chaincanary": {
+   "verdict": "LOW_RISK",
+   "score": 4.0,
+   "base_verdict": "LOW_RISK",
+   "rules": [],
+   "secs": 0.18
+  }
+ },
+ {
+  "package": "ppkt2synergy",
+  "version": "0.1.1",
+  "base": "outb/work/base/ppkt2synergy-0.1.0-py3-none-any.whl",
+  "cand": "outb/work/cand/ppkt2synergy-0.1.1-py3-none-any.whl",
+  "layout": "wheel",
+  "wd_v021": {
+   "max": "critical",
+   "rules": [
+    "record.mismatch",
+    "startup-hook.pth-import"
+   ],
+   "secs": 0.03
+  },
+  "wd_frozen": {
+   "max": "critical",
+   "rules": [
+    "record.mismatch",
+    "startup-hook.pth-import"
+   ],
+   "secs": 0.03
+  },
+  "guarddog": {
+   "cand": {
+    "label": "high_risk",
+    "score": 8.2,
+    "issues": 4,
+    "rules": [
+     "capability-filesystem-delete",
+     "capability-process-spawn",
+     "threat-runtime-obfuscation-dynamic-eval"
+    ],
+    "errors": false
+   },
+   "base_label": "no_risks_detected",
+   "new_rules": [
+    "capability-filesystem-delete",
+    "capability-process-spawn",
+    "threat-runtime-obfuscation-dynamic-eval"
+   ],
+   "label_rose": true,
+   "secs": 0.9
+  },
+  "chaincanary": {
+   "verdict": "HIGH_RISK",
+   "score": 4.3,
+   "base_verdict": "SAFE",
+   "rules": [
+    "PTH_FILE_NEW_IN_VERSION"
+   ],
+   "secs": 0.04
+  }
+ },
+ {
+  "package": "pyphetools",
+  "version": "0.9.120",
+  "base": "outb/work/base/pyphetools-0.9.119-py3-none-any.whl",
+  "cand": "outb/work/cand/pyphetools-0.9.120-py3-none-any.whl",
+  "layout": "wheel",
+  "wd_v021": {
+   "max": "critical",
+   "rules": [
+    "record.mismatch",
+    "startup-hook.pth-import"
+   ],
+   "secs": 0.04
+  },
+  "wd_frozen": {
+   "max": "critical",
+   "rules": [
+    "record.mismatch",
+    "startup-hook.pth-import"
+   ],
+   "secs": 0.04
+  },
+  "guarddog": {
+   "cand": {
+    "label": "high_risk",
+    "score": 8.2,
+    "issues": 7,
+    "rules": [
+     "capability-filesystem-delete",
+     "capability-filesystem-read",
+     "capability-network-download",
+     "capability-network-outbound",
+     "capability-process-spawn",
+     "threat-runtime-obfuscation-dynamic-eval"
+    ],
+    "errors": false
+   },
+   "base_label": "no_risks_detected",
+   "new_rules": [
+    "capability-filesystem-delete",
+    "capability-process-spawn",
+    "threat-runtime-obfuscation-dynamic-eval"
+   ],
+   "label_rose": true,
+   "secs": 1.11
+  },
+  "chaincanary": {
+   "verdict": "HIGH_RISK",
+   "score": 6.3,
+   "base_verdict": "SAFE",
+   "rules": [
+    "PTH_FILE_NEW_IN_VERSION"
+   ],
+   "secs": 0.18
+  }
+ },
+ {
+  "package": "telnyx",
+  "version": "4.87.1",
+  "base": "outb/work/base/telnyx-4.87.0-py3-none-any.whl",
+  "cand": "outb/work/cand/telnyx-4.87.1-py3-none-any.whl",
+  "layout": "wheel",
+  "wd_v021": {
+   "max": "high",
+   "rules": [
+    "code.import-time.encoded-code",
+    "code.import-time.ip-url",
+    "code.import-time.process"
+   ],
+   "secs": 0.18
+  },
+  "wd_frozen": {
+   "max": "high",
+   "rules": [
+    "code.import-time.encoded-code",
+    "code.import-time.ip-url",
+    "code.import-time.process"
+   ],
+   "secs": 0.17
+  },
+  "guarddog": {
+   "cand": {
+    "label": "high_risk",
+    "score": 8.8,
+    "issues": 21,
+    "rules": [
+     "capability-filesystem-delete",
+     "capability-filesystem-read",
+     "capability-filesystem-write-executable",
+     "capability-network-download",
+     "capability-network-outbound",
+     "capability-process-spawn",
+     "threat-process-download-exec",
+     "threat-process-spawn-silent",
+     "threat-runtime-obfuscation-base64exec"
+    ],
+    "errors": false
+   },
+   "base_label": "no_risks_detected",
+   "new_rules": [
+    "capability-filesystem-delete",
+    "capability-filesystem-write-executable",
+    "capability-network-download",
+    "threat-process-download-exec",
+    "threat-process-spawn-silent",
+    "threat-runtime-obfuscation-base64exec"
+   ],
+   "label_rose": true,
+   "secs": 4.25
+  },
+  "chaincanary": {
+   "verdict": "LOW_RISK",
+   "score": 2.5,
+   "base_verdict": "SAFE",
+   "rules": [
+    "OBFUSCATED_CODE"
+   ],
+   "secs": 1.61
+  }
+ },
+ {
+  "package": "telnyx",
+  "version": "4.87.2",
+  "base": "outb/work/base/telnyx-4.87.0-py3-none-any.whl",
+  "cand": "outb/work/cand/telnyx-4.87.2-py3-none-any.whl",
+  "layout": "wheel",
+  "wd_v021": {
+   "max": "high",
+   "rules": [
+    "code.import-time.encoded-code",
+    "code.import-time.ip-url",
+    "code.import-time.process"
+   ],
+   "secs": 0.17
+  },
+  "wd_frozen": {
+   "max": "critical",
+   "rules": [
+    "code.import-time.encoded-code",
+    "code.import-time.ip-url",
+    "code.import-time.process",
+    "code.import-time.secrets-and-network"
+   ],
+   "secs": 0.17
+  },
+  "guarddog": {
+   "cand": {
+    "label": "high_risk",
+    "score": 8.8,
+    "issues": 21,
+    "rules": [
+     "capability-filesystem-delete",
+     "capability-filesystem-read",
+     "capability-filesystem-write-executable",
+     "capability-network-download",
+     "capability-network-outbound",
+     "capability-process-spawn",
+     "threat-process-download-exec",
+     "threat-process-spawn-silent",
+     "threat-runtime-obfuscation-base64exec"
+    ],
+    "errors": false
+   },
+   "base_label": "no_risks_detected",
+   "new_rules": [
+    "capability-filesystem-delete",
+    "capability-filesystem-write-executable",
+    "capability-network-download",
+    "threat-process-download-exec",
+    "threat-process-spawn-silent",
+    "threat-runtime-obfuscation-base64exec"
+   ],
+   "label_rose": true,
+   "secs": 2.02
+  },
+  "chaincanary": {
+   "verdict": "LOW_RISK",
+   "score": 2.5,
+   "base_verdict": "SAFE",
+   "rules": [
+    "OBFUSCATED_CODE"
+   ],
+   "secs": 1.59
+  }
+ },
+ {
+  "package": "ultralytics",
+  "version": "8.3.41",
+  "base": "outb/work/base/ultralytics-8.3.40-py3-none-any.whl",
+  "cand": "outb/work/cand/ultralytics-8.3.41-py3-none-any.whl",
+  "layout": "wheel",
+  "wd_v021": {
+   "max": null,
+   "rules": [],
+   "secs": 0.05
+  },
+  "wd_frozen": {
+   "max": null,
+   "rules": [],
+   "secs": 0.05
+  },
+  "guarddog": {
+   "cand": {
+    "label": "high_risk",
+    "score": 10.0,
+    "issues": 29,
+    "rules": [
+     "capability-filesystem-delete",
+     "capability-filesystem-read",
+     "capability-filesystem-write-executable",
+     "capability-network-download",
+     "capability-network-lolbas",
+     "capability-network-outbound",
+     "capability-process-schedule",
+     "capability-process-spawn",
+     "threat-process-cryptomining",
+     "threat-process-download-exec",
+     "threat-process-spawn-silent",
+     "threat-runtime-obfuscation-steganography"
+    ],
+    "errors": false
+   },
+   "base_label": "high_risk",
+   "new_rules": [
+    "threat-process-cryptomining"
+   ],
+   "label_rose": false,
+   "secs": 0.99
+  },
+  "chaincanary": {
+   "verdict": "MALICIOUS",
+   "score": 10.0,
+   "base_verdict": "MALICIOUS",
+   "rules": [
+    "DNS_EXFIL"
+   ],
+   "secs": 0.5
+  }
+ },
+ {
+  "package": "ultralytics",
+  "version": "8.3.42",
+  "base": "outb/work/base/ultralytics-8.3.40-py3-none-any.whl",
+  "cand": "outb/work/cand/ultralytics-8.3.42-py3-none-any.whl",
+  "layout": "wheel",
+  "wd_v021": {
+   "max": null,
+   "rules": [],
+   "secs": 0.05
+  },
+  "wd_frozen": {
+   "max": null,
+   "rules": [],
+   "secs": 0.05
+  },
+  "guarddog": {
+   "cand": {
+    "label": "high_risk",
+    "score": 10.0,
+    "issues": 29,
+    "rules": [
+     "capability-filesystem-delete",
+     "capability-filesystem-read",
+     "capability-filesystem-write-executable",
+     "capability-network-download",
+     "capability-network-lolbas",
+     "capability-network-outbound",
+     "capability-process-schedule",
+     "capability-process-spawn",
+     "threat-process-cryptomining",
+     "threat-process-download-exec",
+     "threat-process-spawn-silent",
+     "threat-runtime-obfuscation-steganography"
+    ],
+    "errors": false
+   },
+   "base_label": "high_risk",
+   "new_rules": [
+    "threat-process-cryptomining"
+   ],
+   "label_rose": false,
+   "secs": 0.49
+  },
+  "chaincanary": {
+   "verdict": "MALICIOUS",
+   "score": 10.0,
+   "base_verdict": "MALICIOUS",
+   "rules": [
+    "DNS_EXFIL"
+   ],
+   "secs": 0.5
+  }
+ },
+ {
+  "package": "ultralytics",
+  "version": "8.3.45",
+  "base": "outb/work/base/ultralytics-8.3.44-py3-none-any.whl",
+  "cand": "outb/work/cand/ultralytics-8.3.45-py3-none-any.whl",
+  "layout": "wheel",
+  "wd_v021": {
+   "max": "high",
+   "rules": [
+    "code.import-time.process"
+   ],
+   "secs": 0.05
+  },
+  "wd_frozen": {
+   "max": "high",
+   "rules": [
+    "code.import-time.process"
+   ],
+   "secs": 0.05
+  },
+  "guarddog": {
+   "cand": {
+    "label": "high_risk",
+    "score": 10.0,
+    "issues": 29,
+    "rules": [
+     "capability-filesystem-delete",
+     "capability-filesystem-read",
+     "capability-filesystem-write-executable",
+     "capability-network-download",
+     "capability-network-lolbas",
+     "capability-network-outbound",
+     "capability-process-schedule",
+     "capability-process-spawn",
+     "threat-network-exfiltration",
+     "threat-network-outbound-shady-links",
+     "threat-process-download-exec",
+     "threat-process-spawn-silent",
+     "threat-runtime-obfuscation-steganography"
+    ],
+    "errors": false
+   },
+   "base_label": "high_risk",
+   "new_rules": [
+    "threat-network-exfiltration",
+    "threat-network-outbound-shady-links"
+   ],
+   "label_rose": false,
+   "secs": 0.96
+  },
+  "chaincanary": {
+   "verdict": "MALICIOUS",
+   "score": 10.0,
+   "base_verdict": "MALICIOUS",
+   "rules": [
+    "DNS_EXFIL"
+   ],
+   "secs": 0.5
+  }
+ },
+ {
+  "package": "ultralytics",
+  "version": "8.3.46",
+  "base": "outb/work/base/ultralytics-8.3.44-py3-none-any.whl",
+  "cand": "outb/work/cand/ultralytics-8.3.46-py3-none-any.whl",
+  "layout": "wheel",
+  "wd_v021": {
+   "max": "high",
+   "rules": [
+    "code.import-time.process"
+   ],
+   "secs": 0.05
+  },
+  "wd_frozen": {
+   "max": "high",
+   "rules": [
+    "code.import-time.process"
+   ],
+   "secs": 0.05
+  },
+  "guarddog": {
+   "cand": {
+    "label": "high_risk",
+    "score": 10.0,
+    "issues": 32,
+    "rules": [
+     "capability-filesystem-delete",
+     "capability-filesystem-read",
+     "capability-filesystem-write-executable",
+     "capability-network-download",
+     "capability-network-lolbas",
+     "capability-network-outbound",
+     "capability-process-schedule",
+     "capability-process-spawn",
+     "threat-process-cryptomining",
+     "threat-process-download-exec",
+     "threat-process-spawn-silent",
+     "threat-runtime-obfuscation-steganography"
+    ],
+    "errors": false
+   },
+   "base_label": "high_risk",
+   "new_rules": [
+    "threat-process-cryptomining"
+   ],
+   "label_rose": false,
+   "secs": 0.48
+  },
+  "chaincanary": {
+   "verdict": "MALICIOUS",
+   "score": 10.0,
+   "base_verdict": "MALICIOUS",
+   "rules": [
+    "DNS_EXFIL"
+   ],
+   "secs": 0.5
+  }
+ },
+ {
+  "package": "xinference",
+  "version": "2.6.0",
+  "base": "outb/work/base/xinference-2.5.0-py3-none-any.whl",
+  "cand": "outb/work/cand/xinference-2.6.0-py3-none-any.whl",
+  "layout": "wheel",
+  "wd_v021": {
+   "max": "critical",
+   "rules": [
+    "code.import-time.encoded-code",
+    "code.import-time.ip-url",
+    "code.import-time.process",
+    "code.import-time.secrets-and-network",
+    "record.mismatch"
+   ],
+   "secs": 1.23
+  },
+  "wd_frozen": {
+   "max": "critical",
+   "rules": [
+    "code.import-time.encoded-code",
+    "code.import-time.ip-url",
+    "code.import-time.process",
+    "code.import-time.secrets-and-network",
+    "record.mismatch"
+   ],
+   "secs": 1.22
+  },
+  "guarddog": {
+   "cand": {
+    "label": "high_risk",
+    "score": 9.4,
+    "issues": 49,
+    "rules": [
+     "capability-filesystem-delete",
+     "capability-filesystem-read",
+     "capability-filesystem-write-executable",
+     "capability-network-download",
+     "capability-network-outbound",
+     "capability-process-hooks",
+     "capability-process-spawn",
+     "threat-npm-http-dependency",
+     "threat-process-download-exec",
+     "threat-process-hooks",
+     "threat-process-spawn-silent",
+     "threat-runtime-dynamic-loader",
+     "threat-runtime-environment-read",
+     "threat-runtime-obfuscation",
+     "threat-runtime-obfuscation-base64exec",
+     "threat-runtime-obfuscation-steganography"
+    ],
+    "errors": false
+   },
+   "base_label": "high_risk",
+   "new_rules": [
+    "threat-process-spawn-silent"
+   ],
+   "label_rose": false,
+   "secs": 8.02
+  },
+  "chaincanary": {
+   "verdict": "MALICIOUS",
+   "score": 10.0,
+   "base_verdict": "MALICIOUS",
+   "rules": [
+    "OBFUSCATED_CODE",
+    "SUSPICIOUS_NEW_FILES"
+   ],
+   "secs": 1.35
+  }
+ },
+ {
+  "package": "xinference",
+  "version": "2.6.1",
+  "base": "outb/work/base/xinference-2.5.0-py3-none-any.whl",
+  "cand": "outb/work/cand/xinference-2.6.1-py3-none-any.whl",
+  "layout": "tree",
+  "wd_v021": {
+   "max": "high",
+   "rules": [
+    "code.new-capability.decode-exec"
+   ],
+   "secs": 1.2
+  },
+  "wd_frozen": {
+   "max": "critical",
+   "rules": [
+    "code.import-time.decode-exec",
+    "code.import-time.dynamic-exec",
+    "code.import-time.encoded-code",
+    "code.import-time.ip-url",
+    "code.import-time.process",
+    "code.import-time.secrets-and-network"
+   ],
+   "secs": 1.18
+  },
+  "guarddog": {
+   "cand": {
+    "label": "high_risk",
+    "score": 9.4,
+    "issues": 44,
+    "rules": [
+     "capability-filesystem-delete",
+     "capability-filesystem-read",
+     "capability-network-download",
+     "capability-network-outbound",
+     "capability-process-hooks",
+     "capability-process-spawn",
+     "threat-npm-http-dependency",
+     "threat-process-download-exec",
+     "threat-process-hooks",
+     "threat-runtime-dynamic-loader",
+     "threat-runtime-environment-read",
+     "threat-runtime-obfuscation",
+     "threat-runtime-obfuscation-base64exec",
+     "threat-runtime-obfuscation-steganography"
+    ],
+    "errors": false
+   },
+   "base_label": "high_risk",
+   "new_rules": [],
+   "label_rose": false,
+   "secs": 2.5
+  },
+  "chaincanary": {
+   "verdict": "MALICIOUS",
+   "score": 10.0,
+   "base_verdict": "MALICIOUS",
+   "rules": [
+    "AST_ENCODED_EXEC",
+    "OBFUSCATED_CODE",
+    "SUSPICIOUS_NEW_FILES"
+   ],
+   "secs": 1.35
+  }
+ },
+ {
+  "package": "xinference",
+  "version": "2.6.2",
+  "base": "outb/work/base/xinference-2.5.0-py3-none-any.whl",
+  "cand": "outb/work/cand/xinference-2.6.2-py3-none-any.whl",
+  "layout": "tree",
+  "wd_v021": {
+   "max": "medium",
+   "rules": [],
+   "secs": 1.19
+  },
+  "wd_frozen": {
+   "max": "critical",
+   "rules": [
+    "code.import-time.encoded-code",
+    "code.import-time.ip-url",
+    "code.import-time.process",
+    "code.import-time.secrets-and-network"
+   ],
+   "secs": 1.17
+  },
+  "guarddog": {
+   "cand": {
+    "label": "high_risk",
+    "score": 9.4,
+    "issues": 49,
+    "rules": [
+     "capability-filesystem-delete",
+     "capability-filesystem-read",
+     "capability-filesystem-write-executable",
+     "capability-network-download",
+     "capability-network-outbound",
+     "capability-process-hooks",
+     "capability-process-spawn",
+     "threat-npm-http-dependency",
+     "threat-process-download-exec",
+     "threat-process-hooks",
+     "threat-process-spawn-silent",
+     "threat-runtime-dynamic-loader",
+     "threat-runtime-environment-read",
+     "threat-runtime-obfuscation",
+     "threat-runtime-obfuscation-base64exec",
+     "threat-runtime-obfuscation-steganography"
+    ],
+    "errors": false
+   },
+   "base_label": "high_risk",
+   "new_rules": [
+    "threat-process-spawn-silent"
+   ],
+   "label_rose": false,
+   "secs": 2.41
+  },
+  "chaincanary": {
+   "verdict": "MALICIOUS",
+   "score": 10.0,
+   "base_verdict": "MALICIOUS",
+   "rules": [
+    "OBFUSCATED_CODE",
+    "SUSPICIOUS_NEW_FILES"
+   ],
+   "secs": 1.36
+  }
+ }
+]

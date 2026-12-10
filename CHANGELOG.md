@@ -2,6 +2,46 @@
 
 Release dates refer to tags. Versions before a tag are development milestones.
 
+## Unreleased
+
+Ruleset 2026.12.6: report import-time code the analysis cannot explain, instead of modelling each way of hiding a call. On a third blind round (40 new variants) 2026.12.5 caught 26.
+
+- `capability-ref` (high): a process, network or exec function used as a value at import time — stored in a container or attribute, or passed along (`{"k": os.system}`, `obj.f = os.system`, `functools.partial(os.system, ...)`) — instead of being called directly. 0 of 2,621 real upgrades gain this.
+- `computed-attr-call` (high): `getattr(obj, name)(...)` at import time with a name that is not a constant. 1 of 2,621.
+- `computed-call` (medium): an import-time call through a subscript or a call result (`table[key](...)`, `make()(...)`). 13 of 2,621.
+- `computed-import` (medium): import-time `__import__(name)` / `import_module(name)` with a name that is not a constant. 23 of 2,621.
+- Network: `logging.handlers.HTTPHandler`, `SocketHandler`, `DatagramHandler`, `SMTPHandler`, `SysLogHandler`.
+
+Ruleset 2026.12.5: gaps found by a second blind red-team round (40 new attack variants; 2026.12.4 caught 17).
+
+- Calls between the package's own modules are followed: `from ._b import boot; boot()` (also `from . import _b; _b.boot()`, star imports and re-exports through `__init__`) makes `boot` import-time code in `_b`. Test modules do not count.
+- Special methods count as import-time code when the class is used at import: instantiating a class can run any of its special methods (`__hash__` in a set, `__enter__`, `__iter__`, `__format__`, operators, `__missing__`, `__mro_entries__`, descriptor `__get__`, ...); merely referring to a class runs `__class_getitem__` and its metaclass's special methods (`__instancecheck__`, ...). Module `__getattr__`/`__dir__` count as import-time.
+- More callback registrations: `sys.settrace`/`setprofile`, `threading.settrace`/`setprofile`, `codecs.register`, and executor/pool/event-loop methods (`submit`, `map`, `apply_async`, `run_in_executor`, `call_soon`, ...) and `map`/`filter`.
+- Indirect calls: `operator.methodcaller(name)(obj)`, `operator.attrgetter(name)(obj)`, frame `f_builtins` / `f_globals["__builtins__"]`.
+- Running code from files: `runpy.run_path`/`run_module` and `loader.exec_module`/`load_module` are dynamic execution.
+- Capability calls inside string annotations (evaluated by `typing.get_type_hints`) are reported, and flagged as obfuscated.
+- More network clients: `poplib`, `imaplib`, `nntplib`, `xmlrpc.client.ServerProxy`, `smtplib.SMTP_SSL`/`LMTP`, `ftplib.FTP_TLS`, `asyncio.open_connection`/`create_connection`. `socket.socket(socket.AF_UNIX, ...)` is local IPC and no longer counts as network.
+- A capability that moves from import-time code into a function is no longer reported as gained.
+- On 2,621 real upgrades, pairs at high or above went from 8 to 10: tensorboard 2.22.0 (a bootstrap file that runs `runpy.run_path` at import) and browser-harness 0.1.14 (`run.py` now pings a local daemon socket when imported). Both describe real new import-time behaviour.
+
+Ruleset 2026.12.4: gaps found by a blind red-team round (an agent that wrote 42 evasive variants without seeing the source; see paper/data/evasion). 2026.12.3 caught 29 of the 42.
+
+- Modules and functions bound by assignment are followed: `m = __import__("os"); m.system(...)`, `run = subprocess.run; run(...)`.
+- More names are folded: `"%s%s" % (...)`, `"{}{}".format(...)`, f-strings of constants, `"".join(map(chr, [...]))`, and `functools.reduce(getattr, [...], module)`.
+- Callbacks count where they are registered: lambdas and library functions passed to `atexit.register`, `threading.Timer`/`Thread`, `weakref.finalize`, `signal.signal` or `sys.addaudithook` at import time are import-time code.
+- Code that Python's definition machinery runs is import-time code: decorator bodies, default-argument values, a metaclass's `__new__`/`__init__`/`__prepare__`, a base class's `__init_subclass__`, and `__init__`/`__new__`/`__post_init__`/`__set_name__`/`__del__` and import-hook methods (`find_spec`, `exec_module`, ...) of classes instantiated at import, including helpers they call.
+- Reaching builtins through object internals (`object.__subclasses__()`, `.__base__.__subclasses__()`, `x.__builtins__` on a non-module) is `obfuscated-call`.
+
+Ruleset 2026.12.3: evasion fixes found by reading GuardDog 3.2.0, chaincanary 0.2.0 and CPython's `site.py`. None was tuned on the hijack samples; on the 2,621 normal upgrades they add no high or critical findings (one medium).
+
+- `.pth` lines are split the way CPython does: also on `\r`, `\x0b`, `\x0c`, `\x1c`–`\x1e`, `\x85`, U+2028 and U+2029, and after a UTF-8 BOM. Before, `path\rimport x` ran under CPython but was not reported.
+- Files under `*.data/data/lib/pythonX.Y/site-packages/` (or `Lib/site-packages/`) are treated as site-packages, so `.pth`, `.start` and `sitecustomize` there are startup hooks.
+- Call names built from pieces are resolved: concatenation, `chr()`, `"".join(...)`, `[::-1]`, `.decode()`, and names bound once to such a constant; also `__builtins__`, `builtins.__dict__[...]`, `vars(builtins)[...]` and `sys.modules[...]`.
+- New capability `obfuscated-call` (high at import time, medium in a function): a process, network, exec, deserialise or FFI call whose name is assembled at runtime, or `__import__`/`import_module`/`getattr` given a decoded name. Not downgraded when the package already has the capability.
+- `decode-exec` also covers decoded data passed through a variable (`x = b64decode(s); exec(x)`), `chr`/`bytes` construction and reversed strings.
+- New rule `code.unanalysable` (medium; low for a new file): a Python file that no longer parses, or is too large to analyse fully, when its previous version analysed cleanly.
+- New rules `archive.inconsistent` (critical), `archive.duplicate-name` (high) and `archive.prefixed-data` (medium): the central directory is cross-checked against itself and against every local file header, since streaming installers read local headers. Reported only when the previous wheel did not show the same issue.
+
 ## 0.3.1 (2026-12-10)
 
 Action metadata only; the CLI and ruleset are unchanged.

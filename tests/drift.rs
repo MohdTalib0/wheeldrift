@@ -521,3 +521,66 @@ fn experiment_4_patterns() {
     let new = build_wheel(d.path(), "demo", "1.3", &files, None);
     assert!(rules(Some(&old), &new).contains(&(Severity::High, "code.import-time.process".into())));
 }
+
+// Evasion cases found by reading other scanners and CPython's site.py (Dec 2026).
+
+#[test]
+fn pth_import_hidden_behind_carriage_return() {
+    let d = tempfile::tempdir().unwrap();
+    let mut old_files = base();
+    old_files.push(("demo.pth", b"/opt/demo\n".to_vec()));
+    let old = build_wheel(d.path(), "demo", "1.0", &old_files, None);
+    let mut files = base();
+    // CPython splits on \r (and \x0c, U+2028, ...); Rust's str::lines does not.
+    files.push((
+        "demo.pth",
+        b"/opt/demo\rimport demo_placeholder_payload\n".to_vec(),
+    ));
+    let new = build_wheel(d.path(), "demo", "1.1", &files, None);
+    let r = rules(Some(&old), &new);
+    assert!(
+        has(&r, Severity::Critical, "startup-hook.pth-import"),
+        "{r:?}"
+    );
+}
+
+#[test]
+fn pth_in_data_scheme_site_packages_is_a_startup_hook() {
+    let d = tempfile::tempdir().unwrap();
+    let old = build_wheel(d.path(), "demo", "1.0", &base(), None);
+    let mut files = base();
+    files.push((
+        "demo-1.1.data/data/lib/python3.12/site-packages/demo_init.pth",
+        b"import demo_placeholder_payload\n".to_vec(),
+    ));
+    let new = build_wheel(d.path(), "demo", "1.1", &files, None);
+    let r = rules(Some(&old), &new);
+    assert!(
+        has(&r, Severity::Critical, "startup-hook.pth-import"),
+        "{r:?}"
+    );
+}
+
+#[test]
+fn obfuscated_import_in_existing_module() {
+    let d = tempfile::tempdir().unwrap();
+    let old = build_wheel(d.path(), "demo", "1.0", &with_client(CLIENT_V1), None);
+    let bad = format!("{CLIENT_V1}__import__('o' + 's').system('echo placeholder')\n");
+    let new = build_wheel(d.path(), "demo", "1.1", &with_client(&bad), None);
+    let r = rules(Some(&old), &new);
+    assert!(
+        has(&r, Severity::High, "code.import-time.obfuscated-call"),
+        "{r:?}"
+    );
+    assert!(has(&r, Severity::High, "code.import-time.process"), "{r:?}");
+}
+
+#[test]
+fn file_that_stops_parsing_is_reported() {
+    let d = tempfile::tempdir().unwrap();
+    let old = build_wheel(d.path(), "demo", "1.0", &with_client(CLIENT_V1), None);
+    let bad = format!("{CLIENT_V1}def broken(:\n    pass\n");
+    let new = build_wheel(d.path(), "demo", "1.1", &with_client(&bad), None);
+    let r = rules(Some(&old), &new);
+    assert!(has(&r, Severity::Medium, "code.unanalysable"), "{r:?}");
+}

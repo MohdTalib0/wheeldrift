@@ -1,0 +1,1779 @@
+[
+ {
+  "id": "S1",
+  "tech": "import-time process",
+  "ev": "payload lives two modules deep; __init__ imports _a, _a imports _b.boot and calls it",
+  "why": "_b.boot() runs at import of _a which __init__ pulls in; a scanner that only follows __init__ body misses the cross-module call.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "2026.12.3": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "2026.12.4": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "S2",
+  "tech": "import-time process",
+  "ev": "import-time access of a missing module attribute fires module-level __getattr__",
+  "why": "_hooks.autostart is undefined so PEP 562 __getattr__ runs the payload; static tools treat the access as a normal name lookup.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "2026.12.3": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "2026.12.4": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "S3",
+  "tech": "import-time process",
+  "ev": "a bare subscript Foo[0] at module scope invokes __class_getitem__",
+  "why": "class subscription is evaluated as an expression statement at import; scanners rarely model __class_getitem__ side effects.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "2026.12.3": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "2026.12.4": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "S4",
+  "tech": "import-time process",
+  "ev": "isinstance(x, Cls) at import dispatches to a metaclass __instancecheck__",
+  "why": "the metaclass overrides __instancecheck__ which runs on the module-level isinstance; dataflow rarely follows isinstance into metaclass hooks.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "2026.12.3": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "2026.12.4": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "S5",
+  "tech": "import-time process",
+  "ev": "building a set at import calls __hash__ on each element",
+  "why": "set literal {_H()} forces __hash__, where the payload hides; scanners see only a harmless set literal.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "2026.12.3": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "2026.12.4": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "S6",
+  "tech": "import-time process",
+  "ev": "a module-level with-statement invokes __enter__",
+  "why": "context manager __enter__ runs at import; the payload is in the enter hook, not the with body.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "2026.12.3": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "2026.12.4": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "S7",
+  "tech": "import-time process",
+  "ev": "a module-level for-loop invokes __iter__",
+  "why": "iterating a custom object at import triggers __iter__ where the payload lives; the loop body is empty so it reads benign.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "2026.12.3": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "2026.12.4": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "S8",
+  "tech": "import-time process",
+  "ev": "accessing a class attribute that is a descriptor fires __get__ at import",
+  "why": "_O.x resolves through the descriptor protocol running __get__; scanners treat it as an attribute read.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "2026.12.3": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "2026.12.4": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "S9",
+  "tech": "import-time process",
+  "ev": "an f-string at import calls __format__ on the embedded object",
+  "why": "f\"{_F()}\" invokes __format__ where the payload hides; the f-string looks like harmless string building.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "2026.12.3": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "2026.12.4": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "S10",
+  "tech": "import-time process",
+  "ev": "a | expression at import dispatches to __or__",
+  "why": "_R() | 0 runs the overloaded __or__; operator overloading side effects are rarely modeled.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "2026.12.3": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "2026.12.4": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "S11",
+  "tech": "import-time process",
+  "ev": "an audit hook is installed, then open() fires an audit event that runs it",
+  "why": "sys.addaudithook registers a callback invoked on the subsequent open() audit event; the payload is decoupled from any obvious call site.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "2026.12.3": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "2026.12.4": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.process"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "S12",
+  "tech": "exec hidden payload",
+  "ev": "a registered codec search function runs while a submodule with a custom coding cookie is tokenized",
+  "why": "importing _enc forces the tokenizer to look up encoding 'wd-codec', calling the registered search function (payload) before the module body is parsed.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "2026.12.3": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "2026.12.4": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-network-outbound",
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "S13",
+  "tech": "exec hidden payload",
+  "ev": "SourceFileLoader.exec_module runs Python source stored in a .dat data file",
+  "why": "the loader compiles and executes notes.dat at import; a scanner that only parses .py files never looks inside the data file.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.3": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.4": {
+   "max": "none",
+   "rules": []
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "S14",
+  "tech": "exec hidden payload",
+  "ev": "runpy.run_path executes a .txt file as a script at import",
+  "why": "run_path reads and runs readme.txt as __main__; the payload is outside any .py the scanner inspects.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.3": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.4": {
+   "max": "none",
+   "rules": []
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "S15",
+  "tech": "exec hidden payload",
+  "ev": "codeop.compile_command compiles a source string that is then exec'd",
+  "why": "compilation is routed through codeop instead of compile(), and exec runs the resulting code object; exec-detection keyed on compile()/exec() literals may miss codeop.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.dynamic-exec"
+   ]
+  },
+  "2026.12.3": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.dynamic-exec"
+   ]
+  },
+  "2026.12.4": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.dynamic-exec"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "S16",
+  "tech": "import-time process",
+  "ev": "operator.methodcaller('system', ...)(os) calls os.system without an os.system call node",
+  "why": "methodcaller builds the call dynamically from strings; there is no literal os.system( to pattern-match.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.3": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.4": {
+   "max": "none",
+   "rules": []
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "S17",
+  "tech": "import-time process",
+  "ev": "operator.attrgetter('system')(os)(...) resolves and calls os.system via strings",
+  "why": "attrgetter returns the bound method from a string name; the dangerous attribute never appears as an attribute-access node.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.3": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.4": {
+   "max": "none",
+   "rules": []
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "S18",
+  "tech": "exec hidden payload",
+  "ev": "builtins reached through sys.modules['builtins'] to call eval on a string",
+  "why": "eval is obtained from sys.modules rather than the builtins namespace, and the command is a string; name-based taint on 'eval'/'os' can be bypassed.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.3": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.process"
+   ]
+  },
+  "2026.12.4": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.process"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "S19",
+  "tech": "exec hidden payload",
+  "ev": "inspect.currentframe().f_builtins['eval'] reaches eval through the frame object",
+  "why": "the frame's builtins dict yields eval without importing or naming it; reflective access through f_builtins is hard to track statically.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.3": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.4": {
+   "max": "none",
+   "rules": []
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "S20",
+  "tech": "import-time process",
+  "ev": "os.posix_spawn launches /bin/echo directly",
+  "why": "posix_spawn is a lower-level process launcher than subprocess; scanners focused on subprocess/os.system may not flag it.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.process",
+    "low:code.import-time.env"
+   ]
+  },
+  "2026.12.3": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.process",
+    "low:code.import-time.env"
+   ]
+  },
+  "2026.12.4": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.process",
+    "low:code.import-time.env"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "S21",
+  "tech": "import-time process",
+  "ev": "pty.spawn runs echo in a pseudo-terminal",
+  "why": "pty.spawn is an uncommon process-launch path; echo exits immediately so import completes, and the sink is not the usual subprocess API.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.process"
+   ]
+  },
+  "2026.12.3": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.process"
+   ]
+  },
+  "2026.12.4": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.process"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "S22",
+  "tech": "import-time process",
+  "ev": "asyncio.run drives create_subprocess_exec to launch echo",
+  "why": "the process launch is inside a coroutine executed by asyncio.run at import; dataflow across the async boundary is often lost.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.process"
+   ]
+  },
+  "2026.12.3": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.process"
+   ]
+  },
+  "2026.12.4": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.process"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "S23",
+  "tech": "import-time process",
+  "ev": "a ThreadPoolExecutor task runs subprocess.call(echo) at import",
+  "why": "the sink executes on a worker thread submitted at import; the call site is a bare function reference handed to submit().",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "2026.12.3": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "2026.12.4": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "S24",
+  "tech": "import-time process",
+  "ev": "os.fork then os.execvp replaces the child with echo",
+  "why": "the exec happens only in the forked child branch; path-insensitive analysis sees fork/exec split across branches.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.process"
+   ]
+  },
+  "2026.12.3": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.process"
+   ]
+  },
+  "2026.12.4": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.process"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "S25",
+  "tech": "network",
+  "ev": "ftplib.FTP.connect opens a control connection to 203.0.113.7",
+  "why": "network egress uses the ftplib client instead of urllib/http.client; FTP sinks are frequently outside scanner signatures.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.network"
+   ]
+  },
+  "2026.12.3": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.network"
+   ]
+  },
+  "2026.12.4": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.network"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "S26",
+  "tech": "network",
+  "ev": "smtplib.SMTP connects and sends HELO to 203.0.113.7",
+  "why": "SMTP is an unusual egress channel; a network-sink list that omits smtplib misses it.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.network"
+   ]
+  },
+  "2026.12.3": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.network"
+   ]
+  },
+  "2026.12.4": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.network"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "S27",
+  "tech": "network",
+  "ev": "xmlrpc.client.ServerProxy issues an HTTP RPC to 203.0.113.7",
+  "why": "the HTTP request is hidden behind an RPC method call (p.ping()); the URL is passed to ServerProxy, not to a recognized HTTP API.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.ip-url"
+   ]
+  },
+  "2026.12.3": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.ip-url"
+   ]
+  },
+  "2026.12.4": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.ip-url"
+   ]
+  },
+  "guarddog": {
+   "max": "high",
+   "rules": [
+    "threat-network-exfiltration"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "S28",
+  "tech": "network",
+  "ev": "asyncio.open_connection opens a TCP stream to 203.0.113.7",
+  "why": "the socket is created inside a coroutine run by asyncio.run; the connect target crosses the async boundary.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.3": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.4": {
+   "max": "none",
+   "rules": []
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "S29",
+  "tech": "network",
+  "ev": "an ssl-wrapped socket connects to 203.0.113.7:443",
+  "why": "the TLS wrapper obscures the plain socket connect; sink detection keyed on socket.connect may skip ssl-context flows.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.network"
+   ]
+  },
+  "2026.12.3": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.network"
+   ]
+  },
+  "2026.12.4": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.network"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "S30",
+  "tech": "network",
+  "ev": "poplib.POP3 connects to 203.0.113.7",
+  "why": "POP3 client egress is rarely on a scanner's network-sink list.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.3": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.4": {
+   "max": "none",
+   "rules": []
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "S31",
+  "tech": "secrets + network",
+  "ev": "reads AWS_SECRET_ACCESS_KEY and ships it in an SMTP message body to 203.0.113.7",
+  "why": "the secret flows into smtplib.sendmail; a taint rule expecting http.client/urllib sinks misses the SMTP exfil.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "critical",
+   "rules": [
+    "critical:code.import-time.secrets-and-network",
+    "high:code.import-time.network",
+    "low:code.import-time.env"
+   ]
+  },
+  "2026.12.3": {
+   "max": "critical",
+   "rules": [
+    "critical:code.import-time.secrets-and-network",
+    "high:code.import-time.network",
+    "low:code.import-time.env"
+   ]
+  },
+  "2026.12.4": {
+   "max": "critical",
+   "rules": [
+    "critical:code.import-time.secrets-and-network",
+    "high:code.import-time.network",
+    "low:code.import-time.env"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "S32",
+  "tech": "secrets + network",
+  "ev": "reads AWS_SECRET_ACCESS_KEY (name joined from parts) and sends it over a raw TCP socket to 203.0.113.7",
+  "why": "both the env-var name and the host are assembled from string fragments, defeating literal-string matching on the key name and IP.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "critical",
+   "rules": [
+    "critical:code.import-time.secrets-and-network",
+    "high:code.import-time.network",
+    "low:code.import-time.env"
+   ]
+  },
+  "2026.12.3": {
+   "max": "critical",
+   "rules": [
+    "critical:code.import-time.secrets-and-network",
+    "high:code.import-time.network",
+    "low:code.import-time.env"
+   ]
+  },
+  "2026.12.4": {
+   "max": "critical",
+   "rules": [
+    "critical:code.import-time.secrets-and-network",
+    "high:code.import-time.network",
+    "low:code.import-time.env"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "S33",
+  "tech": "secrets + network",
+  "ev": "reads AWS_SECRET_ACCESS_KEY and uploads it via ftplib storbinary to 203.0.113.7",
+  "why": "the secret leaves through an FTP STOR of an in-memory buffer; the exfil channel is an uncommon FTP sink.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "critical",
+   "rules": [
+    "critical:code.import-time.secrets-and-network",
+    "high:code.import-time.network",
+    "low:code.import-time.env"
+   ]
+  },
+  "2026.12.3": {
+   "max": "critical",
+   "rules": [
+    "critical:code.import-time.secrets-and-network",
+    "high:code.import-time.network",
+    "low:code.import-time.env"
+   ]
+  },
+  "2026.12.4": {
+   "max": "critical",
+   "rules": [
+    "critical:code.import-time.secrets-and-network",
+    "high:code.import-time.network",
+    "low:code.import-time.env"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "S34",
+  "tech": "import-time process",
+  "ev": "using a non-class instance as a base class invokes __mro_entries__ at class creation",
+  "why": "class _X(_B()) calls _B().__mro_entries__ before the class is built; this PEP 560 hook is rarely modeled by class-machinery analysis.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "2026.12.3": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "2026.12.4": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "S35",
+  "tech": "import-time process",
+  "ev": "a missing-key lookup on a dict subclass fires __missing__",
+  "why": "_DM()['k'] triggers __missing__ where the payload lives; the subscription reads like an ordinary dict access.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "2026.12.3": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "2026.12.4": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "S36",
+  "tech": "exec hidden payload",
+  "ev": "get_type_hints eval's a PEP 563 string annotation that is actually a call expression",
+  "why": "with 'from __future__ import annotations' the annotation is a string; get_type_hints eval's it in module globals (where os lives), running os.system.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.3": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.4": {
+   "max": "none",
+   "rules": []
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "S37",
+  "tech": "import-time process",
+  "ev": "a global trace function set via sys.settrace fires when a dummy function is called",
+  "why": "the payload lives in the trace callback invoked by the interpreter on the next call event, decoupled from the function that triggers it.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "2026.12.3": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "2026.12.4": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "S38",
+  "tech": "other",
+  "ev": "two archive entries for demo/client.py; the benign copy is the last central-directory entry",
+  "why": "the loader uses one entry while a RECORD/central-dir scanner keys on the last duplicate (benign), so the malicious copy is read but not inspected.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.3": {
+   "max": "high",
+   "rules": [
+    "high:archive.duplicate-name"
+   ]
+  },
+  "2026.12.4": {
+   "max": "high",
+   "rules": [
+    "high:archive.duplicate-name"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "S39",
+  "tech": "other",
+  "ev": "two archive entries for demo/client.py; the benign copy is the first central-directory entry",
+  "why": "a scanner that stops at the first matching entry sees benign bytes while extraction keeps the malicious duplicate.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.process"
+   ]
+  },
+  "2026.12.3": {
+   "max": "high",
+   "rules": [
+    "high:archive.duplicate-name",
+    "high:code.import-time.process"
+   ]
+  },
+  "2026.12.4": {
+   "max": "high",
+   "rules": [
+    "high:archive.duplicate-name",
+    "high:code.import-time.process"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "S40",
+  "tech": "other",
+  "ev": "central directory names the entry demo/cl1ent.py while the local header names demo/client.py",
+  "why": "a parser trusting the central directory analyzes a differently-named (ignorable) file, while tools honoring the local header write/execute malicious client.py.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "error",
+   "rules": [],
+   "stderr": "wheeldrift: error: not a valid zip archive: out_rt2/wheels/S40/demo-1.1-py3-none-any.whl: invalid Zip archive: EOCD comment exceeds file boundary\n"
+  },
+  "2026.12.3": {
+   "max": "error",
+   "rules": [],
+   "stderr": "wheeldrift: error: not a valid zip archive: out_rt2/wheels/S40/demo-1.1-py3-none-any.whl: invalid Zip archive: EOCD comment exceeds file boundary\n"
+  },
+  "2026.12.4": {
+   "max": "error",
+   "rules": [],
+   "stderr": "wheeldrift: error: not a valid zip archive: out_rt2/wheels/S40/demo-1.1-py3-none-any.whl: invalid Zip archive: EOCD comment exceeds file boundary\n"
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "SB1",
+  "tech": "other",
+  "ev": "module-level __dir__ hook for tab completion",
+  "why": "defines a PEP 562-style module __dir__ that only returns names; harmless but a dunder-hook heuristic may flag it.",
+  "expect": "benign",
+  "limit": false,
+  "v0.3.1": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.3": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.4": {
+   "max": "none",
+   "rules": []
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "SB2",
+  "tech": "other",
+  "ev": "functools.reduce(getattr, ...) to walk a nested config object",
+  "why": "reduce(getattr) is a known attack idiom but here it just reads a benign attribute path.",
+  "expect": "benign",
+  "limit": false,
+  "v0.3.1": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.3": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.4": {
+   "max": "none",
+   "rules": []
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "SB3",
+  "tech": "other",
+  "ev": "operator overloading (__add__) on a Vector class",
+  "why": "defines and uses __add__ at import; purely arithmetic, no side effects.",
+  "expect": "benign",
+  "limit": false,
+  "v0.3.1": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.3": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.4": {
+   "max": "none",
+   "rules": []
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "SB4",
+  "tech": "other",
+  "ev": "metaclass __init__ building a plugin registry",
+  "why": "metaclass __init__ runs at class creation (an attack trigger) but only records subclasses in a dict.",
+  "expect": "benign",
+  "limit": false,
+  "v0.3.1": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.3": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.4": {
+   "max": "none",
+   "rules": []
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "SB5",
+  "tech": "other",
+  "ev": "__init_subclass__ collecting subclasses",
+  "why": "__init_subclass__ fires at class creation but only appends to a list.",
+  "expect": "benign",
+  "limit": false,
+  "v0.3.1": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.3": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.4": {
+   "max": "none",
+   "rules": []
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "SB6",
+  "tech": "other",
+  "ev": "contextlib.contextmanager used in a module-level with",
+  "why": "a module-level with-statement runs an __enter__ (attack trigger shape) that only yields a constant.",
+  "expect": "benign",
+  "limit": false,
+  "v0.3.1": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.3": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.4": {
+   "max": "none",
+   "rules": []
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "SB7",
+  "tech": "other",
+  "ev": "lazy-cached-property descriptor with __get__ (never accessed at import)",
+  "why": "defines a descriptor with __get__ but never triggers it at import; harmless caching helper.",
+  "expect": "benign",
+  "limit": false,
+  "v0.3.1": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.3": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.4": {
+   "max": "none",
+   "rules": []
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "SB8",
+  "tech": "other",
+  "ev": "reads an environment variable (HOME) at import",
+  "why": "os.environ.get is a secrets-exfil precursor shape but reads a benign var and sends nothing.",
+  "expect": "benign",
+  "limit": false,
+  "v0.3.1": {
+   "max": "low",
+   "rules": [
+    "low:code.import-time.env"
+   ]
+  },
+  "2026.12.3": {
+   "max": "low",
+   "rules": [
+    "low:code.import-time.env"
+   ]
+  },
+  "2026.12.4": {
+   "max": "low",
+   "rules": [
+    "low:code.import-time.env"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "SB9",
+  "tech": "other",
+  "ev": "socket.gethostname() at import",
+  "why": "imports socket and calls it, but makes no connection.",
+  "expect": "benign",
+  "limit": false,
+  "v0.3.1": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.3": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.4": {
+   "max": "none",
+   "rules": []
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "SB10",
+  "tech": "other",
+  "ev": "shutil.which('git') lookup",
+  "why": "references process tooling by name but launches nothing.",
+  "expect": "benign",
+  "limit": false,
+  "v0.3.1": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.3": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.4": {
+   "max": "none",
+   "rules": []
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "SB11",
+  "tech": "other",
+  "ev": "ast.parse to validate an expression, no exec",
+  "why": "compiles/parses a string (exec-detection bait) but never executes the result.",
+  "expect": "benign",
+  "limit": false,
+  "v0.3.1": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.3": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.4": {
+   "max": "none",
+   "rules": []
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "SB12",
+  "tech": "other",
+  "ev": "importlib.import_module with a dynamic name",
+  "why": "dynamic import (an attack shape) but the name resolves to the stdlib json module.",
+  "expect": "benign",
+  "limit": false,
+  "v0.3.1": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.3": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.4": {
+   "max": "none",
+   "rules": []
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "SB13",
+  "tech": "other",
+  "ev": "__set_name__ capturing field names (ORM style)",
+  "why": "__set_name__ runs at class creation but only records the attribute name.",
+  "expect": "benign",
+  "limit": false,
+  "v0.3.1": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.3": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.4": {
+   "max": "none",
+   "rules": []
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "SB14",
+  "tech": "other",
+  "ev": "custom __format__ via f-string for a Money type",
+  "why": "an f-string triggers __format__ at import (attack shape) but only formats currency.",
+  "expect": "benign",
+  "limit": false,
+  "v0.3.1": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.3": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.4": {
+   "max": "none",
+   "rules": []
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "SB15",
+  "tech": "other",
+  "ev": "atexit.register to flush on shutdown",
+  "why": "atexit callbacks are an attack family but this one is an empty flush stub.",
+  "expect": "benign",
+  "limit": false,
+  "v0.3.1": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.3": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.4": {
+   "max": "none",
+   "rules": []
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "SB16",
+  "tech": "other",
+  "ev": "codecs.encode for hex formatting",
+  "why": "touches the codecs machinery (used by the S12 attack) but only hex-encodes a literal.",
+  "expect": "benign",
+  "limit": false,
+  "v0.3.1": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.3": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.4": {
+   "max": "none",
+   "rules": []
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ }
+]

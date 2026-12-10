@@ -337,25 +337,42 @@ Without a baseline, `high` separates malicious from benign packages poorly, beca
 | **wheeldrift v0.2.1** (frozen) | 18 (67%) | **5** | 0.31% (8 pairs) |
 | wheeldrift ruleset 2026.12.2 | 25 (93%)¹ | **5** | 0.31% (8 pairs) |
 | GuardDog 3.2.0, single | 22 (81%)² | 2 | 6.3% (164) |
-| GuardDog 3.2.0, differential | 10 (37%) | 0³ | 0.04% (1) |
+| GuardDog 3.2.0, label differential | 11 (41%) | 0³ | 0.27% (7) |
+| GuardDog 3.2.0, rule differential⁴ | **24 (89%)** | 0³ | 0.57% (15) |
+| wheeldrift v0.2.1 **or** GuardDog rule differential | **27 (100%)** | **5** | 0.84% (22) |
 | chaincanary 0.2.0, single | 18 (67%) | 5 | 20.5% (538) |
-| chaincanary 0.2.0, differential | 6 (22%) | 1 | 2.7% (70) |
+| chaincanary 0.2.0, label differential | 6 (22%) | 1 | 2.7% (70) |
 
 1. Tuned on these samples.
 2. Selection bias in GuardDog's favour: most Datadog samples were first found by GuardDog.
-3. GuardDog could not scan the clean pantheon-agents 0.6.0 wheel ("multiple End-Of-Central-Directory records"), so 2 of the 5 pairs have no differential result.
+3. GuardDog could not scan the clean pantheon-agents 0.6.0 wheel ("multiple End-Of-Central-Directory records"), so 2 of the 5 pairs have no differential result. GuardDog also failed on 11 of the 2,621 normal pairs (counted as not flagged).
+4. A GuardDog `threat-*` rule that fires on the new release and not on the clean one. Its `capability-*` rules fire on most packages and are left out (any new rule of either kind: 24 hijacks, 2.8% of normal upgrades).
+
+The GuardDog differential rows come from a rerun on 10 Dec 2026 (same wheels, same versions, VM rebuilt). The first run's label differential was 10 hijacks and 1 normal pair; the rerun gives 11 and 7. We report the rerun. All other rows reproduced exactly.
 
 **The clean previous release looks as bad as the hijack to a single-version scanner.**
 - GuardDog rates 12 of the 27 clean baselines `high_risk`, including litellm 1.82.6, ultralytics 8.3.40, xinference 2.5.0 and lightning 2.6.1.
 - chaincanary rates 12 of them `HIGH_RISK` or above.
 
-A verdict that is the same for the good and the bad release of a package cannot tell a user which one to install. Read differentially, both tools become precise but miss most hijacks.
+A verdict that is the same for the good and the bad release of a package cannot tell a user which one to install. Read by label differential, both tools become precise but miss most hijacks.
+
+**Comparing GuardDog's rule hits across releases works well.** 24 of 27 hijacks (95% CI 72–96%) gain a threat rule, against 0.57% of normal upgrades (95% CI 0.3–0.9%). That is close to ruleset 2026.12.2, with GuardDog's selection advantage on this dataset. On the unseen campaign it flags none of the 3 pairs it could scan.
+
+**The misses barely overlap.** GuardDog catches ultralytics 8.3.41 and 8.3.42 (cryptomining rule). wheeldrift catches guardrails-ai 0.10.1, litellm 1.82.7 and xinference 2.6.1, where no GuardDog threat rule is new. Failing on either catches all 27 hijacks and all 5 unseen ones at 0.84% of normal upgrades. The comparison with the previous release, not the particular detector, is what makes a scanner usable as a gate.
 
 **On the unseen hijacks**, ruleset 2026.12.2 flags all five (critical, a new `.pth` startup hook), as v0.2.1 did. This confirms nothing about the four fixes, because none of the five needed them. The unbiased evidence for the fixes is still only the benign check: the same 11 benign pairs reached high before and after the fixes.
 
 **What the other tools catch that wheeldrift does not.** GuardDog flags ultralytics 8.3.41 and 8.3.42, which wheeldrift misses. It flags the clean 8.3.40 just as strongly.
 
-**Cost:** median time per pair is 0.01 s for wheeldrift, 0.03 s for chaincanary and 0.29 s for GuardDog (two scans).
+**Cost** (2,621 normal pairs, one core of a 6-vCPU VM, excluding downloads):
+
+| Tool | median | p95 | max |
+|---|---|---|---|
+| wheeldrift | 0.01 s | 0.34 s | 17 s |
+| chaincanary | 0.03 s | 1.19 s | 30 s |
+| GuardDog (two scans) | 0.29 s | 1.72 s | 47 s |
+
+GuardDog re-downloads a bundled popular-package list on every scan once the list is more than 30 days old. In the first rerun attempt, ecosyste.ms rate-limited that download (HTTP 429) and scans timed out at 900 s. We refreshed the timestamps of the RubyGems and Go lists, which PyPI scans do not use, and reran; results on a check sample were unchanged.
 
 ## Threats to validity
 
