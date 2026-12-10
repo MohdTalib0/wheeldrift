@@ -203,10 +203,12 @@ Every high finding reviewed so far reflects a real change in what the package do
 
 ### Reconstructing wheels from the dataset
 
-The dataset stores unpacked file trees, not the original archives. Wheels were rebuilt from the trees with two corrections for artefacts of the dataset's extraction, found while checking early results:
+Most samples are unpacked file trees, not the original archives (litellm 1.82.8 is the exception: a nested copy of the original wheel). Wheels were rebuilt from the trees with two corrections for artefacts of the dataset's extraction, found while checking early results:
 
-1. **Doubled paths.** Every file `X` is stored as a directory `X/` holding a copy at `X/X` (e.g. `tests/conftest.py/tests/conftest.py`). These are mapped back to `X`.
-2. **An added file.** Each sample includes the dataset's own `package_info-<name>-<version>.json` at the root. It is dropped.
+1. **Doubled paths.** In some samples, files are stored as a directory `X/` holding a copy at `X/X` (e.g. `tests/test_integrations.py/tests/test_integrations.py`): 238 of 491 files in ultralytics 8.3.41 and 69 of 260 in num2words 0.5.15. These are mapped back to `X`.
+2. **An added file.** Most samples include the dataset's own `package_info-<name>-<version>.json` in the package directory (15 of the 17 hijack samples re-checked on 10 Dec 2026; not litellm 1.82.7 or 1.82.8). It is dropped.
+
+Archive paths also keep the absolute temporary directory the sample was extracted to (e.g. `tmp/tmpqwqm_hzo/ultralytics/…`); the rebuild works from the package directory, so this does not affect results.
 
 Before the corrections, `record.mismatch` fired on almost every sample, which would have inflated the result. 26 samples are unpacked wheels. litellm 1.82.7 is an unpacked sdist, and xinference 2.6.1 and 2.6.2 are bare source trees. Those three are turned into wheel-shaped archives, and so is the baseline release's sdist, using the same transform on both sides so that packaging differences do not appear as findings.
 
