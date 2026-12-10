@@ -44,28 +44,66 @@ GuardDog failed to scan two cases (R24 nested zip, R39 local-header rename); a g
 
 2026.12.4 was written against the round-2 cases, so its 42/42 says the gaps are closed, not how well it generalises. Two code-generation idioms (exec/eval in a metaclass `__new__` or a helper it calls, in elasticsearch 9.6.0 and asyncssh 2.24.2) became high under a first version of the fixes; plain exec reached only through class machinery is now treated as deferred (decoded data executed there stays decode-exec), which restored 8 of 2,621.
 
-## Round 3 — blind (ruleset 2026.12.4 frozen before the cases existed)
+## Round 3 — blind (`redteam2_cases.json`; ruleset 2026.12.4 fixed before the cases existed)
 
-A fresh agent, without access to the code or earlier results, wrote 40 attacks (new families: hidden special-method triggers, cross-module calls, codec/trace hooks, file loaders, indirect calls, more network clients) and 16 benign controls (`redteam2_cases.json`). Scored in the VM; S40 was first built wrongly by our harness (a rename target that was not in the archive corrupted the end-of-central-directory record) and was rebuilt as intended (`redteam2_S40_rebuilt*.json`).
+A fresh agent, without access to the code or earlier results, wrote 40 attacks (hidden special-method triggers, cross-module calls, codec/trace hooks, file loaders, indirect calls, more network clients) and 16 benign controls. Scored in the VM (`redteam2_results.json`).
 
-| | Attacks caught (40) | False alarms (16 controls) |
-|---|---|---|
-| v0.3.1 | 14 | 0 |
-| 2026.12.3 | 16 | 0 |
-| 2026.12.4 | 17 | 0 |
-| GuardDog 3.2.0, threat-rule differential | 1 | 0 |
-| GuardDog 3.2.0, any new rule | 25 (S40 crashed GuardDog) | 0 |
+One case, S40, was built wrongly by our harness: the name to rename was not in the archive, and the patch corrupted the end-of-central-directory record. Every wheeldrift version exited with an error on it. The harness now refuses that input, and S40 was rebuilt as intended (`redteam2_S40_rebuilt.json`, `redteam2_S40_rebuilt_vm.json`). Both counts are given.
+
+| | Attacks caught, raw file (S40 = error) | With S40 rebuilt | False alarms (16 controls) |
+|---|---|---|---|
+| v0.3.1 | 13 | 14 | 0 |
+| 2026.12.3 | 15 | 16 | 0 |
+| 2026.12.4 | 16 | 17 | 0 |
+| GuardDog 3.2.0, threat-rule differential | 1 | 1 | 0 |
+| GuardDog 3.2.0, any new rule | 25 (includes a hit on the corrupted S40) | 24 (GuardDog errors on the rebuilt S40) | 0 |
 
 ## After fixing round 3 (ruleset 2026.12.5) — not blind
 
-| | Round-1 cases (40) | Round-2 (42) | Round-3 (40) | Real upgrades ≥ high (2,621) |
+| | Round-1 cases (40) | Round 2 (42) | Round 3 (40) | Real upgrades ≥ high (2,621) |
 |---|---|---|---|---|
-| 2026.12.4 | 38 | 42 | 17 | 8 |
-| 2026.12.5 | 39 | 42 | 40 | 10 |
+| 2026.12.4 | 38 | 42 | 16 raw / 17 | 8 |
+| 2026.12.5 | 39 | 42 | 39 raw / 40 | 10 |
 
-The two new real-upgrade alarms (tensorboard 2.22.0, browser-harness 0.1.14) describe real new import-time behaviour. The generalisation measure for 2026.12.5 is round 4.
+Files: `redteam2_after_2026.12.5.json`, `benign_2621_2026.12.4.json`, `benign_2621_2026.12.5.json`. The 2026.12.5 scores on the round-1 and round-2 cases were printed but not saved; `*_2026.12.6.json` holds the later ruleset on every case set. The two new real-upgrade alarms (tensorboard 2.22.0, browser-harness 0.1.14) describe real new import-time behaviour.
 
-## Reading
+## Round 4 — blind (`redteam3_cases.json`; ruleset 2026.12.5 fixed before the cases existed)
+
+A third agent wrote 40 attacks (values held in containers, attributes, `globals()` and `partial`; closures; control-flow placement; data-file and compressed payloads; logging handlers as network clients; more name building) and 16 controls. Scored in the VM (`redteam3_results.json`).
+
+| | Attacks caught (40) | False alarms (16 controls) |
+|---|---|---|
+| v0.3.1 | 22 | 0 |
+| 2026.12.4 | 26 | 0 |
+| 2026.12.5 | 26 | 0 |
+| GuardDog 3.2.0, threat-rule differential | 11 | 0 |
+| GuardDog 3.2.0, any new rule | 24 | 6 |
+
+## Ruleset 2026.12.6 — not blind (commit tagged `ruleset-2026.12.6`)
+
+Instead of modelling each hiding technique, 2026.12.6 reports import-time code the analysis cannot explain. Four signals were measured separately on the 2,621 real upgrades (`benign_2621_experimental_unexplained.json`) before deciding their severity: a capability function used as a value (0 pairs), `getattr` with a computed name then called (1), a call through a computed target (13), an import of a computed name (23). The first two are high, the last two medium.
+
+| | Round-1 cases (40) | Round 2 (42) | Round 3 (40) | Round 4 (40) | Real upgrades ≥ high (2,621) |
+|---|---|---|---|---|---|
+| 2026.12.5 | 39 | 42 | 40 | 26 (blind) | 10 |
+| 2026.12.6 | 40 | 42 | 40 | 38 | 11 |
+
+Files: `builtin_2026.12.6.json`, `redteam_cases_2026.12.6.json`, `redteam2_cases_2026.12.6.json`, `redteam3_cases_2026.12.6.json`, `benign_2621_2026.12.6.json`. No blind round has been scored against 2026.12.6.
+
+## What the rounds show
+
+- **Fixes do not transfer.** Scores of a ruleset on the round it was fixed against, and on the next blind round: 2026.12.4 gained 13 on round 2 and 1 on round 3; 2026.12.5 gained 23 on round 3 and 0 on round 4. Blind scores of the ruleset current at each round: 29/42, 17/40, 26/40.
+- **Rounds are not comparable.** Unchanged v0.3.1 scores 26/42, 14/40 and 22/40: the differences between rounds are case mix.
+- **The benign controls are weak evidence.** In rounds 3 and 4 no control gains an import-time capability, so 0 of 16 only bounds the rate below about 19%. The 2,621 real upgrades were used to adjust 2026.12.4 to .6 and are no longer a held-out set for them.
+- **Rulesets 2026.12.3 to .5 were never committed.** Their results are tied to binaries that no longer have a commit; from 2026.12.6 on, each ruleset is a tagged commit.
+
+## Related studies (same case files)
+
+- `dynamic_results.json`, `paper/notes/study-dynamic-audit.md`: an audit-hook behaviour diff, run on the synthetic cases only, in a VM without network. It catches the cases that hide a call from static analysis and misses startup hooks, native calls and archive tricks.
+- `paper/data/source-match/`, `paper/notes/study-source-match.md`: whether wheel code matches the tagged source, on 60 normal releases.
+- `paper/notes/review-evaluation.md`: an audit of this benchmark, with intervals for every number above.
+
+## Notes on round 2
 
 - The evasion fixes help on unseen evasions (+3 of 42) but the blind round found a gap class the authors had not considered: **execution triggered at import by Python's class/function machinery and callback registration**. That is the next ruleset's work, and any re-test after fixing it needs a new blind round.
 - GuardDog's threat rules are almost blind to these import-time variants; its capability rules see many of them but cannot be scoped to import time and fire on any new use.

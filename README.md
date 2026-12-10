@@ -35,7 +35,7 @@ Scanners that judge one release at a time don't use this signal. On the same 27 
 | Normal upgrades that fail CI, unseen packages ranked 501–1,500² | 0.31–0.67% (0.82–1.1% with `--provenance`) |
 | Analysis time per upgrade (median, excluding download) | about 10 ms |
 
-¹ GuardDog is built for new packages, and most of these samples were first found by GuardDog, which favours it. Read as a change between releases, GuardDog flags 10 of 27 hijacks and 0.04% of normal upgrades.
+¹ GuardDog is built for new packages, and most of these samples were first found by GuardDog, which favours it. Read as a change in its label between releases, GuardDog flags 11 of 27 hijacks and 0.27% of normal upgrades (7 of 2,621); a first run gave 10 and 0.04%, before a cache problem that made its scans time out was fixed.
 ² Measured with earlier frozen rule versions. Ruleset 2026.12.2 gives 0.31% (8 of 2,621), but was not frozen for those sets.
 
 Method, per-sample results and threats to validity: [docs/evaluation.md](docs/evaluation.md).

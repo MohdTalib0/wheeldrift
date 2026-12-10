@@ -12,7 +12,7 @@ Ruleset 2026.12.6: report import-time code the analysis cannot explain, instead 
 - `computed-import` (medium): import-time `__import__(name)` / `import_module(name)` with a name that is not a constant. 23 of 2,621.
 - Network: `logging.handlers.HTTPHandler`, `SocketHandler`, `DatagramHandler`, `SMTPHandler`, `SysLogHandler`.
 
-Ruleset 2026.12.5: gaps found by a second blind red-team round (40 new attack variants; 2026.12.4 caught 17).
+Ruleset 2026.12.5: gaps found by a second blind red-team round (40 new attack variants; 2026.12.4 caught 16, or 17 once a case our harness had built wrongly was rebuilt).
 
 - Calls between the package's own modules are followed: `from ._b import boot; boot()` (also `from . import _b; _b.boot()`, star imports and re-exports through `__init__`) makes `boot` import-time code in `_b`. Test modules do not count.
 - Special methods count as import-time code when the class is used at import: instantiating a class can run any of its special methods (`__hash__` in a set, `__enter__`, `__iter__`, `__format__`, operators, `__missing__`, `__mro_entries__`, descriptor `__get__`, ...); merely referring to a class runs `__class_getitem__` and its metaclass's special methods (`__instancecheck__`, ...). Module `__getattr__`/`__dir__` count as import-time.
