@@ -88,7 +88,23 @@ Instead of modelling each hiding technique, 2026.12.6 reports import-time code t
 | 2026.12.5 | 39 | 42 | 40 | 26 (blind) | 10 |
 | 2026.12.6 | 40 | 42 | 40 | 38 | 11 |
 
-Files: `builtin_2026.12.6.json`, `redteam_cases_2026.12.6.json`, `redteam2_cases_2026.12.6.json`, `redteam3_cases_2026.12.6.json`, `benign_2621_2026.12.6.json`. No blind round has been scored against 2026.12.6.
+Files: `builtin_2026.12.6.json`, `redteam_cases_2026.12.6.json`, `redteam2_cases_2026.12.6.json`, `redteam3_cases_2026.12.6.json`, `benign_2621_2026.12.6.json`.
+
+
+## Ruleset 2026.12.7 — not blind (commit tagged `ruleset-2026.12.7`)
+
+2026.12.7 fixes structural gaps in what counts as import-time code. They came from a review of the analysis, not from a case set: unchanged files newly called at import, ordinary methods on known receivers, nested functions and lambdas, `exec` of a constant using the module's imports, library star imports, library names re-exported between modules, and test-named modules imported by normal code. `structural_cases.json` holds four cases written to confirm the gaps (2026.12.6 reports none of them at high; 2026.12.7 reports all four). They were written by the author of the fix and are not evidence of anything beyond that.
+
+| | Round-1 cases (40) | Round 2 (42) | Round 3 (40) | Round 4 (40) | Real upgrades ≥ high (2,621) |
+|---|---|---|---|---|---|
+| 2026.12.6 | 40 | 42 | 40 | 38 | 11 |
+| 2026.12.7 | 40 | 42 | 40 | 39 | 11 |
+
+The one round-4 gain is T6 (a closure returned by an import-time function). T33 (a dict-dispatched request) is still medium. Benign controls flagged are unchanged from 2026.12.6 on every set (round 2: 5 of 14; rounds 3 and 4: 0 of 16).
+
+The real-upgrade count is the same but four pairs changed. New: pbr 7.0.3 (a new module computes a version at import, which reaches pbr's git helpers; real new import-time reachability in a legitimate release) and bidict 0.24.0 (a returned closure calling `getattr(obj, name)(...)`; a cost of following nested functions). Gone: livekit 0.2.0 (the earlier release used `from ctypes import *`, which 2026.12.6 could not resolve, so an existing call looked new) and browser-harness 0.1.14 (the earlier release already reached the same call).
+
+Files: `builtin_2026.12.7.json`, `redteam_cases_2026.12.7.json`, `redteam2_cases_2026.12.7.json`, `redteam3_cases_2026.12.7.json`, `benign_2621_2026.12.7.json`, `structural_cases.json`, `structural_cases_2026.12.6.json`, `structural_cases_2026.12.7.json`. No blind round has been scored against 2026.12.6 or 2026.12.7.
 
 ## What the rounds show
 

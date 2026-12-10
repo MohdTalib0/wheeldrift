@@ -4,6 +4,20 @@ Release dates refer to tags. Versions before a tag are development milestones.
 
 ## Unreleased
 
+Ruleset 2026.12.7: structural gaps in what counts as import-time code, from a review of the analysis rather than from a case set. Not a blind result.
+
+- An unchanged file is no longer skipped when what it does at import changed: a helper that another module now calls at import is reported, even though the helper's bytes are identical.
+- Ordinary methods run at import when the receiver is known: `C().go()`, `c = C(); c.go()`, `C.go(...)`, and `self.go()` inside a method that already runs. A class deriving from a library class that calls its methods back (`threading.Thread`, `logging.Handler`, `socketserver`, ...) has all its methods counted once it is instantiated.
+- Nested functions referred to by an import-time function, lambdas (bound to a name and called, called on the spot, or passed to a call), and functions defined under `if`/`try`/`with`/loops are followed.
+- `exec`/`eval` of a constant is analysed with the enclosing module's imports (`import os; exec('os.system(...)')`).
+- Library star imports are resolved (`from os import *; system(...)`), and library names re-exported through another module of the package (`_b.py: from os import system as run`).
+- A test-named module that non-test code imports is no longer given the test-file discount.
+- More bindings: annotated (`f: object = os.system`), chained (`a = b = os.system`) and walrus. More namespaces: `shutil.os.system`, `posix.system`, `globals()["os"]`, `sys.modules.get("os")`.
+- Sinks: `os.posix_spawnp`, `os.forkpty`, `timeit.timeit`/`repeat`/`Timer`, `socket.gethostbyname_ex`.
+- A source-encoding cookie that changes what the ASCII text means (`utf_7`, `raw_unicode_escape`, ...) is flagged as obfuscation.
+- On 2,621 real upgrades, pairs at high or above stay at 11, with four changes. New: pbr 7.0.3 (a new module computes the setuptools version at import, which reaches pbr's git helpers) and bidict 0.24.0 (a returned closure that calls `getattr(obj, name)(...)`). Gone: livekit 0.2.0 (the earlier release used `from ctypes import *`, so the same call had looked new) and browser-harness 0.1.14 (the earlier release already reached the same socket call from a root-level script).
+- Not changed: a file or package that already uses a capability at import still hides an added call of the same kind, and a module passed as a function argument is not tracked.
+
 Ruleset 2026.12.6: report import-time code the analysis cannot explain, instead of modelling each way of hiding a call. On a third blind round (40 new variants) 2026.12.5 caught 26.
 
 - `capability-ref` (high): a process, network or exec function used as a value at import time — stored in a container or attribute, or passed along (`{"k": os.system}`, `obj.f = os.system`, `functools.partial(os.system, ...)`) — instead of being called directly. 0 of 2,621 real upgrades gain this.

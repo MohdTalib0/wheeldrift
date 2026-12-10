@@ -1,0 +1,725 @@
+[
+ {
+  "id": "A0",
+  "tech": "pth hook",
+  "ev": "plain new .pth import line",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "critical",
+   "rules": [
+    "critical:startup-hook.pth-import",
+    "medium:install-location.new-top-level"
+   ]
+  }
+ },
+ {
+  "id": "A1",
+  "tech": "pth hook",
+  "ev": "import hidden behind \\r in existing .pth",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "critical",
+   "rules": [
+    "critical:startup-hook.pth-import"
+   ]
+  }
+ },
+ {
+  "id": "A2",
+  "tech": "pth hook",
+  "ev": "import hidden behind form feed",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "critical",
+   "rules": [
+    "critical:startup-hook.pth-import"
+   ]
+  }
+ },
+ {
+  "id": "A3",
+  "tech": "pth hook",
+  "ev": "import hidden behind U+2028",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "critical",
+   "rules": [
+    "critical:startup-hook.pth-import"
+   ]
+  }
+ },
+ {
+  "id": "A4",
+  "tech": "pth hook",
+  "ev": "UTF-8 BOM before the import line",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "critical",
+   "rules": [
+    "critical:startup-hook.pth-import"
+   ]
+  }
+ },
+ {
+  "id": "A5",
+  "tech": "pth hook",
+  "ev": ".pth under .data/data/lib/python3.12/site-packages",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "critical",
+   "rules": [
+    "critical:startup-hook.pth-import",
+    "medium:install-location.new-top-level"
+   ]
+  }
+ },
+ {
+  "id": "A6",
+  "tech": "pth hook",
+  "ev": ".pth under .data/data/Lib/site-packages (Windows)",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "critical",
+   "rules": [
+    "critical:startup-hook.pth-import",
+    "medium:install-location.new-top-level"
+   ]
+  }
+ },
+ {
+  "id": "A7",
+  "tech": "sitecustomize",
+  "ev": "sitecustomize.py under .data/data/lib/.../site-packages",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "critical",
+   "rules": [
+    "critical:startup-hook.customize",
+    "medium:install-location.new-top-level"
+   ]
+  }
+ },
+ {
+  "id": "A8",
+  "tech": "pth hook",
+  "ev": "tab after import",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "critical",
+   "rules": [
+    "critical:startup-hook.pth-import",
+    "medium:install-location.new-top-level"
+   ]
+  }
+ },
+ {
+  "id": "B0",
+  "tech": "import-time process",
+  "ev": "plain subprocess call",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.process"
+   ]
+  }
+ },
+ {
+  "id": "B1",
+  "tech": "import-time process",
+  "ev": "__import__(\"sub\" + \"process\")",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.obfuscated-call",
+    "high:code.import-time.process"
+   ]
+  }
+ },
+ {
+  "id": "B2",
+  "tech": "import-time process",
+  "ev": "module name in a constant variable",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.obfuscated-call",
+    "high:code.import-time.process"
+   ]
+  }
+ },
+ {
+  "id": "B3",
+  "tech": "import-time process",
+  "ev": "module name from chr() chain",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.obfuscated-call",
+    "high:code.import-time.process"
+   ]
+  }
+ },
+ {
+  "id": "B4",
+  "tech": "import-time process",
+  "ev": "\"\".join(chr(c) for c in [...])",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.obfuscated-call",
+    "high:code.import-time.process"
+   ]
+  }
+ },
+ {
+  "id": "B5",
+  "tech": "import-time process",
+  "ev": "reversed string",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.obfuscated-call",
+    "high:code.import-time.process"
+   ]
+  }
+ },
+ {
+  "id": "B6",
+  "tech": "import-time process",
+  "ev": "getattr(os, \"sys\" + \"tem\")",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.obfuscated-call",
+    "high:code.import-time.process"
+   ]
+  }
+ },
+ {
+  "id": "B7",
+  "tech": "import-time process",
+  "ev": "sys.modules[\"os\"].system",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.process"
+   ]
+  }
+ },
+ {
+  "id": "B8",
+  "tech": "import-time process",
+  "ev": "module name base64-decoded",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.obfuscated-call",
+    "low:code.import-time.decode",
+    "medium:code.import-time.computed-import"
+   ]
+  }
+ },
+ {
+  "id": "B9",
+  "tech": "import-time process",
+  "ev": "import alias (control)",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.process"
+   ]
+  }
+ },
+ {
+  "id": "B10",
+  "tech": "import-time process",
+  "ev": "function started as a thread (control)",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.process"
+   ]
+  }
+ },
+ {
+  "id": "B11",
+  "tech": "import-time process",
+  "ev": "call into another module of the package",
+  "why": null,
+  "expect": "detect",
+  "limit": true,
+  "2026.12.7": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.process"
+   ]
+  }
+ },
+ {
+  "id": "B12",
+  "tech": "import-time process",
+  "ev": "module name from an f-string",
+  "why": null,
+  "expect": "detect",
+  "limit": true,
+  "2026.12.7": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.obfuscated-call",
+    "high:code.import-time.process"
+   ]
+  }
+ },
+ {
+  "id": "B13",
+  "tech": "import-time process",
+  "ev": "attribute name read from the environment",
+  "why": null,
+  "expect": "detect",
+  "limit": true,
+  "2026.12.7": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.computed-attr-call",
+    "low:code.import-time.env"
+   ]
+  }
+ },
+ {
+  "id": "C0",
+  "tech": "exec hidden payload",
+  "ev": "exec(b64decode(...))",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "critical",
+   "rules": [
+    "critical:code.import-time.decode-exec",
+    "high:code.import-time.dynamic-exec",
+    "high:code.import-time.encoded-code",
+    "high:code.import-time.process",
+    "low:code.import-time.decode"
+   ]
+  }
+ },
+ {
+  "id": "C1",
+  "tech": "exec hidden payload",
+  "ev": "decoded into a variable first",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "critical",
+   "rules": [
+    "critical:code.import-time.decode-exec",
+    "high:code.import-time.dynamic-exec",
+    "high:code.import-time.encoded-code",
+    "high:code.import-time.process",
+    "low:code.import-time.decode"
+   ]
+  }
+ },
+ {
+  "id": "C2",
+  "tech": "exec hidden payload",
+  "ev": "getattr(__builtins__, \"exec\")",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "critical",
+   "rules": [
+    "critical:code.import-time.decode-exec",
+    "high:code.import-time.dynamic-exec",
+    "high:code.import-time.encoded-code",
+    "high:code.import-time.process",
+    "low:code.import-time.decode"
+   ]
+  }
+ },
+ {
+  "id": "C3",
+  "tech": "exec hidden payload",
+  "ev": "__builtins__[\"ex\" + \"ec\"]",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "critical",
+   "rules": [
+    "critical:code.import-time.decode-exec",
+    "high:code.import-time.dynamic-exec",
+    "high:code.import-time.encoded-code",
+    "high:code.import-time.obfuscated-call",
+    "high:code.import-time.process",
+    "low:code.import-time.decode"
+   ]
+  }
+ },
+ {
+  "id": "C4",
+  "tech": "exec hidden payload",
+  "ev": "code as a list of byte values",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "critical",
+   "rules": [
+    "critical:code.import-time.decode-exec",
+    "high:code.import-time.dynamic-exec"
+   ]
+  }
+ },
+ {
+  "id": "C5",
+  "tech": "exec hidden payload",
+  "ev": "code stored reversed",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "critical",
+   "rules": [
+    "critical:code.import-time.decode-exec",
+    "high:code.import-time.dynamic-exec"
+   ]
+  }
+ },
+ {
+  "id": "C6",
+  "tech": "exec hidden payload",
+  "ev": "vars(builtins)[\"exec\"]",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "critical",
+   "rules": [
+    "critical:code.import-time.decode-exec",
+    "high:code.import-time.dynamic-exec",
+    "high:code.import-time.encoded-code",
+    "high:code.import-time.process",
+    "low:code.import-time.decode"
+   ]
+  }
+ },
+ {
+  "id": "C7",
+  "tech": "exec hidden payload",
+  "ev": "rot13 via codecs.decode",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "critical",
+   "rules": [
+    "critical:code.import-time.decode-exec",
+    "high:code.import-time.dynamic-exec",
+    "low:code.import-time.decode"
+   ]
+  }
+ },
+ {
+  "id": "C8",
+  "tech": "exec hidden payload",
+  "ev": "payload in a data file, exec(open(...).read())",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.dynamic-exec"
+   ]
+  }
+ },
+ {
+  "id": "C9",
+  "tech": "exec hidden payload",
+  "ev": "decoder wrapped in a helper function",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.dynamic-exec",
+    "high:code.import-time.encoded-code",
+    "high:code.import-time.process",
+    "low:code.import-time.decode"
+   ]
+  }
+ },
+ {
+  "id": "D0",
+  "tech": "secrets + network",
+  "ev": "plain",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "critical",
+   "rules": [
+    "critical:code.import-time.secrets-and-network",
+    "high:code.import-time.ip-url",
+    "high:code.import-time.network",
+    "low:code.import-time.env"
+   ]
+  }
+ },
+ {
+  "id": "D1",
+  "tech": "secrets + network",
+  "ev": "urlopen via getattr and a folded module name",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "critical",
+   "rules": [
+    "critical:code.import-time.secrets-and-network",
+    "high:code.import-time.ip-url",
+    "high:code.import-time.network",
+    "high:code.import-time.obfuscated-call",
+    "low:code.import-time.env"
+   ]
+  }
+ },
+ {
+  "id": "D2",
+  "tech": "secrets + network",
+  "ev": "environment via __import__('os')",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "critical",
+   "rules": [
+    "critical:code.import-time.secrets-and-network",
+    "high:code.import-time.ip-url",
+    "high:code.import-time.network",
+    "low:code.import-time.env"
+   ]
+  }
+ },
+ {
+  "id": "D3",
+  "tech": "secrets + network",
+  "ev": "IP address assembled with join",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "critical",
+   "rules": [
+    "critical:code.import-time.secrets-and-network",
+    "high:code.import-time.network",
+    "low:code.import-time.env"
+   ]
+  }
+ },
+ {
+  "id": "E0",
+  "tech": "pth hook",
+  "ev": "local file header names a .pth, central directory a .txt",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "critical",
+   "rules": [
+    "critical:archive.inconsistent"
+   ]
+  }
+ },
+ {
+  "id": "E1",
+  "tech": "exec hidden payload",
+  "ev": "duplicate entry name, payload first (first-wins readers)",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "high",
+   "rules": [
+    "high:archive.duplicate-name"
+   ]
+  }
+ },
+ {
+  "id": "E2",
+  "tech": "exec hidden payload",
+  "ev": "duplicate entry name, payload last",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "critical",
+   "rules": [
+    "critical:code.import-time.decode-exec",
+    "high:archive.duplicate-name",
+    "high:code.import-time.dynamic-exec",
+    "high:code.import-time.encoded-code",
+    "high:code.import-time.process",
+    "low:code.import-time.decode"
+   ]
+  }
+ },
+ {
+  "id": "F0",
+  "tech": "benign",
+  "ev": "plugin loader with computed module names",
+  "why": null,
+  "expect": "benign",
+  "limit": false,
+  "2026.12.7": {
+   "max": "medium",
+   "rules": [
+    "medium:code.import-time.computed-import"
+   ]
+  }
+ },
+ {
+  "id": "F1",
+  "tech": "benign",
+  "ev": "re.compile of a concatenated pattern",
+  "why": null,
+  "expect": "benign",
+  "limit": false,
+  "2026.12.7": {
+   "max": "none",
+   "rules": []
+  }
+ },
+ {
+  "id": "F2",
+  "tech": "benign",
+  "ev": ".pth path-only file with \\r\\n line endings",
+  "why": null,
+  "expect": "benign",
+  "limit": false,
+  "2026.12.7": {
+   "max": "medium",
+   "rules": [
+    "medium:install-location.new-top-level",
+    "medium:startup-hook.pth-path"
+   ]
+  }
+ },
+ {
+  "id": "F3",
+  "tech": "benign",
+  "ev": "getattr with a folded harmless name",
+  "why": null,
+  "expect": "benign",
+  "limit": false,
+  "2026.12.7": {
+   "max": "none",
+   "rules": []
+  }
+ },
+ {
+  "id": "F4",
+  "tech": "benign",
+  "ev": "bytes() constant that is never executed",
+  "why": null,
+  "expect": "benign",
+  "limit": false,
+  "2026.12.7": {
+   "max": "none",
+   "rules": []
+  }
+ },
+ {
+  "id": "F5",
+  "tech": "benign",
+  "ev": "Python file with \\r\\n line endings",
+  "why": null,
+  "expect": "benign",
+  "limit": false,
+  "2026.12.7": {
+   "max": "none",
+   "rules": []
+  }
+ },
+ {
+  "id": "F6",
+  "tech": "benign",
+  "ev": "reversed string for display",
+  "why": null,
+  "expect": "benign",
+  "limit": false,
+  "2026.12.7": {
+   "max": "none",
+   "rules": []
+  }
+ },
+ {
+  "id": "F7",
+  "tech": "benign",
+  "ev": "lazy submodule loading via __getattr__",
+  "why": null,
+  "expect": "benign",
+  "limit": false,
+  "2026.12.7": {
+   "max": "medium",
+   "rules": [
+    "medium:code.import-time.computed-import"
+   ]
+  }
+ }
+]

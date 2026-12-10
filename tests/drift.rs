@@ -584,3 +584,107 @@ fn file_that_stops_parsing_is_reported() {
     let r = rules(Some(&old), &new);
     assert!(has(&r, Severity::Medium, "code.unanalysable"), "{r:?}");
 }
+
+#[test]
+fn unchanged_helper_newly_called_at_import() {
+    // The helper file is byte-identical in both releases; only __init__ changes.
+    let d = tempfile::tempdir().unwrap();
+    let helper = b"import os\n\ndef run():\n    os.system('echo placeholder')\n".to_vec();
+    let old = build_wheel(
+        d.path(),
+        "demo",
+        "1.0",
+        &[
+            ("demo/__init__.py", b"VERSION = 1\n".to_vec()),
+            ("demo/_h.py", helper.clone()),
+        ],
+        None,
+    );
+    let new = build_wheel(
+        d.path(),
+        "demo",
+        "1.1",
+        &[
+            (
+                "demo/__init__.py",
+                b"VERSION = 2\nfrom ._h import run\nrun()\n".to_vec(),
+            ),
+            ("demo/_h.py", helper),
+        ],
+        None,
+    );
+    let r = rules(Some(&old), &new);
+    assert!(has(&r, Severity::High, "code.import-time.process"), "{r:?}");
+}
+
+#[test]
+fn library_name_reexported_through_another_module() {
+    let d = tempfile::tempdir().unwrap();
+    let old = build_wheel(
+        d.path(),
+        "demo",
+        "1.0",
+        &[("demo/__init__.py", b"VERSION = 1\n".to_vec())],
+        None,
+    );
+    let new = build_wheel(
+        d.path(),
+        "demo",
+        "1.1",
+        &[
+            (
+                "demo/__init__.py",
+                b"VERSION = 2\nfrom ._b import run\nrun('echo placeholder')\n".to_vec(),
+            ),
+            ("demo/_b.py", b"from os import system as run\n".to_vec()),
+        ],
+        None,
+    );
+    let r = rules(Some(&old), &new);
+    assert!(has(&r, Severity::High, "code.import-time.process"), "{r:?}");
+}
+
+#[test]
+fn test_named_module_imported_by_normal_code_is_not_discounted() {
+    let d = tempfile::tempdir().unwrap();
+    let old = build_wheel(
+        d.path(),
+        "demo",
+        "1.0",
+        &[("demo/__init__.py", b"VERSION = 1\n".to_vec())],
+        None,
+    );
+    let payload = b"import os\nos.system('echo placeholder')\n".to_vec();
+    // Imported by the package: full severity.
+    let new = build_wheel(
+        d.path(),
+        "demo",
+        "1.1",
+        &[
+            (
+                "demo/__init__.py",
+                b"VERSION = 2\nfrom . import testing\n".to_vec(),
+            ),
+            ("demo/testing/__init__.py", payload.clone()),
+        ],
+        None,
+    );
+    let r = rules(Some(&old), &new);
+    assert!(has(&r, Severity::High, "code.import-time.process"), "{r:?}");
+    // Not imported by anything: still a test module.
+    let new = build_wheel(
+        d.path(),
+        "demo",
+        "1.2",
+        &[
+            ("demo/__init__.py", b"VERSION = 2\n".to_vec()),
+            ("demo/testing/__init__.py", payload),
+        ],
+        None,
+    );
+    let r = rules(Some(&old), &new);
+    assert!(
+        !has(&r, Severity::High, "code.import-time.process"),
+        "{r:?}"
+    );
+}

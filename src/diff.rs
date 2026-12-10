@@ -68,7 +68,7 @@ pub struct WheelSummary {
     pub total_size: u64,
 }
 
-pub const RULESET_VERSION: &str = "2026.12.6";
+pub const RULESET_VERSION: &str = "2026.12.7";
 
 fn summary(w: &Wheel) -> WheelSummary {
     WheelSummary {
@@ -337,7 +337,7 @@ fn is_test_file(path: &str) -> bool {
 /// Capabilities of every Python file in a wheel, following import-time calls between the
 /// package's own modules (`from ._b import boot; boot()` makes `boot` import-time code in
 /// `_b`).
-fn wheel_caps(w: &Wheel) -> HashMap<String, FileCaps> {
+fn wheel_caps(w: &Wheel) -> (HashMap<String, FileCaps>, HashSet<String>) {
     struct Src<'w> {
         entry: &'w Entry,
         text: String,
@@ -369,7 +369,7 @@ fn wheel_caps(w: &Wheel) -> HashMap<String, FileCaps> {
         .filter_map(|(i, f)| f.module.as_ref().map(|(m, _)| (m.as_str(), i)))
         .collect();
     let mut seeds: Vec<HashSet<String>> = vec![HashSet::new(); files.len()];
-    let run = |f: &Src, seeds: &HashSet<String>| match &f.module {
+    let run = |f: &Src, seeds: &HashSet<String>, subst: &HashMap<String, String>| match &f.module {
         Some((m, is_pkg)) => pycap::extract_module(
             &f.text,
             &pycap::ModuleCtx {
@@ -377,6 +377,7 @@ fn wheel_caps(w: &Wheel) -> HashMap<String, FileCaps> {
                 is_pkg: *is_pkg,
                 own_roots: &own_roots,
                 seeds,
+                subst,
             },
         ),
         None => pycap::ModuleInfo {
@@ -384,9 +385,62 @@ fn wheel_caps(w: &Wheel) -> HashMap<String, FileCaps> {
             calls: Default::default(),
             defs: Default::default(),
             reexports: Default::default(),
+            lib_aliases: Default::default(),
+            own_stars: Default::default(),
         },
     };
-    let mut infos: Vec<pycap::ModuleInfo> = files.iter().map(|f| run(f, &seeds[0])).collect();
+    let no_subst = HashMap::new();
+    let no_seeds = HashSet::new();
+    let mut infos: Vec<pycap::ModuleInfo> =
+        files.iter().map(|f| run(f, &no_seeds, &no_subst)).collect();
+    // Names a module imports from a library, as seen from the rest of the package.
+    let mut subst: HashMap<String, String> = HashMap::new();
+    for (f, info) in files.iter().zip(&infos) {
+        if let Some((m, _)) = &f.module {
+            for (bound, lib) in &info.lib_aliases {
+                subst.insert(format!("{m}.{bound}"), lib.clone());
+            }
+        }
+    }
+    // Re-analyse the modules that import such a name.
+    for i in 0..files.len() {
+        let uses = infos[i].reexports.values().any(|v| {
+            subst.contains_key(v)
+                || by_module.contains_key(v.as_str())
+                    && !infos[by_module[v.as_str()]].lib_aliases.is_empty()
+        });
+        if uses {
+            infos[i] = run(&files[i], &no_seeds, &subst);
+        }
+    }
+    // Test-named modules that normal code imports are not test-only.
+    let mut imported: HashSet<usize> = HashSet::new();
+    loop {
+        let before = imported.len();
+        for (i, (info, f)) in infos.iter().zip(&files).enumerate() {
+            if is_test_file(&f.entry.install_path) && !imported.contains(&i) {
+                continue;
+            }
+            for v in info.reexports.values().chain(info.own_stars.iter()) {
+                let mut name = v.as_str();
+                loop {
+                    if let Some(&j) = by_module.get(name) {
+                        if is_test_file(&files[j].entry.install_path) {
+                            imported.insert(j);
+                        }
+                        break;
+                    }
+                    match name.rsplit_once('.') {
+                        Some((head, _)) => name = head,
+                        None => break,
+                    }
+                }
+            }
+        }
+        if imported.len() == before {
+            break;
+        }
+    }
     // `pkg.mod.name` -> (file index, name), following re-exports.
     let target = |infos: &[pycap::ModuleInfo], dotted: &str| -> Option<(usize, String)> {
         let mut dotted = dotted.to_string();
@@ -406,8 +460,8 @@ fn wheel_caps(w: &Wheel) -> HashMap<String, FileCaps> {
     for _ in 0..8 {
         let mut changed = Vec::new();
         // Test modules are not imported by normal use, so their calls do not count.
-        for (info, f) in infos.iter().zip(&files) {
-            if is_test_file(&f.entry.install_path) {
+        for (i, (info, f)) in infos.iter().zip(&files).enumerate() {
+            if is_test_file(&f.entry.install_path) && !imported.contains(&i) {
                 continue;
             }
             for c in &info.calls {
@@ -424,14 +478,19 @@ fn wheel_caps(w: &Wheel) -> HashMap<String, FileCaps> {
         changed.sort_unstable();
         changed.dedup();
         for i in changed {
-            infos[i] = run(&files[i], &seeds[i]);
+            infos[i] = run(&files[i], &seeds[i], &subst);
         }
     }
-    files
+    let imported_tests = imported
+        .iter()
+        .map(|&i| files[i].entry.archive_path.clone())
+        .collect();
+    let caps = files
         .iter()
         .zip(infos)
         .map(|(f, i)| (f.entry.archive_path.clone(), i.caps))
-        .collect()
+        .collect();
+    (caps, imported_tests)
 }
 
 /// `pkg/sub.py` -> (`pkg.sub`, false); `pkg/__init__.py` -> (`pkg`, true).
@@ -478,9 +537,12 @@ fn code_findings(old: Option<&Wheel>, new: &Wheel, out: &mut Vec<Finding>) {
     let mut old_files: BTreeMap<String, (&Entry, FileCaps)> = BTreeMap::new();
     let mut pkg_import_time: BTreeSet<Cap> = BTreeSet::new();
     let mut pkg_any: BTreeSet<Cap> = BTreeSet::new();
-    let mut new_caps = wheel_caps(new);
+    let (mut new_caps, imported_tests) = wheel_caps(new);
+    // A test-named module that normal code imports is treated as normal code.
+    let is_test =
+        |e: &Entry| is_test_file(&e.install_path) && !imported_tests.contains(&e.archive_path);
     if let Some(o) = old {
-        let mut old_caps = wheel_caps(o);
+        let (mut old_caps, _) = wheel_caps(o);
         for e in o.entries.values().filter(|e| is_python_source(e)) {
             let fc = old_caps.remove(&e.archive_path).unwrap_or_default();
             for (cap, scope) in fc.set() {
@@ -495,15 +557,17 @@ fn code_findings(old: Option<&Wheel>, new: &Wheel, out: &mut Vec<Finding>) {
 
     for e in new.entries.values().filter(|e| is_python_source(e)) {
         let prev = old_files.get(&stable_key(e, &new.version));
+        let fc = new_caps.remove(&e.archive_path).unwrap_or_default();
+        let before = prev.map(|(_, c)| c.set()).unwrap_or_default();
+        // An unchanged file is skipped unless what it does at import changed: another module
+        // may now call one of its functions when the package is imported.
         if let Some((oe, _)) = prev {
-            if oe.sha256 == e.sha256 {
+            if oe.sha256 == e.sha256 && fc.set() == before {
                 continue;
             }
         }
-        let fc = new_caps.remove(&e.archive_path).unwrap_or_default();
-        let before = prev.map(|(_, c)| c.set()).unwrap_or_default();
         // Code we could not fully analyse hides whatever it contains.
-        if !is_test_file(&e.install_path) {
+        if !is_test(e) {
             let truncated = e.size as usize > e.head.len();
             let was_clean =
                 prev.is_some_and(|(oe, oc)| !oc.partial && oe.size as usize <= oe.head.len());
@@ -555,7 +619,7 @@ fn code_findings(old: Option<&Wheel>, new: &Wheel, out: &mut Vec<Finding>) {
                         sev = Severity::Low;
                         note = " (package already does this at import time elsewhere)";
                     }
-                    if h.cap != Cap::DecodeExec && is_test_file(&e.install_path) {
+                    if h.cap != Cap::DecodeExec && is_test(e) {
                         sev = Severity::Low;
                         note = " (test module, not imported by normal use)";
                     }
@@ -595,7 +659,7 @@ fn code_findings(old: Option<&Wheel>, new: &Wheel, out: &mut Vec<Finding>) {
                         }
                         _ => (None, ""),
                     };
-                    let sev = if is_test_file(&e.install_path) && h.cap != Cap::DecodeExec {
+                    let sev = if is_test(e) && h.cap != Cap::DecodeExec {
                         sev.map(|_| Severity::Low)
                     } else {
                         sev
@@ -625,7 +689,7 @@ fn code_findings(old: Option<&Wheel>, new: &Wheel, out: &mut Vec<Finding>) {
                 || gained_import_time.contains(&Cap::CredentialPath))
         {
             // Same test-module cap as the individual capabilities above.
-            let (sev, note) = if is_test_file(&e.install_path) {
+            let (sev, note) = if is_test(e) {
                 (Severity::Low, " (test module, not imported by normal use)")
             } else {
                 (Severity::Critical, "")

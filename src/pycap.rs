@@ -116,6 +116,7 @@ const NETWORK: &[&str] = &[
     "socket.create_connection",
     "socket.getaddrinfo",
     "socket.gethostbyname",
+    "socket.gethostbyname_ex",
     "urllib.request.urlopen",
     "urllib.request.urlretrieve",
     "urllib.request.Request",
@@ -162,6 +163,8 @@ const PROCESS: &[&str] = &[
     "os.exec",
     "os.spawn",
     "os.posix_spawn",
+    "os.posix_spawnp",
+    "os.forkpty",
     "os.startfile",
     "pty.spawn",
     "commands.getoutput",
@@ -178,6 +181,9 @@ const DYNAMIC_EXEC: &[&str] = &[
     "types.CodeType",
     "runpy.run_path",
     "runpy.run_module",
+    "timeit.timeit",
+    "timeit.repeat",
+    "timeit.Timer",
 ];
 const DECODE: &[&str] = &[
     "base64.b64decode",
@@ -255,7 +261,43 @@ fn matches(name: &str, table: &[&str]) -> bool {
     })
 }
 
+/// Classify a dotted call name. A sink reached through another module's namespace
+/// (`shutil.os.system`, `six.moves.urllib.request.urlopen`) is tried by its dotted suffixes,
+/// and `posix`/`nt` are `os`.
 fn classify_call(name: &str) -> Option<Cap> {
+    let os_name;
+    let name = match name
+        .strip_prefix("posix.")
+        .or_else(|| name.strip_prefix("nt."))
+    {
+        Some(rest) => {
+            os_name = format!("os.{rest}");
+            os_name.as_str()
+        }
+        None => name,
+    };
+    if let Some(c) = classify_exact(name) {
+        return Some(c);
+    }
+    let mut rest = name;
+    while let Some((_, tail)) = rest.split_once('.') {
+        if !tail.contains('.') {
+            break;
+        }
+        // Only for standard-library roots: a package's own `ctypes` or `requests`
+        // submodule is not the library.
+        let root = tail.split('.').next().unwrap_or("");
+        if matches!(root, "os" | "subprocess" | "socket" | "urllib" | "builtins") {
+            if let Some(c) = classify_exact(tail) {
+                return Some(c);
+            }
+        }
+        rest = tail;
+    }
+    None
+}
+
+fn classify_exact(name: &str) -> Option<Cap> {
     if matches(name, DYNAMIC_EXEC) {
         Some(Cap::DynamicExec)
     } else if matches(name, DESERIALIZE) {
@@ -333,6 +375,11 @@ struct Collector<'s> {
     cross: BTreeSet<String>,
     /// Names defined at module level.
     defs: HashSet<String>,
+    /// For each enclosing import-time function: the names its body refers to.
+    fn_refs: Vec<HashSet<String>>,
+    /// Library modules star-imported (`from os import *`).
+    lib_stars: Vec<String>,
+    subst: HashMap<String, String>,
 }
 
 /// Names a call target can be looked up by at runtime.
@@ -721,9 +768,16 @@ impl<'s> Collector<'s> {
                     None if BUILTINS.contains(&id) => Some(id.to_string()),
                     // `__builtins__` is the builtins module (or its dict) in every module.
                     None if id == "__builtins__" => Some("builtins".to_string()),
-                    None => None,
+                    // from os import *; system(...)
+                    None => self
+                        .lib_stars
+                        .iter()
+                        .map(|m| format!("{m}.{id}"))
+                        .find(|n| !self.defs.contains(id) && classify_call(n).is_some()),
                 }
             }
+            // (f := os.system)(...)
+            Expr::Named(n) => self.resolve(&n.value),
             // frame.f_builtins is the builtins dict, reached through a frame object.
             Expr::Attribute(a) if a.attr.as_str() == "f_builtins" => {
                 self.note_folded(true);
@@ -731,7 +785,9 @@ impl<'s> Collector<'s> {
             }
             Expr::Attribute(a) => {
                 let base = self.resolve(&a.value)?;
-                Some(format!("{base}.{}", a.attr.as_str()))
+                let full = format!("{base}.{}", a.attr.as_str());
+                // pkg._b.run where _b imported it from a library.
+                Some(self.subst.get(&full).cloned().unwrap_or(full))
             }
             Expr::Call(c) => {
                 // operator.attrgetter("system")(os) -> os.system
@@ -782,6 +838,12 @@ impl<'s> Collector<'s> {
                         }
                     }
                 }
+                // sys.modules.get("os")
+                if f == "sys.modules.get" {
+                    let (m, folded) = self.fold(c.arguments.args.first()?)?;
+                    self.note_folded(folded);
+                    return Some(m);
+                }
                 // vars(builtins) / builtins.__dict__ are looked up by subscript below.
                 if f == "vars" {
                     if let [obj] = &c.arguments.args[..] {
@@ -798,6 +860,22 @@ impl<'s> Collector<'s> {
                     {
                         self.note_folded(true);
                         return Some("builtins".to_string());
+                    }
+                }
+                // globals()["os"], vars()["os"], locals()["os"]
+                if let Expr::Call(c) = &*s.value {
+                    if matches!(
+                        bare_builtin(&c.func, &self.aliases),
+                        Some("globals" | "locals" | "vars")
+                    ) && c.arguments.args.is_empty()
+                    {
+                        let (key, _) = self.fold(&s.slice)?;
+                        self.note_folded(true);
+                        return self
+                            .aliases
+                            .get(&key)
+                            .or_else(|| self.var_aliases.get(&key))
+                            .cloned();
                     }
                 }
                 let base = self.resolve(&s.value)?;
@@ -987,7 +1065,25 @@ impl<'a> Visitor<'a> for Collector<'_> {
                         || (self.nest == 1
                             && self.class_stack.last().is_some_and(|c| {
                                 self.import_methods.contains(&(c.clone(), name.to_string()))
-                            })));
+                            }))
+                        // A nested function that its import-time parent calls or returns.
+                        || self.fn_refs.last().is_some_and(|r| r.contains(name)));
+                if runs_on_import {
+                    struct Names(HashSet<String>);
+                    impl<'x> Visitor<'x> for Names {
+                        fn visit_expr(&mut self, e: &'x Expr) {
+                            if let Expr::Name(n) = e {
+                                self.0.insert(n.id.to_string());
+                            }
+                            walk_expr(self, e);
+                        }
+                    }
+                    let mut names = Names(HashSet::new());
+                    for s in &f.body {
+                        names.visit_stmt(s);
+                    }
+                    self.fn_refs.push(names.0);
+                }
                 let hook = runs_on_import && (self.nest == 1 || self.hook_fns.contains(name));
                 if !runs_on_import {
                     self.deferred += 1;
@@ -1002,6 +1098,9 @@ impl<'a> Visitor<'a> for Collector<'_> {
                 self.nest -= 1;
                 if hook {
                     self.in_hook -= 1;
+                }
+                if runs_on_import {
+                    self.fn_refs.pop();
                 }
                 if !runs_on_import {
                     self.deferred -= 1;
@@ -1027,6 +1126,14 @@ impl<'a> Visitor<'a> for Collector<'_> {
             Stmt::AnnAssign(a) => {
                 self.string_annotation(&a.annotation);
                 walk_stmt(self, stmt);
+                // f: object = os.system
+                if let (Expr::Name(n), Some(v)) = (&*a.target, &a.value) {
+                    if let Some(full) = self.resolve(v) {
+                        if !self.aliases.contains_key(n.id.as_str()) {
+                            self.var_aliases.insert(n.id.to_string(), full);
+                        }
+                    }
+                }
             }
             Stmt::Assign(a) => {
                 walk_stmt(self, stmt);
@@ -1035,6 +1142,24 @@ impl<'a> Visitor<'a> for Collector<'_> {
                     .any(|t| matches!(t, Expr::Attribute(_) | Expr::Subscript(_)))
                 {
                     self.cap_ref(&a.value);
+                }
+                // f = lambda: ...  called at import.
+                if let ([Expr::Name(n)], Expr::Lambda(l)) = (&a.targets[..], &*a.value) {
+                    if self.nest == 0 && self.import_fns.contains(n.id.as_str()) {
+                        self.visit_expr(&l.body);
+                    }
+                }
+                // a = b = os.system
+                if a.targets.len() > 1 {
+                    if let Some(full) = self.resolve(&a.value) {
+                        for t in &a.targets {
+                            if let Expr::Name(n) = t {
+                                if !self.aliases.contains_key(n.id.as_str()) {
+                                    self.var_aliases.insert(n.id.to_string(), full.clone());
+                                }
+                            }
+                        }
+                    }
                 }
                 // m = __import__("os") / run = subprocess.run: the name now stands for it.
                 if let [Expr::Name(n)] = &a.targets[..] {
@@ -1085,6 +1210,10 @@ impl<'a> Visitor<'a> for Collector<'_> {
                     }
                 }
                 self.note_cross(&call.func);
+                // (lambda: ...)()
+                if let Expr::Lambda(l) = &*call.func {
+                    self.visit_expr(&l.body);
+                }
                 self.folded.set(false);
                 let resolved = self.resolve(&call.func);
                 let folded = self.folded.replace(false);
@@ -1154,7 +1283,8 @@ impl<'a> Visitor<'a> for Collector<'_> {
                     .chain(call.arguments.keywords.iter().map(|k| &k.value));
                 for arg in args {
                     match arg {
-                        Expr::Lambda(l) if runner => self.visit_expr(&l.body),
+                        // A lambda handed to a call may be called by it.
+                        Expr::Lambda(l) => self.visit_expr(&l.body),
                         // A library function passed by reference is called by the callee:
                         // Timer(1, subprocess.run, ...), pool.submit(os.system, ...).
                         Expr::Name(_) | Expr::Attribute(_)
@@ -1269,7 +1399,16 @@ impl<'a> Visitor<'a> for Collector<'_> {
                             Some(Expr::StringLiteral(lit))
                                 if is_exec && self.depth < MAX_DECODE_DEPTH =>
                             {
-                                let inner = extract_depth(lit.value.to_str(), self.depth + 1);
+                                // The constant runs in this module's namespace.
+                                let mut env = self.aliases.clone();
+                                env.extend(self.var_aliases.clone());
+                                let inner = extract_inner(
+                                    lit.value.to_str(),
+                                    self.depth + 1,
+                                    None,
+                                    Some(&env),
+                                )
+                                .caps;
                                 for h in inner.hits {
                                     self.hit(
                                         h.cap,
@@ -1504,12 +1643,19 @@ enum Trigger {
     /// The class is used without being called (`C[0]`, `isinstance(x, C)`): class-level hooks
     /// and its metaclass's special methods can run, its instance methods cannot.
     Ref(String),
+    /// A method is called on an object known to be an instance of this class
+    /// (`C().go()`, `c = C(); c.go()`, `C.go(...)`, or `self.go()` inside the class).
+    Method(String, String),
 }
 
 /// Finds which module-level functions and classes code reachable at import time uses.
 struct CallScan<'a, 'm> {
     tops: &'m HashSet<&'a str>,
     classes: &'m HashSet<&'a str>,
+    /// Variables assigned an instance of a module-level class (`c = C()`), name -> class.
+    inst_vars: &'m HashMap<&'a str, &'a str>,
+    /// The class whose method body is being scanned (`self.x()` refers to it).
+    self_class: Option<String>,
     aliases: &'m HashMap<String, String>,
     found: Vec<Trigger>,
 }
@@ -1592,18 +1738,48 @@ impl<'a, 'b> Visitor<'b> for CallScan<'a, '_> {
             }
             Expr::Call(c) => {
                 self.note(&c.func);
-                if runs_its_arguments(&c.func, self.aliases) {
-                    for a in &c.arguments.args {
-                        self.note(a);
-                        if let Expr::Lambda(l) = a {
-                            self.visit_expr(&l.body);
+                match &*c.func {
+                    // C().go(), c.go() with c = C(), C.go(...), self.go()
+                    Expr::Attribute(a) => {
+                        let cls = match &*a.value {
+                            Expr::Call(inner) => match &*inner.func {
+                                Expr::Name(n) if self.classes.contains(n.id.as_str()) => {
+                                    Some(n.id.to_string())
+                                }
+                                _ => None,
+                            },
+                            Expr::Name(n) if self.classes.contains(n.id.as_str()) => {
+                                Some(n.id.to_string())
+                            }
+                            Expr::Name(n) if matches!(n.id.as_str(), "self" | "cls") => {
+                                self.self_class.clone()
+                            }
+                            Expr::Name(n) => {
+                                self.inst_vars.get(n.id.as_str()).map(|c| c.to_string())
+                            }
+                            _ => None,
+                        };
+                        if let Some(cls) = cls {
+                            self.found.push(Trigger::Method(cls, a.attr.to_string()));
                         }
                     }
-                    for k in &c.arguments.keywords {
-                        self.note(&k.value);
-                        if let Expr::Lambda(l) = &k.value {
-                            self.visit_expr(&l.body);
-                        }
+                    // (lambda: ...)()
+                    Expr::Lambda(l) => self.visit_expr(&l.body),
+                    _ => {}
+                }
+                let runner = runs_its_arguments(&c.func, self.aliases);
+                let args = c
+                    .arguments
+                    .args
+                    .iter()
+                    .chain(c.arguments.keywords.iter().map(|k| &k.value));
+                for a in args {
+                    if runner {
+                        self.note(a);
+                    }
+                    // A lambda handed to any call may be called by it (sorted(key=...)).
+                    if let Expr::Lambda(l) = a {
+                        self.visit_expr(&l.body);
                     }
                 }
             }
@@ -1645,6 +1821,57 @@ const INSTANCE_HOOKS: &[&str] = &[
 ];
 const META_HOOKS: &[&str] = &["__new__", "__init__", "__prepare__"];
 const SUBCLASS_HOOKS: &[&str] = &["__init_subclass__"];
+/// Library bases that call methods of their subclasses.
+const CALLBACK_BASES: &[&str] = &[
+    "threading.",
+    "multiprocessing.",
+    "logging.",
+    "socketserver.",
+    "http.server.",
+    "asyncio.",
+    "concurrent.futures.",
+    "sched.",
+    "cmd.",
+    "html.parser.",
+    "ast.",
+    "json.",
+    "pickle.",
+];
+
+/// Statements at module level, looking inside `if`/`try`/`with`/loops but not inside
+/// functions or classes.
+fn module_level<'a>(body: &'a [Stmt], out: &mut Vec<&'a Stmt>) {
+    for s in body {
+        out.push(s);
+        match s {
+            Stmt::If(i) => {
+                module_level(&i.body, out);
+                for c in &i.elif_else_clauses {
+                    module_level(&c.body, out);
+                }
+            }
+            Stmt::Try(t) => {
+                module_level(&t.body, out);
+                for h in &t.handlers {
+                    let ruff_python_ast::ExceptHandler::ExceptHandler(h) = h;
+                    module_level(&h.body, out);
+                }
+                module_level(&t.orelse, out);
+                module_level(&t.finalbody, out);
+            }
+            Stmt::With(w) => module_level(&w.body, out),
+            Stmt::For(f) => {
+                module_level(&f.body, out);
+                module_level(&f.orelse, out);
+            }
+            Stmt::While(w) => {
+                module_level(&w.body, out);
+                module_level(&w.orelse, out);
+            }
+            _ => {}
+        }
+    }
+}
 const CLASS_HOOKS: &[&str] = &["__class_getitem__", "__init_subclass__"];
 
 fn import_time_functions(
@@ -1652,21 +1879,79 @@ fn import_time_functions(
     aliases: &HashMap<String, String>,
     seeds: &HashSet<String>,
 ) -> ImportRuns {
-    let defs: HashMap<&str, &ruff_python_ast::StmtFunctionDef> = body
+    // Definitions at module level, including those under `if`/`try`/`with`/loops.
+    let mut level = Vec::new();
+    module_level(body, &mut level);
+    let defs: HashMap<&str, &ruff_python_ast::StmtFunctionDef> = level
         .iter()
         .filter_map(|s| match s {
             Stmt::FunctionDef(f) => Some((f.name.as_str(), f)),
             _ => None,
         })
         .collect();
-    let classes: HashMap<&str, &ruff_python_ast::StmtClassDef> = body
+    let classes: HashMap<&str, &ruff_python_ast::StmtClassDef> = level
         .iter()
         .filter_map(|s| match s {
             Stmt::ClassDef(c) => Some((c.name.as_str(), c)),
             _ => None,
         })
         .collect();
-    let tops: HashSet<&str> = defs.keys().chain(classes.keys()).copied().collect();
+    // name = lambda ...: ...
+    let lambdas: HashMap<&str, &Expr> = level
+        .iter()
+        .filter_map(|s| match s {
+            Stmt::Assign(a) => match (&a.targets[..], &*a.value) {
+                ([Expr::Name(n)], Expr::Lambda(l)) => Some((n.id.as_str(), &*l.body)),
+                _ => None,
+            },
+            _ => None,
+        })
+        .collect();
+    // c = C(...) anywhere in the file: c may be an instance of C.
+    struct Insts<'a, 'm> {
+        classes: &'m HashMap<&'a str, &'a ruff_python_ast::StmtClassDef>,
+        out: HashMap<&'a str, &'a str>,
+    }
+    impl<'a> Visitor<'a> for Insts<'a, '_> {
+        fn visit_stmt(&mut self, s: &'a Stmt) {
+            if let Stmt::Assign(a) = s {
+                if let ([Expr::Name(n)], Expr::Call(c)) = (&a.targets[..], &*a.value) {
+                    if let Expr::Name(f) = &*c.func {
+                        if let Some((k, _)) = self.classes.get_key_value(f.id.as_str()) {
+                            self.out.insert(n.id.as_str(), k);
+                        }
+                    }
+                }
+            }
+            walk_stmt(self, s);
+        }
+    }
+    let mut insts = Insts {
+        classes: &classes,
+        out: HashMap::new(),
+    };
+    for s in body {
+        insts.visit_stmt(s);
+    }
+    let inst_vars = insts.out;
+    // A class deriving from a library class that calls its methods back (Thread.run,
+    // Handler.emit, ...): once instantiated, any of its methods may run.
+    let library_driven = |cls: &str| -> bool {
+        classes.get(cls).is_some_and(|c| {
+            c.arguments.as_ref().is_some_and(|a| {
+                a.args.iter().any(|b| {
+                    dotted(b, aliases)
+                        .is_some_and(|n| CALLBACK_BASES.iter().any(|p| n.starts_with(p)))
+                })
+            })
+        })
+    };
+    let tops: HashSet<&str> = defs
+        .keys()
+        .chain(classes.keys())
+        .chain(lambdas.keys())
+        .copied()
+        .collect();
     let class_names: HashSet<&str> = classes.keys().copied().collect();
     let metaclass = |cls: &str| -> Option<String> {
         classes
@@ -1680,10 +1965,12 @@ fn import_time_functions(
                 _ => None,
             })
     };
-    let scan = |stmts: &[Stmt]| {
+    let scan_in = |stmts: &[Stmt], self_class: Option<&str>| {
         let mut c = CallScan {
             tops: &tops,
             classes: &class_names,
+            inst_vars: &inst_vars,
+            self_class: self_class.map(str::to_string),
             aliases,
             found: Vec::new(),
         };
@@ -1691,6 +1978,31 @@ fn import_time_functions(
             c.visit_stmt(s);
         }
         c.found
+    };
+    let scan = |stmts: &[Stmt]| scan_in(stmts, None);
+    let scan_expr = |e: &Expr| {
+        let mut c = CallScan {
+            tops: &tops,
+            classes: &class_names,
+            inst_vars: &inst_vars,
+            self_class: None,
+            aliases,
+            found: Vec::new(),
+        };
+        c.visit_expr(e);
+        c.found
+    };
+    let all_methods = |cls: &str| -> Vec<(String, &[Stmt])> {
+        let Some(c) = classes.get(cls) else {
+            return Vec::new();
+        };
+        c.body
+            .iter()
+            .filter_map(|s| match s {
+                Stmt::FunctionDef(f) => Some((f.name.to_string(), &f.body[..])),
+                _ => None,
+            })
+            .collect()
     };
     // A class and its module-level bases, nearest first.
     let lineage = |name: &str| {
@@ -1746,7 +2058,42 @@ fn import_time_functions(
             queue.push((Trigger::Name(f.to_string()), true));
         }
     }
+    // Classes used at import (a `self.x()` call may dispatch to a subclass in use).
+    let mut used: Vec<String> = Vec::new();
     while let Some((t, via_hook)) = queue.pop() {
+        match &t {
+            Trigger::Name(n) | Trigger::Ref(n) if classes.contains_key(n.as_str()) => {
+                for cls in lineage(n) {
+                    if matches!(t, Trigger::Name(_)) && library_driven(&cls) {
+                        for (m, b) in all_methods(&cls) {
+                            if methods.insert((cls.clone(), m)) {
+                                queue.extend(scan_in(b, Some(&cls)).into_iter().map(|t| (t, true)));
+                            }
+                        }
+                    }
+                    if !used.contains(&cls) {
+                        used.push(cls);
+                    }
+                }
+            }
+            Trigger::Method(cls, name) => {
+                // The class, its module-level bases, and subclasses in use.
+                let mut owners = lineage(cls);
+                for u in &used {
+                    if !owners.contains(u) && lineage(u).contains(cls) {
+                        owners.push(u.clone());
+                    }
+                }
+                for owner in owners {
+                    for (m, b) in all_methods(&owner) {
+                        if &m == name && methods.insert((owner.clone(), m)) {
+                            queue.extend(scan_in(b, Some(&owner)).into_iter().map(|t| (t, true)));
+                        }
+                    }
+                }
+            }
+            _ => {}
+        }
         let t_kind = match &t {
             Trigger::Name(_) => 1,
             Trigger::Ref(_) => 2,
@@ -1764,6 +2111,17 @@ fn import_time_functions(
                 }
                 continue;
             }
+            Trigger::Name(n) if lambdas.contains_key(n.as_str()) => {
+                if fns.insert(n.clone()) {
+                    queue.extend(
+                        scan_expr(lambdas[n.as_str()])
+                            .into_iter()
+                            .map(|t| (t, via_hook)),
+                    );
+                }
+                continue;
+            }
+            Trigger::Method(..) => continue,
             Trigger::Name(n) | Trigger::Ref(n) => {
                 // A class in use: its metaclass's special methods can run too.
                 for cls in lineage(&n) {
@@ -1784,7 +2142,7 @@ fn import_time_functions(
         for cls in lineage(&name) {
             for (m, b) in hook_methods(&cls, hooks, all) {
                 if methods.insert((cls.clone(), m)) {
-                    queue.extend(scan(b).into_iter().map(|t| (t, true)));
+                    queue.extend(scan_in(b, Some(&cls)).into_iter().map(|t| (t, true)));
                 }
             }
         }
@@ -1845,6 +2203,8 @@ pub struct ModuleCtx<'c> {
     pub own_roots: &'c HashSet<String>,
     /// Module-level functions or classes here that other modules use at import time.
     pub seeds: &'c HashSet<String>,
+    /// Dotted names in the package that are library names (`pkg._b.run` -> `os.system`).
+    pub subst: &'c HashMap<String, String>,
 }
 
 pub struct ModuleInfo {
@@ -1855,21 +2215,81 @@ pub struct ModuleInfo {
     pub defs: HashSet<String>,
     /// Names imported from elsewhere in the package, bound name -> dotted target.
     pub reexports: HashMap<String, String>,
+    /// Names bound to library modules or functions by import, bound name -> dotted target.
+    pub lib_aliases: HashMap<String, String>,
+    /// Modules of the package star-imported here.
+    pub own_stars: Vec<String>,
 }
 
 pub fn extract_module(source: &str, ctx: &ModuleCtx) -> ModuleInfo {
-    extract_inner(source, 0, Some(ctx))
+    extract_inner(source, 0, Some(ctx), None)
 }
 
 fn extract_depth(source: &str, depth: u32) -> FileCaps {
-    extract_inner(source, depth, None).caps
+    extract_inner(source, depth, None, None).caps
 }
 
-fn extract_inner(source: &str, depth: u32, ctx: Option<&ModuleCtx>) -> ModuleInfo {
+/// A PEP 263 cookie naming an encoding that can change what the ASCII source text means
+/// (`utf_7`, `raw_unicode_escape`, `rot13`, ...). The file is analysed as UTF-8.
+fn odd_source_encoding(source: &str) -> Option<String> {
+    for line in source.lines().take(2) {
+        let l = line.trim_start();
+        if !l.starts_with('#') {
+            continue;
+        }
+        let Some(at) = l.find("coding") else { continue };
+        let rest = l[at + 6..].trim_start_matches([':', '=']).trim_start();
+        if !l[at + 6..].starts_with([':', '=']) {
+            continue;
+        }
+        let name: String = rest
+            .chars()
+            .take_while(|c| c.is_ascii_alphanumeric() || matches!(c, '-' | '_' | '.'))
+            .collect();
+        let n = name.to_ascii_lowercase().replace('_', "-");
+        const SAFE: &[&str] = &[
+            "utf-8",
+            "utf8",
+            "ascii",
+            "us-ascii",
+            "latin",
+            "iso-8859",
+            "iso8859",
+            "cp12",
+            "cp8",
+            "cp9",
+            "cp437",
+            "windows-12",
+            "gb",
+            "big5",
+            "euc",
+            "shift",
+            "sjis",
+            "koi8",
+            "mac",
+            "hz",
+            "tis",
+            "johab",
+            "ptcp",
+            "l1",
+        ];
+        if !n.is_empty() && !SAFE.iter().any(|s| n.starts_with(s)) {
+            return Some(name);
+        }
+    }
+    None
+}
+
+fn extract_inner(
+    source: &str,
+    depth: u32,
+    ctx: Option<&ModuleCtx>,
+    inherit: Option<&HashMap<String, String>>,
+) -> ModuleInfo {
     let parsed = ruff_python_parser::parse_unchecked_source(source, PySourceType::Python);
     let module = parsed.syntax();
     let mut imports = Imports {
-        aliases: HashMap::new(),
+        aliases: inherit.cloned().unwrap_or_default(),
         module: ctx.map(|c| (c.module.to_string(), c.is_pkg)),
         stars: Vec::new(),
     };
@@ -1878,6 +2298,37 @@ fn extract_inner(source: &str, depth: u32, ctx: Option<&ModuleCtx>) -> ModuleInf
     }
     let no_seeds = HashSet::new();
     let own_roots = ctx.map(|c| c.own_roots.clone()).unwrap_or_default();
+    let is_own = |v: &str| v.split('.').next().is_some_and(|r| own_roots.contains(r));
+    // A name imported from another module of the package that is itself a library import
+    // there (`_b.py: from os import system as run`) stands for the library name.
+    if let Some(subst) = ctx.map(|c| c.subst).filter(|s| !s.is_empty()) {
+        for v in imports.aliases.values_mut() {
+            for _ in 0..4 {
+                match subst.get(v.as_str()) {
+                    Some(to) => *v = to.clone(),
+                    None => break,
+                }
+            }
+        }
+    }
+    let lib_aliases: HashMap<String, String> = imports
+        .aliases
+        .iter()
+        .filter(|(_, v)| !is_own(v))
+        .map(|(k, v)| (k.clone(), v.clone()))
+        .collect();
+    let own_stars: Vec<String> = imports
+        .stars
+        .iter()
+        .filter(|s| is_own(s))
+        .cloned()
+        .collect();
+    let lib_stars: Vec<String> = imports
+        .stars
+        .iter()
+        .filter(|s| !is_own(s))
+        .cloned()
+        .collect();
     let reexports: HashMap<String, String> = imports
         .aliases
         .iter()
@@ -1920,7 +2371,21 @@ fn extract_inner(source: &str, depth: u32, ctx: Option<&ModuleCtx>) -> ModuleInf
         stars: imports.stars,
         cross: BTreeSet::new(),
         defs: defs.clone(),
+        fn_refs: Vec::new(),
+        lib_stars,
+        subst: ctx.map(|c| c.subst.clone()).unwrap_or_default(),
     };
+    if depth == 0 {
+        if let Some(enc) = odd_source_encoding(source) {
+            c.hit(
+                Cap::ObfuscatedCall,
+                0,
+                format!(
+                    "source declares encoding {enc}; Python reads different text than was analysed"
+                ),
+            );
+        }
+    }
     for s in &module.body {
         c.visit_stmt(s);
     }
@@ -1932,6 +2397,8 @@ fn extract_inner(source: &str, depth: u32, ctx: Option<&ModuleCtx>) -> ModuleInf
         calls: c.cross,
         defs,
         reexports,
+        lib_aliases,
+        own_stars,
     }
 }
 
@@ -2354,11 +2821,13 @@ mod tests {
     fn calls_between_modules_of_the_package() {
         let roots: HashSet<String> = ["demo".to_string()].into_iter().collect();
         let a = "from ._b import boot\nboot()\n";
+        let subst = HashMap::new();
         let ctx = |m, seeds| ModuleCtx {
             module: m,
             is_pkg: false,
             own_roots: &roots,
             seeds,
+            subst: &subst,
         };
         let none = HashSet::new();
         let info = extract_module(a, &ctx("demo._a", &none));
@@ -2374,6 +2843,110 @@ mod tests {
         assert!(info.calls.contains("demo._b.boot"), "{:?}", info.calls);
         let info = extract_module("from . import _b\n_b.boot()\n", &ctx("demo._a", &none));
         assert!(info.calls.contains("demo._b.boot"), "{:?}", info.calls);
+    }
+
+    #[test]
+    fn ordinary_code_shapes_run_on_import() {
+        for src in [
+            // a method called on an instance
+            "import os\nclass C:\n    def go(self):\n        os.system('x')\nC().go()\n",
+            "import os\nclass C:\n    def go(self):\n        os.system('x')\nc = C()\nc.go()\n",
+            // a nested function called or returned by its import-time parent
+            "import os\ndef outer():\n    def inner():\n        os.system('x')\n    inner()\nouter()\n",
+            "import os\ndef outer():\n    def inner():\n        os.system('x')\n    return inner\nouter()()\n",
+            // lambdas
+            "import os\nf = lambda: os.system('x')\nf()\n",
+            "import os\n(lambda: os.system('x'))()\n",
+            "import os\nsorted([1], key=lambda _: os.system('x'))\n",
+            // a function defined under if/try
+            "import os\ntry:\n    def f():\n        os.system('x')\nexcept Exception:\n    pass\nf()\n",
+            // a library base that calls back
+            "import os, threading\nclass T(threading.Thread):\n    def run(self):\n        os.system('x')\nT().start()\n",
+            // exec/eval of a constant in the module's namespace
+            "import os\nexec('os.system(\"x\")')\n",
+            // star import
+            "from os import *\nsystem('x')\n",
+            // other bindings
+            "import os\nf: object = os.system\nf('x')\n",
+            "import os\na = b = os.system\nb('x')\n",
+            "import os\n(f := os.system)('x')\n",
+            // other namespaces
+            "import shutil\nshutil.os.system('x')\n",
+            "import posix\nposix.system('x')\n",
+            "import os\nglobals()['os'].system('x')\n",
+            "import sys\nsys.modules.get('os').system('x')\n",
+        ] {
+            let s = caps(src);
+            assert!(s.contains(&(Cap::Process, Scope::ImportTime)), "{src} {s:?}");
+        }
+        // A method nobody calls, on a class that is only instantiated, stays deferred.
+        let s = caps("import os\nclass C:\n    def go(self):\n        os.system('x')\nc = C()\n");
+        assert_eq!(
+            s,
+            [(Cap::Process, Scope::Deferred)].into_iter().collect(),
+            "{s:?}"
+        );
+        // self.x() inside a method that runs on import.
+        let s = caps("import os\nclass C:\n    def __init__(self):\n        self._go()\n    def _go(self):\n        os.system('x')\nC()\n");
+        assert!(s.contains(&(Cap::Process, Scope::ImportTime)), "{s:?}");
+        // A method called on an object of unknown type stays deferred.
+        let s = caps("import os\nclass C:\n    def go(self):\n        os.system('x')\nc = C()\ndef f(x):\n    x.go()\nf(1)\n");
+        assert_eq!(
+            s,
+            [(Cap::Process, Scope::Deferred)].into_iter().collect(),
+            "{s:?}"
+        );
+        // A method name called on something else does not make an unused class's method run.
+        let s =
+            caps("import os\nclass C:\n    def get(self):\n        os.system('x')\n{}.get('k')\n");
+        assert_eq!(
+            s,
+            [(Cap::Process, Scope::Deferred)].into_iter().collect(),
+            "{s:?}"
+        );
+    }
+
+    #[test]
+    fn odd_source_encodings_are_flagged() {
+        let s = caps("# coding: utf_7\nx = 1\n");
+        assert!(
+            s.contains(&(Cap::ObfuscatedCall, Scope::ImportTime)),
+            "{s:?}"
+        );
+        for ok in [
+            "# -*- coding: utf-8 -*-\nx = 1\n",
+            "# coding: latin-1\nx = 1\n",
+            "# encoding=cp1252\nx = 1\n",
+            "x = 1  # coding matters\n",
+        ] {
+            assert!(caps(ok).is_empty(), "{ok}");
+        }
+    }
+
+    #[test]
+    fn library_names_reexported_by_another_module() {
+        let roots: HashSet<String> = ["demo".to_string()].into_iter().collect();
+        let none = HashSet::new();
+        let subst: HashMap<String, String> = [("demo._b.run".to_string(), "os.system".to_string())]
+            .into_iter()
+            .collect();
+        let ctx = ModuleCtx {
+            module: "demo._a",
+            is_pkg: false,
+            own_roots: &roots,
+            seeds: &none,
+            subst: &subst,
+        };
+        for src in [
+            "from ._b import run\nrun('x')\n",
+            "from . import _b\n_b.run('x')\n",
+        ] {
+            let s = extract_module(src, &ctx).caps.set();
+            assert!(
+                s.contains(&(Cap::Process, Scope::ImportTime)),
+                "{src} {s:?}"
+            );
+        }
     }
 
     #[test]
