@@ -94,7 +94,7 @@ reason = "duckdb 2.0 moved its extension module; reviewed"
 expires = "2027-03-01"          # optional
 ```
 
-A pull request that upgrades a package can also add the entry that accepts the finding. `lock-diff` compares `wheeldrift.toml` with the copy at `--base`. By default it still applies entries added by the change, and prints a warning that says how many findings they accepted, so the reviewer knows to read them. With `--accept-from base` (`accept-from: base` in the Action) only entries already on the base revision apply: a new entry has to be merged on its own first. An edited entry counts as new.
+A pull request that upgrades a package can also add the entry that accepts the finding. `lock-diff` compares `wheeldrift.toml` with the copy at `--base`. By default only entries already on the base revision apply, so a change cannot accept its own findings: a new entry has to be merged on its own, in a reviewed change, before the upgrade it covers. An edited entry counts as new, and so does every entry the first time the file is added. With `--accept-from head` (`accept-from: head` in the Action) entries added by the change apply too, and a warning says how many findings they accepted.
 
 ### GitHub Action
 
@@ -184,7 +184,21 @@ On the 27 real hijacked releases (run statically in a disposable VM; data: `pape
 
 So the file comparison itself ran on 3 of 27 and alarmed on 2. For most hijacks there is no tag to compare with, and the signal is the missing tag, which is medium and also appears on 4 of 200 ordinary upgrades. Together with the content rules (25 of 27 at high), every one of the 27 gets at least one finding; the two the content rules miss (ultralytics 8.3.41, 8.3.42) get `source.no-tag` only. These tags were read in December 2026, after the incidents: a maintainer may have deleted a tag since, so the missing-tag count may be higher than it was on the day.
 
-Limits: a tag is a mutable name, so the check says nothing when the attacker can write to the repository; compiled extensions and data files are not compared; it needs a GitHub or GitLab URL in the previous release's metadata and a tag for the version. Source archives are read in memory and never extracted or executed.
+Limits: a tag is a mutable name, so the check says nothing when the attacker can write to the repository; compiled extensions and data files are not compared; it needs a GitHub or GitLab URL in the previous release's metadata and a tag for the version. Source archives are read in memory and never extracted or executed. The check is a command-line flag only; the Action has no input for it.
+
+### Behavioural trace (`scripts/trace_diff.py`, research script)
+
+This is not part of the `wheeldrift` binary or the Action, and it is not a supported gate. It is the script behind the behavioural results in the evaluation, published so they can be reproduced.
+
+Unlike everything else here, it **executes** the wheels: each release is installed and imported in its own container (no network, read-only, unprivileged, resource limits) under a Python audit hook, and a new process start, network use or dynamic code execution in the new release is reported.
+
+```bash
+python3 scripts/trace_diff.py pair old.whl new.whl --deps
+```
+
+On three sets of synthetic evasions written without knowledge of the tool it reported 35 of 42, 38 of 40 and 39 of 40, with no tuning, and none of 99 ordinary upgrades that imported in both releases. It has not been run on real malware.
+
+Limits: a container shares the host kernel, so a kernel exploit escapes it. Use `--runtime runsc` (gVisor) where available, and run it only on a machine without credentials, such as a throwaway CI runner, never on a workstation. `--deps` installs the release's dependencies from PyPI by the wheel's own metadata. It sees only what runs at import, within a short wait: a payload that waits for a call, an input or a date is invisible, and so is code written to detect the recorder.
 
 ### File-level rules
 
@@ -207,6 +221,17 @@ Limits: a tag is a mutable name, so the check says nothing when the attacker can
 
 Files are matched across versions by install location, not by archive path, so `*.data` and `*.dist-info` directory names changing with the version do not cause noise.
 
+## Known limitations
+
+- **It reports new capabilities, not malice.** A hijack that adds nothing new is not reported. ultralytics 8.3.41 and 8.3.42 hid the payload in a module that already started processes; the current ruleset catches them only through a rule written after reading them.
+- **The static rules can be evaded.** Against evasions written without knowledge of the tool they reported 40–69% at first sight, and fixes for one round did not carry over to the next (data: [paper/data/evasion](paper/data/evasion/README.md)).
+- **Wheels only.** sdists and `setup.py` are not analysed; a package that could not be checked passes unless `--strict` is set.
+- **Analysis errors fail open** without `--strict`: a wheel that cannot be downloaded or parsed is a warning, not a failure.
+- **Provenance helps only packages that already attest**, about 35–43% of release pairs in our samples.
+- **Source match rarely has a tag to compare with** (3 of 27 real hijacks), and a tag is a mutable name: it says nothing when the attacker can write to the repository.
+- **The behavioural trace is a research script**, shares the host kernel, and sees only import-time behaviour.
+- **The detection figures are small and partly tuned.** 27 of 27 is tuned on those samples; the untuned figure is 18 of 27. No result here is on an attack campaign the rules had not seen.
+
 ## Evaluation
 
 The rules are tuned on one set of benign release pairs, then frozen before being measured on sets they have never seen. Each pair is two consecutive releases of a top PyPI package.
@@ -219,7 +244,7 @@ The rules are tuned on one set of benign release pairs, then frozen before being
 
 Every high finding reviewed so far was a real change in what the package does or who publishes it.
 
-**Known-malicious releases** (Experiment 4, Datadog malware dataset, analysed statically in a disposable VM): on 27 hijacked releases of legitimate packages, such as litellm, telnyx, mistralai and ultralytics, each compared with its last good version, the frozen v0.2.1 rules failed the default gate on **18 (67%)**. The rules after that experiment (ruleset 2026.12.2) fail it on 25 (93%) with no new false alarms on the benign sets. That second figure was tuned on the same samples, so it is optimistic. Without a baseline (`inspect` on 2,467 samples of new malicious packages), critical findings catch 12.8% at a 0.3% benign rate. Most new-package malware attacks through `setup.py`, which wheel installs never run. **Compared on the same data** (Experiment 5): GuardDog 3.2.0 rates 22 of the 27 hijacks `high_risk`, but also the clean release before the hijack in 12 of the 27 pairs, and 6.3% of normal upgrades. chaincanary 0.2.0 flags 18 hijacks and 20.5% of normal upgrades. On 5 hijacks from the June 2026 Hades campaign (3 packages) that were not used for tuning, both v0.2.1 and ruleset 2026.12.2 flag all 5.
+**Known-malicious releases** (Experiment 4, Datadog malware dataset, analysed statically in a disposable VM): on 27 hijacked releases of legitimate packages, such as litellm, telnyx, mistralai and ultralytics, each compared with its last good version, the frozen v0.2.1 rules failed the default gate on **18 (67%)**. The rules after that experiment (ruleset 2026.12.2) fail it on 25 (93%) with no new false alarms on the benign sets. That second figure was tuned on the same samples, so it is optimistic. Without a baseline (`inspect` on 2,467 samples of new malicious packages), critical findings catch 12.8% at a 0.3% benign rate. Most new-package malware attacks through `setup.py`, which wheel installs never run. **Compared on the same data** (Experiment 5): GuardDog 3.2.0 rates 22 of the 27 hijacks `high_risk`, but also the clean release before the hijack in 12 of the 27 pairs, and 6.3% of normal upgrades. chaincanary 0.2.0 flags 18 hijacks and 20.5% of normal upgrades. On 5 further releases from the June 2026 Hades campaign (3 packages), collected after the freeze, both v0.2.1 and ruleset 2026.12.2 flag all 5; that campaign is also represented in the 27, so these are unseen releases, not an unseen attack.
 
 Method, per-finding review and threats to validity are in [docs/evaluation.md](docs/evaluation.md), and the study design is in [docs/study-plan.md](docs/study-plan.md).
 

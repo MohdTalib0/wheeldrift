@@ -22,8 +22,8 @@ inputs:
     description: Also compare PEP 740 Trusted Publisher provenance ("true" / "false").
     default: "true"
   accept-from:
-    description: '"head" applies every entry of wheeldrift.toml and warns about findings accepted by entries the change itself adds; "base" applies only entries already on the base revision.'
-    default: head
+    description: '"base" applies only the entries of wheeldrift.toml already on the base revision, so a pull request cannot accept its own findings; "head" applies every entry and warns about findings accepted by entries the change itself adds.'
+    default: base
   verify-attestation:
     description: Verify the build provenance attestation of the wheeldrift binary with the gh CLI ("true" / "false"). When "true" and gh is missing, the step fails.
     default: "true"
@@ -116,7 +116,7 @@ runs:
         args=(lock-diff --base "$WD_RESOLVED_BASE" --fail-on "$WD_FAIL_ON" --format github --summary "$GITHUB_STEP_SUMMARY")
         [[ -n "$WD_LOCKFILE" ]] && args=("${args[@]:0:1}" "$WD_LOCKFILE" "${args[@]:1}")
         [[ "$WD_PROVENANCE" == "true" ]] && args+=(--provenance)
-        [[ "$WD_ACCEPT_FROM" == "base" ]] && args+=(--accept-from base)
+        [[ "$WD_ACCEPT_FROM" == "head" ]] && args+=(--accept-from head)
         [[ -n "$WD_SARIF" ]] && args+=(--sarif "$WD_SARIF")
         # Word-split extra args deliberately; they come from the workflow author, not the PR.
         # shellcheck disable=SC2206
