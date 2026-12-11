@@ -869,6 +869,23 @@ mod source_match {
     }
 
     #[test]
+    fn versioned_namespace_pth_is_the_same_file() {
+        // setuptools writes <name>-<version>-nspkg.pth at build time; it is never in the tag.
+        let src = [("demo/__init__.py", INIT)];
+        let old = [
+            ("demo/__init__.py", INIT),
+            ("demo-1.0-py3.12-nspkg.pth", "import sys\n"),
+        ];
+        let new = [
+            ("demo/__init__.py", INIT),
+            ("demo-1.1-py3.12-nspkg.pth", "import sys\n"),
+        ];
+        let (f, info) = run(&new, &src, Some((&old, &src)));
+        assert!(f.is_empty(), "{f:?}");
+        assert_eq!(info.already_mismatching, 1);
+    }
+
+    #[test]
     fn a_tag_for_something_else_is_not_compared() {
         let w = [("demo/__init__.py", INIT), ("demo/core.py", CORE)];
         let s = [("other/__init__.py", "y = 2\n")];

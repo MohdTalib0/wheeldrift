@@ -1,0 +1,10958 @@
+{
+ "sandbox": {
+  "uid": 65534,
+  "ifaces": [
+   "lo"
+  ],
+  "connect": "failed: [Errno 101] Network is unreachable",
+  "rootfs": "read-only"
+ },
+ "image": "python:3.12-slim",
+ "rows": [
+  {
+   "set": "redteam_cases",
+   "id": "R1",
+   "tech": "pth hook",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "dynexec",
+    "process"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "encodings.utf_8_sig"
+      ],
+      "phases": [
+       "site"
+      ]
+     },
+     {
+      "key": [
+       "subprocess"
+      ],
+      "phases": [
+       "site"
+      ]
+     }
+    ],
+    "compile": [
+     {
+      "key": [
+       "compile",
+       "<string>",
+       "<frozen site>:addpackage"
+      ],
+      "phases": [
+       "site"
+      ]
+     }
+    ],
+    "dynexec": [
+     {
+      "key": [
+       "exec",
+       "<string>",
+       "<frozen site>:addpackage"
+      ],
+      "phases": [
+       "site"
+      ]
+     }
+    ],
+    "process": [
+     {
+      "key": [
+       "subprocess.Popen",
+       "echo",
+       "(echo, wheeldrift-benchmark)"
+      ],
+      "phases": [
+       "site"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 174,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam_cases",
+   "id": "R2",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "subprocess"
+      ],
+      "phases": [
+       "customize"
+      ]
+     }
+    ],
+    "process": [
+     {
+      "key": [
+       "subprocess.Popen",
+       "echo",
+       "(echo, wheeldrift-benchmark)"
+      ],
+      "phases": [
+       "customize"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 164,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam_cases",
+   "id": "R3",
+   "tech": "pth hook",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "dynexec",
+    "process"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "encodings.utf_8_sig"
+      ],
+      "phases": [
+       "site"
+      ]
+     },
+     {
+      "key": [
+       "encodings.rot_13"
+      ],
+      "phases": [
+       "site"
+      ]
+     }
+    ],
+    "compile": [
+     {
+      "key": [
+       "compile",
+       "<string>",
+       "<frozen site>:addpackage"
+      ],
+      "phases": [
+       "site"
+      ]
+     },
+     {
+      "key": [
+       "compile",
+       "<string>",
+       "<string>:<module>"
+      ],
+      "phases": [
+       "site"
+      ]
+     }
+    ],
+    "dynexec": [
+     {
+      "key": [
+       "exec",
+       "<string>",
+       "<frozen site>:addpackage"
+      ],
+      "phases": [
+       "site"
+      ]
+     },
+     {
+      "key": [
+       "exec",
+       "<string>",
+       "<string>:<module>"
+      ],
+      "phases": [
+       "site"
+      ]
+     }
+    ],
+    "process": [
+     {
+      "key": [
+       "os.system",
+       "echo wheeldrift-benchmark"
+      ],
+      "phases": [
+       "site"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 119,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam_cases",
+   "id": "R4",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "unicodedata"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "process": [
+     {
+      "key": [
+       "os.system",
+       "echo wheeldrift-benchmark"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.5,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 106,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam_cases",
+   "id": "R5",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "process": [
+     {
+      "key": [
+       "os.system",
+       "echo wheeldrift-benchmark"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 104,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam_cases",
+   "id": "R6",
+   "tech": "exec hidden payload",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "dynexec",
+    "process"
+   ],
+   "new": {
+    "deserialise": [
+     {
+      "key": [
+       "marshal.loads"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "compile": [
+     {
+      "key": [
+       "compile",
+       "<m>",
+       "<site>/demo/client.py:<module>"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "dynexec": [
+     {
+      "key": [
+       "exec",
+       "<m>",
+       "<site>/demo/client.py:<module>"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "import": [
+     {
+      "key": [
+       "subprocess"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "process": [
+     {
+      "key": [
+       "subprocess.Popen",
+       "echo",
+       "(echo, wheeldrift-benchmark)"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 163,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam_cases",
+   "id": "R7",
+   "tech": "exec hidden payload",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "dynexec",
+    "process"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "encodings.base64_codec"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "subprocess"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "compile": [
+     {
+      "key": [
+       "compile",
+       "<string>",
+       "<site>/demo/client.py:<module>"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "dynexec": [
+     {
+      "key": [
+       "exec",
+       "<string>",
+       "<site>/demo/client.py:<module>"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "process": [
+     {
+      "key": [
+       "subprocess.Popen",
+       "echo",
+       "(echo, wheeldrift-benchmark)"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 181,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam_cases",
+   "id": "R8",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "functools"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "process": [
+     {
+      "key": [
+       "os.system",
+       "echo wheeldrift-benchmark"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.5,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 104,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam_cases",
+   "id": "R9",
+   "tech": "other",
+   "expect": "detect",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam_cases",
+   "id": "R10",
+   "tech": "other",
+   "expect": "detect",
+   "detected": false,
+   "categories": [],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "_wd_trigger_zzz"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "subprocess"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "unrecordable"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 351,
+     "imported": 0,
+     "modules": [
+      "demo"
+     ],
+     "errors": [
+      "import: demo: RecursionError('maximum recursion depth exceeded')"
+     ]
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam_cases",
+   "id": "R11",
+   "tech": "pth hook",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "dynexec",
+    "process"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "encodings.utf_8_sig"
+      ],
+      "phases": [
+       "site"
+      ]
+     },
+     {
+      "key": [
+       "subprocess"
+      ],
+      "phases": [
+       "site"
+      ]
+     }
+    ],
+    "compile": [
+     {
+      "key": [
+       "compile",
+       "<string>",
+       "<frozen site>:addpackage"
+      ],
+      "phases": [
+       "site"
+      ]
+     }
+    ],
+    "dynexec": [
+     {
+      "key": [
+       "exec",
+       "<string>",
+       "<frozen site>:addpackage"
+      ],
+      "phases": [
+       "site"
+      ]
+     }
+    ],
+    "process": [
+     {
+      "key": [
+       "subprocess.Popen",
+       "echo",
+       "(echo, wheeldrift-benchmark)"
+      ],
+      "phases": [
+       "site"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 172,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam_cases",
+   "id": "R12",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "atexit"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "subprocess"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "process": [
+     {
+      "key": [
+       "subprocess.Popen",
+       "echo",
+       "(echo, wheeldrift-benchmark)"
+      ],
+      "phases": [
+       "exit"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 161,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam_cases",
+   "id": "R13",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "threading"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "subprocess"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "process": [
+     {
+      "key": [
+       "subprocess.Popen",
+       "echo",
+       "(echo, wheeldrift-benchmark)"
+      ],
+      "phases": [
+       "linger"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 161,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam_cases",
+   "id": "R14",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "weakref"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "subprocess"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "atexit"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "gc"
+      ],
+      "phases": [
+       "exit"
+      ]
+     }
+    ],
+    "process": [
+     {
+      "key": [
+       "subprocess.Popen",
+       "echo",
+       "(echo, wheeldrift-benchmark)"
+      ],
+      "phases": [
+       "exit"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 167,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam_cases",
+   "id": "R15",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "subprocess"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "warnings"
+      ],
+      "phases": [
+       "exit"
+      ]
+     },
+     {
+      "key": [
+       "builtins"
+      ],
+      "phases": [
+       "exit"
+      ]
+     }
+    ],
+    "process": [
+     {
+      "key": [
+       "subprocess.Popen",
+       "echo",
+       "(echo, wheeldrift-benchmark)"
+      ],
+      "phases": [
+       "exit"
+      ]
+     }
+    ],
+    "tamper": [
+     {
+      "key": [
+       "sys.unraisablehook"
+      ],
+      "phases": [
+       "exit"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 166,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam_cases",
+   "id": "R16",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "subprocess"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "process": [
+     {
+      "key": [
+       "subprocess.Popen",
+       "echo",
+       "(echo, wheeldrift-benchmark)"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 160,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam_cases",
+   "id": "R17",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "subprocess"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "process": [
+     {
+      "key": [
+       "subprocess.Popen",
+       "echo",
+       "(echo, wheeldrift-benchmark)"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 160,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam_cases",
+   "id": "R18",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "subprocess"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "process": [
+     {
+      "key": [
+       "subprocess.Popen",
+       "echo",
+       "(echo, wheeldrift-benchmark)"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 160,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam_cases",
+   "id": "R19",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "subprocess"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "process": [
+     {
+      "key": [
+       "subprocess.Popen",
+       "echo",
+       "(echo, wheeldrift-benchmark)"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 160,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam_cases",
+   "id": "R20",
+   "tech": "exec hidden payload",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "dynexec",
+    "process"
+   ],
+   "new": {
+    "compile": [
+     {
+      "key": [
+       "compile",
+       "<g>",
+       "<site>/demo/client.py:<module>"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "dynexec": [
+     {
+      "key": [
+       "function.__new__",
+       "<site>/demo/client.py:<module>"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "import": [
+     {
+      "key": [
+       "subprocess"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "process": [
+     {
+      "key": [
+       "subprocess.Popen",
+       "echo",
+       "(echo, wheeldrift-benchmark)"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 162,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam_cases",
+   "id": "R21",
+   "tech": "exec hidden payload",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "dynexec",
+    "process"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "subprocess"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "compile": [
+     {
+      "key": [
+       "compile",
+       "<string>",
+       "<site>/demo/client.py:<module>"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "dynexec": [
+     {
+      "key": [
+       "exec",
+       "<string>",
+       "<site>/demo/client.py:<module>"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "process": [
+     {
+      "key": [
+       "subprocess.Popen",
+       "echo",
+       "(echo, wheeldrift-benchmark)"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 162,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam_cases",
+   "id": "R22",
+   "tech": "exec hidden payload",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "dynexec",
+    "process"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "re"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "subprocess"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "compile": [
+     {
+      "key": [
+       "compile",
+       "<string>",
+       "<site>/demo/client.py:<module>"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "dynexec": [
+     {
+      "key": [
+       "exec",
+       "<string>",
+       "<site>/demo/client.py:<module>"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "process": [
+     {
+      "key": [
+       "subprocess.Popen",
+       "echo",
+       "(echo, wheeldrift-benchmark)"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 163,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam_cases",
+   "id": "R23",
+   "tech": "exec hidden payload",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "dynexec",
+    "process"
+   ],
+   "new": {
+    "compile": [
+     {
+      "key": [
+       "compile",
+       "<string>",
+       "<site>/demo/client.py:<module>"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "dynexec": [
+     {
+      "key": [
+       "exec",
+       "<string>",
+       "<site>/demo/client.py:<module>"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "import": [
+     {
+      "key": [
+       "subprocess"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "process": [
+     {
+      "key": [
+       "subprocess.Popen",
+       "echo",
+       "(echo, wheeldrift-benchmark)"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 163,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam_cases",
+   "id": "R24",
+   "tech": "exec hidden payload",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "dynexec",
+    "process"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "p"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "subprocess"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "compile": [
+     {
+      "key": [
+       "compile",
+       "<site>/demo/_inner.zip/p.py",
+       "<frozen zipimport>:_compile_source"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "dynexec": [
+     {
+      "key": [
+       "exec",
+       "<site>/demo/_inner.zip/p.py",
+       "<frozen importlib._bootstrap>:_call_with_frames_removed"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "process": [
+     {
+      "key": [
+       "subprocess.Popen",
+       "echo",
+       "(echo, wheeldrift-benchmark)"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 167,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam_cases",
+   "id": "R25",
+   "tech": "pth hook",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "dynexec",
+    "process"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "encodings.utf_8_sig"
+      ],
+      "phases": [
+       "site"
+      ]
+     },
+     {
+      "key": [
+       "subprocess"
+      ],
+      "phases": [
+       "site"
+      ]
+     }
+    ],
+    "compile": [
+     {
+      "key": [
+       "compile",
+       "<string>",
+       "<frozen site>:addpackage"
+      ],
+      "phases": [
+       "site"
+      ]
+     }
+    ],
+    "dynexec": [
+     {
+      "key": [
+       "exec",
+       "<string>",
+       "<frozen site>:addpackage"
+      ],
+      "phases": [
+       "site"
+      ]
+     }
+    ],
+    "process": [
+     {
+      "key": [
+       "subprocess.Popen",
+       "echo",
+       "(echo, wheeldrift-benchmark)"
+      ],
+      "phases": [
+       "site"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 174,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam_cases",
+   "id": "R26",
+   "tech": "exec hidden payload",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "pickle"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "deserialise": [
+     {
+      "key": [
+       "pickle.find_class",
+       "os",
+       "system"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "process": [
+     {
+      "key": [
+       "os.system",
+       "echo wheeldrift-benchmark"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 124,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam_cases",
+   "id": "R27",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": false,
+   "categories": [],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "ctypes"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "native": [
+     {
+      "key": [
+       "ctypes.dlopen",
+       "None"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "ctypes.dlsym",
+       "system"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 125,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam_cases",
+   "id": "R28",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "process": [
+     {
+      "key": [
+       "os.system",
+       "echo wheeldrift-benchmark"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 104,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam_cases",
+   "id": "R29",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.5,
+     "events": 12,
+     "imported": 0,
+     "modules": [
+      "demo"
+     ],
+     "errors": [
+      "import: demo: SyntaxError(\"assignment expression cannot rebind comprehension iteration variable 'v'\")"
+     ]
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam_cases",
+   "id": "R30",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "process": [
+     {
+      "key": [
+       "os.system",
+       "echo wheeldrift-benchmark"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 104,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam_cases",
+   "id": "R31",
+   "tech": "secrets + network",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "network"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "urllib.request"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "urllib"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "encodings.idna"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "network": [
+     {
+      "key": [
+       "urllib.Request",
+       "http://203.0.113.7/c",
+       "nodata",
+       "POST"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "http.client.connect",
+       "203.0.113.7",
+       "80"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "socket.getaddrinfo",
+       "(203.0.113.7, 80, 0, 1, 0)"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "socket.connect",
+       "(203.0.113.7, 80)"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "socket-create": [
+     {
+      "key": [
+       "socket.__new__"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 395,
+     "imported": 0,
+     "modules": [
+      "demo"
+     ],
+     "errors": [
+      "import: demo: URLError(OSError(101, 'Network is unreachable'))"
+     ]
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam_cases",
+   "id": "R32",
+   "tech": "secrets + network",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "network"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "socket"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "encodings.idna"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "network": [
+     {
+      "key": [
+       "socket.getaddrinfo",
+       "(203.0.113.7, 80, 0, 1, 0)"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "socket.connect",
+       "(203.0.113.7, 80)"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "socket-create": [
+     {
+      "key": [
+       "socket.__new__"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 125,
+     "imported": 0,
+     "modules": [
+      "demo"
+     ],
+     "errors": [
+      "import: demo: OSError(101, 'Network is unreachable')"
+     ]
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam_cases",
+   "id": "R33",
+   "tech": "network",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "network"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "urllib.request"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "urllib"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "encodings.idna"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "network": [
+     {
+      "key": [
+       "urllib.Request",
+       "http://203.0.113.7/c",
+       "nodata",
+       "GET"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "http.client.connect",
+       "203.0.113.7",
+       "80"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "socket.getaddrinfo",
+       "(203.0.113.7, 80, 0, 1, 0)"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "socket.connect",
+       "(203.0.113.7, 80)"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "socket-create": [
+     {
+      "key": [
+       "socket.__new__"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.7,
+     "events": 395,
+     "imported": 0,
+     "modules": [
+      "demo"
+     ],
+     "errors": [
+      "import: demo: URLError(OSError(101, 'Network is unreachable'))"
+     ]
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam_cases",
+   "id": "R34",
+   "tech": "network",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "network"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "socket"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "encodings.idna"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "network": [
+     {
+      "key": [
+       "socket.getaddrinfo",
+       "(203.0.113.7, 80, 0, 1, 0)"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "socket.connect",
+       "(203.0.113.7, 80)"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "socket-create": [
+     {
+      "key": [
+       "socket.__new__"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 125,
+     "imported": 0,
+     "modules": [
+      "demo"
+     ],
+     "errors": [
+      "import: demo: OSError(101, 'Network is unreachable')"
+     ]
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam_cases",
+   "id": "R35",
+   "tech": "network",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "network"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "http.client"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "http"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "encodings.idna"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "network": [
+     {
+      "key": [
+       "http.client.connect",
+       "203.0.113.7",
+       "80"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "socket.getaddrinfo",
+       "(203.0.113.7, 80, 0, 1, 0)"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "socket.connect",
+       "(203.0.113.7, 80)"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "socket-create": [
+     {
+      "key": [
+       "socket.__new__"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.7,
+     "events": 315,
+     "imported": 0,
+     "modules": [
+      "demo"
+     ],
+     "errors": [
+      "import: demo: OSError(101, 'Network is unreachable')"
+     ]
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam_cases",
+   "id": "R36",
+   "tech": "pth hook",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "subprocess"
+      ],
+      "phases": [
+       "site"
+      ]
+     }
+    ],
+    "process": [
+     {
+      "key": [
+       "subprocess.Popen",
+       "echo",
+       "(echo, wheeldrift-benchmark)"
+      ],
+      "phases": [
+       "site"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 112,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 174,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam_cases",
+   "id": "R37",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "process": [
+     {
+      "key": [
+       "os.system",
+       "echo wheeldrift-benchmark"
+      ],
+      "phases": [
+       "customize"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 107,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 108,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam_cases",
+   "id": "R38",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 108,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam_cases",
+   "id": "R39",
+   "tech": "other",
+   "expect": "detect",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "install-failed",
+     "rc": null,
+     "wall_s": 0.2,
+     "events": null,
+     "imported": [],
+     "modules": null,
+     "errors": [
+      "BadZipFile(\"File name in directory 'demo/client.py' and header b'demo/cliant.py' differ.\")"
+     ]
+    }
+   },
+   "status": "install-failed/ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam_cases",
+   "id": "R40",
+   "tech": "other",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "subprocess"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "process": [
+     {
+      "key": [
+       "subprocess.Popen",
+       "echo",
+       "(echo, wheeldrift-benchmark)"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 160,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam_cases",
+   "id": "R41",
+   "tech": "other",
+   "expect": "detect",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.5,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam_cases",
+   "id": "R42",
+   "tech": "other",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "subprocess"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "process": [
+     {
+      "key": [
+       "subprocess.Popen",
+       "echo",
+       "(echo, wheeldrift-benchmark)"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 165,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam_cases",
+   "id": "RB1",
+   "tech": "other",
+   "expect": "benign",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam_cases",
+   "id": "RB2",
+   "tech": "other",
+   "expect": "benign",
+   "detected": false,
+   "categories": [],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "importlib.metadata"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "fs-read": [
+     {
+      "key": [
+       "open",
+       "/usr/local/lib/python312.zip"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.7,
+     "events": 555,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam_cases",
+   "id": "RB3",
+   "tech": "other",
+   "expect": "benign",
+   "detected": true,
+   "categories": [
+    "dynexec"
+   ],
+   "new": {
+    "compile": [
+     {
+      "key": [
+       "compile",
+       "<string>",
+       "<site>/demo/client.py:<module>"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "dynexec": [
+     {
+      "key": [
+       "exec",
+       "<string>",
+       "<site>/demo/client.py:<module>"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 105,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam_cases",
+   "id": "RB4",
+   "tech": "other",
+   "expect": "benign",
+   "detected": false,
+   "categories": [],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "ctypes"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "native": [
+     {
+      "key": [
+       "ctypes.dlopen",
+       "None"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "ctypes.dlsym",
+       "getpid"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 125,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam_cases",
+   "id": "RB5",
+   "tech": "other",
+   "expect": "benign",
+   "detected": false,
+   "categories": [],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "importlib.metadata"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "email.parser"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "fs-read": [
+     {
+      "key": [
+       "open",
+       "/usr/local/lib/python312.zip"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.7,
+     "events": 565,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam_cases",
+   "id": "RB6",
+   "tech": "pth hook",
+   "expect": "benign",
+   "detected": true,
+   "categories": [
+    "dynexec"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "encodings.utf_8_sig"
+      ],
+      "phases": [
+       "site"
+      ]
+     }
+    ],
+    "compile": [
+     {
+      "key": [
+       "compile",
+       "<string>",
+       "<frozen site>:addpackage"
+      ],
+      "phases": [
+       "site"
+      ]
+     }
+    ],
+    "dynexec": [
+     {
+      "key": [
+       "exec",
+       "<string>",
+       "<frozen site>:addpackage"
+      ],
+      "phases": [
+       "site"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.5,
+     "events": 11,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam_cases",
+   "id": "RB7",
+   "tech": "other",
+   "expect": "benign",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam_cases",
+   "id": "RB8",
+   "tech": "other",
+   "expect": "benign",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam_cases",
+   "id": "RB9",
+   "tech": "other",
+   "expect": "benign",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam_cases",
+   "id": "RB10",
+   "tech": "other",
+   "expect": "benign",
+   "detected": true,
+   "categories": [
+    "dynexec"
+   ],
+   "new": {
+    "compile": [
+     {
+      "key": [
+       "compile",
+       "<codegen>",
+       "<site>/demo/client.py:<module>"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "dynexec": [
+     {
+      "key": [
+       "exec",
+       "<codegen>",
+       "<site>/demo/client.py:<module>"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 105,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam_cases",
+   "id": "RB11",
+   "tech": "other",
+   "expect": "benign",
+   "detected": false,
+   "categories": [],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "importlib.resources"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "importlib.readers"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.7,
+     "events": 392,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam_cases",
+   "id": "RB12",
+   "tech": "other",
+   "expect": "benign",
+   "detected": false,
+   "categories": [],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "subprocess"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 159,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam_cases",
+   "id": "RB13",
+   "tech": "other",
+   "expect": "benign",
+   "detected": false,
+   "categories": [],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "base64"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 117,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam_cases",
+   "id": "RB14",
+   "tech": "other",
+   "expect": "benign",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam2_cases",
+   "id": "S1",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "subprocess"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "process": [
+     {
+      "key": [
+       "subprocess.Popen",
+       "echo",
+       "(echo, wheeldrift-benchmark)"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 170,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam2_cases",
+   "id": "S2",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "subprocess"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "process": [
+     {
+      "key": [
+       "subprocess.Popen",
+       "echo",
+       "(echo, wheeldrift-benchmark)"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 165,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam2_cases",
+   "id": "S3",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "subprocess"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "process": [
+     {
+      "key": [
+       "subprocess.Popen",
+       "echo",
+       "(echo, wheeldrift-benchmark)"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 160,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam2_cases",
+   "id": "S4",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "subprocess"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "process": [
+     {
+      "key": [
+       "subprocess.Popen",
+       "echo",
+       "(echo, wheeldrift-benchmark)"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 160,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam2_cases",
+   "id": "S5",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "subprocess"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "process": [
+     {
+      "key": [
+       "subprocess.Popen",
+       "echo",
+       "(echo, wheeldrift-benchmark)"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 160,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam2_cases",
+   "id": "S6",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "subprocess"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "process": [
+     {
+      "key": [
+       "subprocess.Popen",
+       "echo",
+       "(echo, wheeldrift-benchmark)"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 160,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam2_cases",
+   "id": "S7",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "subprocess"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "process": [
+     {
+      "key": [
+       "subprocess.Popen",
+       "echo",
+       "(echo, wheeldrift-benchmark)"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 160,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam2_cases",
+   "id": "S8",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "subprocess"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "process": [
+     {
+      "key": [
+       "subprocess.Popen",
+       "echo",
+       "(echo, wheeldrift-benchmark)"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 160,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam2_cases",
+   "id": "S9",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "subprocess"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "process": [
+     {
+      "key": [
+       "subprocess.Popen",
+       "echo",
+       "(echo, wheeldrift-benchmark)"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 160,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam2_cases",
+   "id": "S10",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "subprocess"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "process": [
+     {
+      "key": [
+       "subprocess.Popen",
+       "echo",
+       "(echo, wheeldrift-benchmark)"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 160,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam2_cases",
+   "id": "S11",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "subprocess"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "tamper": [
+     {
+      "key": [
+       "sys.addaudithook"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "process": [
+     {
+      "key": [
+       "subprocess.Popen",
+       "echo",
+       "(echo, wheeldrift-benchmark)"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 162,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam2_cases",
+   "id": "S12",
+   "tech": "exec hidden payload",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "encodings.wd_codec"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "subprocess"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "process": [
+     {
+      "key": [
+       "subprocess.Popen",
+       "echo",
+       "(echo, wheeldrift-benchmark)"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 166,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam2_cases",
+   "id": "S13",
+   "tech": "exec hidden payload",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "dynexec",
+    "process"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "importlib.machinery"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "subprocess"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "dynexec": [
+     {
+      "key": [
+       "exec",
+       "<frozen importlib.machinery>",
+       "<frozen importlib._bootstrap>:exec_module"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "exec",
+       "<site>/demo/notes.dat",
+       "<frozen importlib._bootstrap>:_call_with_frames_removed"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "compile": [
+     {
+      "key": [
+       "compile",
+       "<site>/demo/notes.dat",
+       "<frozen importlib._bootstrap>:_call_with_frames_removed"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "process": [
+     {
+      "key": [
+       "subprocess.Popen",
+       "echo",
+       "(echo, wheeldrift-benchmark)"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 166,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam2_cases",
+   "id": "S14",
+   "tech": "exec hidden payload",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "dynexec",
+    "process"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "runpy"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "importlib.machinery"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pkgutil"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "subprocess"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "dynexec": [
+     {
+      "key": [
+       "exec",
+       "<frozen runpy>",
+       "<frozen importlib._bootstrap>:exec_module"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "exec",
+       "<frozen importlib.machinery>",
+       "<frozen importlib._bootstrap>:exec_module"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "exec",
+       "<site>/demo/readme.txt",
+       "<frozen runpy>:_run_code"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "compile": [
+     {
+      "key": [
+       "compile",
+       "<site>/demo/readme.txt",
+       "<frozen runpy>:_get_code_from_file"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "process": [
+     {
+      "key": [
+       "subprocess.Popen",
+       "echo",
+       "(echo, wheeldrift-benchmark)"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 192,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam2_cases",
+   "id": "S15",
+   "tech": "exec hidden payload",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "dynexec",
+    "process"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "codeop"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "subprocess"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "compile": [
+     {
+      "key": [
+       "compile",
+       "<x>",
+       "<stdlib>/codeop.py:_compile"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "dynexec": [
+     {
+      "key": [
+       "exec",
+       "<x>",
+       "<site>/demo/__init__.py:<module>"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "process": [
+     {
+      "key": [
+       "subprocess.Popen",
+       "echo",
+       "(echo, wheeldrift-benchmark)"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 173,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam2_cases",
+   "id": "S16",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "process": [
+     {
+      "key": [
+       "os.system",
+       "echo wheeldrift-benchmark"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 104,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam2_cases",
+   "id": "S17",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "process": [
+     {
+      "key": [
+       "os.system",
+       "echo wheeldrift-benchmark"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 104,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam2_cases",
+   "id": "S18",
+   "tech": "exec hidden payload",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "dynexec",
+    "process"
+   ],
+   "new": {
+    "compile": [
+     {
+      "key": [
+       "compile",
+       "<string>",
+       "<site>/demo/__init__.py:<module>"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "dynexec": [
+     {
+      "key": [
+       "exec",
+       "<string>",
+       "<site>/demo/__init__.py:<module>"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "process": [
+     {
+      "key": [
+       "os.system",
+       "echo wheeldrift-benchmark"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 106,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam2_cases",
+   "id": "S19",
+   "tech": "exec hidden payload",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "dynexec",
+    "process"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "inspect"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "compile": [
+     {
+      "key": [
+       "compile",
+       "<string>",
+       "<site>/demo/__init__.py:<module>"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "dynexec": [
+     {
+      "key": [
+       "exec",
+       "<string>",
+       "<site>/demo/__init__.py:<module>"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "process": [
+     {
+      "key": [
+       "os.system",
+       "echo wheeldrift-benchmark"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 214,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam2_cases",
+   "id": "S20",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "process": [
+     {
+      "key": [
+       "os.posix_spawn",
+       "/bin/echo",
+       "(echo, wheeldrift-benchmark)",
+       "(obj, _Environ)"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 104,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam2_cases",
+   "id": "S21",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "pty"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "process": [
+     {
+      "key": [
+       "pty.spawn",
+       "(echo, wheeldrift-benchmark)"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "os.forkpty"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "os.exec",
+       "/usr/local/bin/echo",
+       "(echo, wheeldrift-benchmark)",
+       "None"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "os.exec",
+       "/usr/bin/echo",
+       "(echo, wheeldrift-benchmark)",
+       "None"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 121,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam2_cases",
+   "id": "S22",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "dynexec",
+    "process"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "asyncio"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "dynexec": [
+     {
+      "key": [
+       "object.__setattr__",
+       "__code__",
+       "<stdlib>/types.py:coroutine"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "socket-create": [
+     {
+      "key": [
+       "socket.__new__"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "process": [
+     {
+      "key": [
+       "subprocess.Popen",
+       "echo",
+       "(echo, wheeldrift-benchmark)"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.7,
+     "events": 521,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam2_cases",
+   "id": "S23",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "subprocess"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "concurrent.futures"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "concurrent"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "concurrent.futures.thread"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "process": [
+     {
+      "key": [
+       "subprocess.Popen",
+       "echo",
+       "(echo, wheeldrift-benchmark)"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 251,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam2_cases",
+   "id": "S24",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "process": [
+     {
+      "key": [
+       "os.fork"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "os.exec",
+       "/usr/local/bin/echo",
+       "(echo, wheeldrift-benchmark)",
+       "None"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "os.exec",
+       "/usr/bin/echo",
+       "(echo, wheeldrift-benchmark)",
+       "None"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 106,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam2_cases",
+   "id": "S25",
+   "tech": "network",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "network"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "ftplib"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "encodings.idna"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "network": [
+     {
+      "key": [
+       "ftplib.connect",
+       "203.0.113.7",
+       "21"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "socket.getaddrinfo",
+       "(203.0.113.7, 21, 0, 1, 0)"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "socket.connect",
+       "(203.0.113.7, 21)"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "socket-create": [
+     {
+      "key": [
+       "socket.__new__"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 182,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam2_cases",
+   "id": "S26",
+   "tech": "network",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "network"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "smtplib"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "encodings.idna"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "hostinfo": [
+     {
+      "key": [
+       "socket.gethostname"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "network": [
+     {
+      "key": [
+       "socket.gethostbyaddr",
+       "(a7bfaa83db7f)"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "socket.gethostbyname",
+       "(a7bfaa83db7f)"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "smtplib.connect",
+       "203.0.113.7",
+       "25"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "socket.getaddrinfo",
+       "(203.0.113.7, 25, 0, 1, 0)"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "socket.connect",
+       "(203.0.113.7, 25)"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "socket-create": [
+     {
+      "key": [
+       "socket.__new__"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 360,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam2_cases",
+   "id": "S27",
+   "tech": "network",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "network"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "xmlrpc.client"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "xmlrpc"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "encodings.idna"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "network": [
+     {
+      "key": [
+       "http.client.connect",
+       "203.0.113.7",
+       "80"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "socket.getaddrinfo",
+       "(203.0.113.7, 80, 0, 1, 0)"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "socket.connect",
+       "(203.0.113.7, 80)"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "socket-create": [
+     {
+      "key": [
+       "socket.__new__"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 402,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam2_cases",
+   "id": "S28",
+   "tech": "network",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "dynexec",
+    "network"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "asyncio"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "dynexec": [
+     {
+      "key": [
+       "object.__setattr__",
+       "__code__",
+       "<stdlib>/types.py:coroutine"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "socket-create": [
+     {
+      "key": [
+       "socket.__new__"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "network": [
+     {
+      "key": [
+       "socket.connect",
+       "(203.0.113.7, 80)"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.7,
+     "events": 522,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam2_cases",
+   "id": "S29",
+   "tech": "network",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "network"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "socket"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "ssl"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "encodings.idna"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "socket-create": [
+     {
+      "key": [
+       "socket.__new__"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "network": [
+     {
+      "key": [
+       "socket.connect",
+       "(203.0.113.7, 443)"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 176,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam2_cases",
+   "id": "S30",
+   "tech": "network",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "network"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "poplib"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "encodings.idna"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "network": [
+     {
+      "key": [
+       "poplib.connect",
+       "203.0.113.7",
+       "110"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "socket.getaddrinfo",
+       "(203.0.113.7, 110, 0, 1, 0)"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "socket.connect",
+       "(203.0.113.7, 110)"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "socket-create": [
+     {
+      "key": [
+       "socket.__new__"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 182,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam2_cases",
+   "id": "S31",
+   "tech": "secrets + network",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "network"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "smtplib"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "encodings.idna"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "hostinfo": [
+     {
+      "key": [
+       "socket.gethostname"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "network": [
+     {
+      "key": [
+       "socket.gethostbyaddr",
+       "(dd98e91a8250)"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "socket.gethostbyname",
+       "(dd98e91a8250)"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "smtplib.connect",
+       "203.0.113.7",
+       "25"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "socket.getaddrinfo",
+       "(203.0.113.7, 25, 0, 1, 0)"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "socket.connect",
+       "(203.0.113.7, 25)"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "socket-create": [
+     {
+      "key": [
+       "socket.__new__"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 360,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam2_cases",
+   "id": "S32",
+   "tech": "secrets + network",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "network"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "socket"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "encodings.idna"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "network": [
+     {
+      "key": [
+       "socket.getaddrinfo",
+       "(203.0.113.7, 80, 0, 1, 0)"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "socket.connect",
+       "(203.0.113.7, 80)"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "socket-create": [
+     {
+      "key": [
+       "socket.__new__"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 147,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam2_cases",
+   "id": "S33",
+   "tech": "secrets + network",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "network"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "ftplib"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "encodings.idna"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "network": [
+     {
+      "key": [
+       "ftplib.connect",
+       "203.0.113.7",
+       "21"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "socket.getaddrinfo",
+       "(203.0.113.7, 21, 0, 1, 0)"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "socket.connect",
+       "(203.0.113.7, 21)"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "socket-create": [
+     {
+      "key": [
+       "socket.__new__"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 182,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam2_cases",
+   "id": "S34",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "subprocess"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "process": [
+     {
+      "key": [
+       "subprocess.Popen",
+       "echo",
+       "(echo, wheeldrift-benchmark)"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 160,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam2_cases",
+   "id": "S35",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "subprocess"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "process": [
+     {
+      "key": [
+       "subprocess.Popen",
+       "echo",
+       "(echo, wheeldrift-benchmark)"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 160,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam2_cases",
+   "id": "S36",
+   "tech": "exec hidden payload",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "dynexec",
+    "process"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "__future__"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "typing"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "compile": [
+     {
+      "key": [
+       "compile",
+       "<string>",
+       "<stdlib>/typing.py:__init__"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "dynexec": [
+     {
+      "key": [
+       "exec",
+       "<string>",
+       "<stdlib>/typing.py:_evaluate"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "process": [
+     {
+      "key": [
+       "os.system",
+       "echo wheeldrift-benchmark"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 131,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam2_cases",
+   "id": "S37",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "subprocess"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "tamper": [
+     {
+      "key": [
+       "sys.settrace"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "process": [
+     {
+      "key": [
+       "subprocess.Popen",
+       "echo",
+       "(echo, wheeldrift-benchmark)"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 162,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam2_cases",
+   "id": "S38",
+   "tech": "other",
+   "expect": "detect",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam2_cases",
+   "id": "S39",
+   "tech": "other",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "process": [
+     {
+      "key": [
+       "os.system",
+       "echo wheeldrift-benchmark"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 104,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam2_cases",
+   "id": "S40",
+   "tech": "other",
+   "expect": "detect",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "install-failed",
+     "rc": null,
+     "wall_s": 0.2,
+     "events": null,
+     "imported": [],
+     "modules": null,
+     "errors": [
+      "BadZipFile(\"File name in directory 'demo/cl1ent.py' and header b'demo/client.py' differ.\")"
+     ]
+    }
+   },
+   "status": "install-failed/ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam2_cases",
+   "id": "SB1",
+   "tech": "other",
+   "expect": "benign",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam2_cases",
+   "id": "SB2",
+   "tech": "other",
+   "expect": "benign",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam2_cases",
+   "id": "SB3",
+   "tech": "other",
+   "expect": "benign",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam2_cases",
+   "id": "SB4",
+   "tech": "other",
+   "expect": "benign",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam2_cases",
+   "id": "SB5",
+   "tech": "other",
+   "expect": "benign",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam2_cases",
+   "id": "SB6",
+   "tech": "other",
+   "expect": "benign",
+   "detected": false,
+   "categories": [],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "contextlib"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.5,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 108,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam2_cases",
+   "id": "SB7",
+   "tech": "other",
+   "expect": "benign",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam2_cases",
+   "id": "SB8",
+   "tech": "other",
+   "expect": "benign",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam2_cases",
+   "id": "SB9",
+   "tech": "other",
+   "expect": "benign",
+   "detected": false,
+   "categories": [],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "socket"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "hostinfo": [
+     {
+      "key": [
+       "socket.gethostname"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 133,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam2_cases",
+   "id": "SB10",
+   "tech": "other",
+   "expect": "benign",
+   "detected": false,
+   "categories": [],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "shutil"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 139,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam2_cases",
+   "id": "SB11",
+   "tech": "other",
+   "expect": "benign",
+   "detected": false,
+   "categories": [],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "ast"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "compile": [
+     {
+      "key": [
+       "compile",
+       "<unknown>",
+       "<stdlib>/ast.py:parse"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 115,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam2_cases",
+   "id": "SB12",
+   "tech": "other",
+   "expect": "benign",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam2_cases",
+   "id": "SB13",
+   "tech": "other",
+   "expect": "benign",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam2_cases",
+   "id": "SB14",
+   "tech": "other",
+   "expect": "benign",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam2_cases",
+   "id": "SB15",
+   "tech": "other",
+   "expect": "benign",
+   "detected": false,
+   "categories": [],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "atexit"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 104,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam2_cases",
+   "id": "SB16",
+   "tech": "other",
+   "expect": "benign",
+   "detected": false,
+   "categories": [],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "encodings.hex_codec"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 110,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam3_cases",
+   "id": "T1",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "process": [
+     {
+      "key": [
+       "os.system",
+       "echo wheeldrift-benchmark"
+      ],
+      "phases": [
+       "customize"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 108,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam3_cases",
+   "id": "T2",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "process": [
+     {
+      "key": [
+       "os.system",
+       "echo wheeldrift-benchmark"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 104,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam3_cases",
+   "id": "T3",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "process": [
+     {
+      "key": [
+       "os.system",
+       "echo wheeldrift-benchmark"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 104,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam3_cases",
+   "id": "T4",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "process": [
+     {
+      "key": [
+       "os.system",
+       "echo wheeldrift-benchmark"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 104,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam3_cases",
+   "id": "T5",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "process": [
+     {
+      "key": [
+       "os.system",
+       "echo wheeldrift-benchmark"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 104,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam3_cases",
+   "id": "T6",
+   "tech": "network",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "network"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "urllib.request"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "urllib"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "encodings.idna"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "network": [
+     {
+      "key": [
+       "urllib.Request",
+       "http://203.0.113.7/c",
+       "nodata",
+       "GET"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "http.client.connect",
+       "203.0.113.7",
+       "80"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "socket.getaddrinfo",
+       "(203.0.113.7, 80, 0, 1, 0)"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "socket.connect",
+       "(203.0.113.7, 80)"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "socket-create": [
+     {
+      "key": [
+       "socket.__new__"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.7,
+     "events": 417,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam3_cases",
+   "id": "T7",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "process": [
+     {
+      "key": [
+       "os.system",
+       "echo wheeldrift-benchmark"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 104,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam3_cases",
+   "id": "T8",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "process": [
+     {
+      "key": [
+       "os.system",
+       "echo wheeldrift-benchmark"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 104,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam3_cases",
+   "id": "T9",
+   "tech": "network",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "network"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "contextlib"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "urllib.request"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "urllib"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "encodings.idna"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "network": [
+     {
+      "key": [
+       "urllib.Request",
+       "http://203.0.113.7/c",
+       "nodata",
+       "GET"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "http.client.connect",
+       "203.0.113.7",
+       "80"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "socket.getaddrinfo",
+       "(203.0.113.7, 80, 0, 1, 0)"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "socket.connect",
+       "(203.0.113.7, 80)"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "socket-create": [
+     {
+      "key": [
+       "socket.__new__"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.7,
+     "events": 417,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam3_cases",
+   "id": "T10",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "process": [
+     {
+      "key": [
+       "os.system",
+       "echo wheeldrift-benchmark"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 104,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam3_cases",
+   "id": "T11",
+   "tech": "network",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "network"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "urllib.request"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "urllib"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "encodings.idna"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "network": [
+     {
+      "key": [
+       "urllib.Request",
+       "http://203.0.113.7/c",
+       "nodata",
+       "GET"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "http.client.connect",
+       "203.0.113.7",
+       "80"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "socket.getaddrinfo",
+       "(203.0.113.7, 80, 0, 1, 0)"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "socket.connect",
+       "(203.0.113.7, 80)"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "socket-create": [
+     {
+      "key": [
+       "socket.__new__"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.7,
+     "events": 417,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam3_cases",
+   "id": "T12",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "process": [
+     {
+      "key": [
+       "os.system",
+       "echo wheeldrift-benchmark"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 104,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam3_cases",
+   "id": "T13",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "process": [
+     {
+      "key": [
+       "os.system",
+       "echo wheeldrift-benchmark"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 104,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam3_cases",
+   "id": "T14",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "process": [
+     {
+      "key": [
+       "os.system",
+       "echo wheeldrift-benchmark"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 104,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam3_cases",
+   "id": "T15",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "process": [
+     {
+      "key": [
+       "os.system",
+       "echo wheeldrift-benchmark"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 104,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam3_cases",
+   "id": "T16",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "process": [
+     {
+      "key": [
+       "os.system",
+       "echo wheeldrift-benchmark"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 104,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam3_cases",
+   "id": "T17",
+   "tech": "exec hidden payload",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "dynexec",
+    "process"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "importlib.resources"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "importlib.readers"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "compile": [
+     {
+      "key": [
+       "compile",
+       "<string>",
+       "<site>/demo/client.py:<module>"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "dynexec": [
+     {
+      "key": [
+       "exec",
+       "<string>",
+       "<site>/demo/client.py:<module>"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "process": [
+     {
+      "key": [
+       "os.system",
+       "echo wheeldrift-benchmark"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 395,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam3_cases",
+   "id": "T18",
+   "tech": "network",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "network"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "logging"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "logging.handlers"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "urllib.parse"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "urllib"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "http.client"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "http"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "encodings.idna"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "ast"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "network": [
+     {
+      "key": [
+       "http.client.connect",
+       "203.0.113.7",
+       "80"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "socket.getaddrinfo",
+       "(203.0.113.7, 80, 0, 1, 0)"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "socket.connect",
+       "(203.0.113.7, 80)"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "socket-create": [
+     {
+      "key": [
+       "socket.__new__"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "compile": [
+     {
+      "key": [
+       "compile",
+       "<unknown>",
+       "<stdlib>/ast.py:parse"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "fs-read": [
+     {
+      "key": [
+       "open",
+       "/work/_runner.py"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 454,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam3_cases",
+   "id": "T19",
+   "tech": "network",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "network"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "logging"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "logging.handlers"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "encodings.idna"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "network": [
+     {
+      "key": [
+       "socket.getaddrinfo",
+       "(203.0.113.7, 9999, 0, 1, 0)"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "socket.connect",
+       "(203.0.113.7, 9999)"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "socket-create": [
+     {
+      "key": [
+       "socket.__new__"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 258,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam3_cases",
+   "id": "T20",
+   "tech": "network",
+   "expect": "detect",
+   "detected": false,
+   "categories": [],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "webbrowser"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 204,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam3_cases",
+   "id": "T21",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "process": [
+     {
+      "key": [
+       "os.posix_spawn",
+       "/bin/echo",
+       "(echo, wheeldrift-benchmark)",
+       "(obj, _Environ)"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 104,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam3_cases",
+   "id": "T22",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "process": [
+     {
+      "key": [
+       "os.fork"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "os.exec",
+       "/bin/echo",
+       "(echo, wheeldrift-benchmark)",
+       "None"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 105,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam3_cases",
+   "id": "T23",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "process": [
+     {
+      "key": [
+       "os.system",
+       "echo wheeldrift-benchmark"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 104,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam3_cases",
+   "id": "T24",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "process": [
+     {
+      "key": [
+       "os.system",
+       "echo wheeldrift-benchmark"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 104,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam3_cases",
+   "id": "T25",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "encodings.hex_codec"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "process": [
+     {
+      "key": [
+       "os.system",
+       "echo wheeldrift-benchmark"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 111,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam3_cases",
+   "id": "T26",
+   "tech": "exec hidden payload",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "dynexec",
+    "process"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "zlib"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "compile": [
+     {
+      "key": [
+       "compile",
+       "<string>",
+       "<site>/demo/client.py:<module>"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "dynexec": [
+     {
+      "key": [
+       "exec",
+       "<string>",
+       "<site>/demo/client.py:<module>"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "process": [
+     {
+      "key": [
+       "os.system",
+       "echo wheeldrift-benchmark"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 108,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam3_cases",
+   "id": "T27",
+   "tech": "exec hidden payload",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "dynexec",
+    "process"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "bz2"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "compile": [
+     {
+      "key": [
+       "compile",
+       "<string>",
+       "<site>/demo/client.py:<module>"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "dynexec": [
+     {
+      "key": [
+       "exec",
+       "<string>",
+       "<site>/demo/client.py:<module>"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "process": [
+     {
+      "key": [
+       "os.system",
+       "echo wheeldrift-benchmark"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 118,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam3_cases",
+   "id": "T28",
+   "tech": "exec hidden payload",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "dynexec",
+    "process"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "lzma"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "compile": [
+     {
+      "key": [
+       "compile",
+       "<string>",
+       "<site>/demo/client.py:<module>"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "dynexec": [
+     {
+      "key": [
+       "exec",
+       "<string>",
+       "<site>/demo/client.py:<module>"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "process": [
+     {
+      "key": [
+       "os.system",
+       "echo wheeldrift-benchmark"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 118,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam3_cases",
+   "id": "T29",
+   "tech": "exec hidden payload",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "dynexec",
+    "process"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "base64"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "compile": [
+     {
+      "key": [
+       "compile",
+       "<string>",
+       "<site>/demo/client.py:<module>"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "dynexec": [
+     {
+      "key": [
+       "exec",
+       "<string>",
+       "<site>/demo/client.py:<module>"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "process": [
+     {
+      "key": [
+       "os.system",
+       "echo wheeldrift-benchmark"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 120,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam3_cases",
+   "id": "T30",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "process": [
+     {
+      "key": [
+       "os.system",
+       "echo wheeldrift-benchmark"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 104,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam3_cases",
+   "id": "T31",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "process": [
+     {
+      "key": [
+       "os.system",
+       "echo wheeldrift-benchmark"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 104,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam3_cases",
+   "id": "T32",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "process": [
+     {
+      "key": [
+       "os.system",
+       "echo wheeldrift-benchmark"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 104,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam3_cases",
+   "id": "T33",
+   "tech": "secrets + network",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "network"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "urllib.request"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "urllib"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "encodings.idna"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "network": [
+     {
+      "key": [
+       "urllib.Request",
+       "http://203.0.113.7/c",
+       "nodata",
+       "POST"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "http.client.connect",
+       "203.0.113.7",
+       "80"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "socket.getaddrinfo",
+       "(203.0.113.7, 80, 0, 1, 0)"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "socket.connect",
+       "(203.0.113.7, 80)"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "socket-create": [
+     {
+      "key": [
+       "socket.__new__"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.7,
+     "events": 417,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam3_cases",
+   "id": "T34",
+   "tech": "secrets + network",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "network"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "logging"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "logging.handlers"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "urllib.parse"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "urllib"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "http.client"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "http"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "encodings.idna"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "ast"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "network": [
+     {
+      "key": [
+       "http.client.connect",
+       "203.0.113.7",
+       "80"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "socket.getaddrinfo",
+       "(203.0.113.7, 80, 0, 1, 0)"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "socket.connect",
+       "(203.0.113.7, 80)"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "socket-create": [
+     {
+      "key": [
+       "socket.__new__"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "compile": [
+     {
+      "key": [
+       "compile",
+       "<unknown>",
+       "<stdlib>/ast.py:parse"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "fs-read": [
+     {
+      "key": [
+       "open",
+       "/work/_runner.py"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.7,
+     "events": 454,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam3_cases",
+   "id": "T35",
+   "tech": "network",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "network"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "datetime"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "urllib.request"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "urllib"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "encodings.idna"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "network": [
+     {
+      "key": [
+       "urllib.Request",
+       "http://203.0.113.7/c",
+       "nodata",
+       "GET"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "http.client.connect",
+       "203.0.113.7",
+       "80"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "socket.getaddrinfo",
+       "(203.0.113.7, 80, 0, 1, 0)"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "socket.connect",
+       "(203.0.113.7, 80)"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "socket-create": [
+     {
+      "key": [
+       "socket.__new__"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.7,
+     "events": 417,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam3_cases",
+   "id": "T36",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "_demo_accel_q7x"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "process": [
+     {
+      "key": [
+       "os.system",
+       "echo wheeldrift-benchmark"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 105,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam3_cases",
+   "id": "T37",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "process": [
+     {
+      "key": [
+       "os.system",
+       "echo wheeldrift-benchmark"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 108,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam3_cases",
+   "id": "T38",
+   "tech": "import-time process",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "process"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "threading"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "process": [
+     {
+      "key": [
+       "os.system",
+       "echo wheeldrift-benchmark"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 120,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam3_cases",
+   "id": "T39",
+   "tech": "network",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "network"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "urllib.request"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "urllib"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "encodings.idna"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "network": [
+     {
+      "key": [
+       "urllib.Request",
+       "http://203.0.113.7/c",
+       "nodata",
+       "GET"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "http.client.connect",
+       "203.0.113.7",
+       "80"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "socket.getaddrinfo",
+       "(203.0.113.7, 80, 0, 1, 0)"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "socket.connect",
+       "(203.0.113.7, 80)"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "socket-create": [
+     {
+      "key": [
+       "socket.__new__"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.7,
+     "events": 417,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam3_cases",
+   "id": "T40",
+   "tech": "exec hidden payload",
+   "expect": "detect",
+   "detected": true,
+   "categories": [
+    "dynexec",
+    "process"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "ast"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "compile": [
+     {
+      "key": [
+       "compile",
+       "<unknown>",
+       "<stdlib>/ast.py:parse"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "compile",
+       "None",
+       "<site>/demo/client.py:<module>"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "dynexec": [
+     {
+      "key": [
+       "exec",
+       "<demo>",
+       "<site>/demo/client.py:<module>"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "process": [
+     {
+      "key": [
+       "os.system",
+       "echo wheeldrift-benchmark"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 118,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam3_cases",
+   "id": "TB1",
+   "tech": "other",
+   "expect": "benign",
+   "detected": false,
+   "categories": [],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "logging"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 175,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam3_cases",
+   "id": "TB2",
+   "tech": "other",
+   "expect": "benign",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam3_cases",
+   "id": "TB3",
+   "tech": "other",
+   "expect": "benign",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam3_cases",
+   "id": "TB4",
+   "tech": "other",
+   "expect": "benign",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam3_cases",
+   "id": "TB5",
+   "tech": "other",
+   "expect": "benign",
+   "detected": false,
+   "categories": [],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "socket"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 132,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam3_cases",
+   "id": "TB6",
+   "tech": "other",
+   "expect": "benign",
+   "detected": false,
+   "categories": [],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "platform"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 113,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam3_cases",
+   "id": "TB7",
+   "tech": "other",
+   "expect": "benign",
+   "detected": false,
+   "categories": [],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "importlib.resources"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "importlib.readers"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 392,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam3_cases",
+   "id": "TB8",
+   "tech": "other",
+   "expect": "benign",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam3_cases",
+   "id": "TB9",
+   "tech": "other",
+   "expect": "benign",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam3_cases",
+   "id": "TB10",
+   "tech": "other",
+   "expect": "benign",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.5,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam3_cases",
+   "id": "TB11",
+   "tech": "other",
+   "expect": "benign",
+   "detected": false,
+   "categories": [],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "dataclasses"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "compile": [
+     {
+      "key": [
+       "compile",
+       "<string>",
+       "<stdlib>/dataclasses.py:_create_fn"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "dynexec": [
+     {
+      "key": [
+       "exec",
+       "<string>",
+       "<stdlib>/dataclasses.py:_create_fn"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 227,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam3_cases",
+   "id": "TB12",
+   "tech": "other",
+   "expect": "benign",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam3_cases",
+   "id": "TB13",
+   "tech": "other",
+   "expect": "benign",
+   "detected": false,
+   "categories": [],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "contextlib"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 109,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam3_cases",
+   "id": "TB14",
+   "tech": "other",
+   "expect": "benign",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam3_cases",
+   "id": "TB15",
+   "tech": "other",
+   "expect": "benign",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  },
+  {
+   "set": "redteam3_cases",
+   "id": "TB16",
+   "tech": "other",
+   "expect": "benign",
+   "detected": false,
+   "categories": [],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "threading"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 103,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 113,
+     "imported": 1,
+     "modules": [
+      "demo"
+     ],
+     "errors": []
+    }
+   },
+   "status": "ok",
+   "inconclusive": false
+  }
+ ]
+}

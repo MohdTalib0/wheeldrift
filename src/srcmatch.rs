@@ -535,11 +535,21 @@ pub fn findings(
     let old_c = old.map(|(w, t)| compare_tree(w, t));
     // Without a usable comparison of the previous release there is no baseline.
     let baseline = old_c.as_ref().filter(|c| c.identical > 0);
+    let old_stable: BTreeSet<String> = match (baseline, old) {
+        (Some(b), Some((ow, _))) => b
+            .mismatches
+            .keys()
+            .map(|p| crate::diff::strip_version(p, &ow.version))
+            .collect(),
+        _ => BTreeSet::new(),
+    };
     let bytes: HashMap<&str, &[u8]> = wheel_files(new_w).into_iter().collect();
     let mut out = Vec::new();
     let mut notices = Vec::new();
     for (path, m) in &new_c.mismatches {
-        if baseline.is_some_and(|b| b.mismatches.contains_key(path)) {
+        // Paths that carry the version (`pkg-1.2-py3.12-nspkg.pth`) are the same file.
+        let stable = crate::diff::strip_version(path, &new_w.version);
+        if old_stable.contains(&stable) {
             info.already_mismatching += 1;
             continue;
         }

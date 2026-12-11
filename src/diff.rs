@@ -103,7 +103,7 @@ pub fn strip_lib_hash(path: &str) -> String {
 /// Key that is stable across versions (archive paths of `.data`/`.dist-info` dirs embed the version).
 /// Some files embed the package's own version in their name,
 /// e.g. `google_cloud_aiplatform-2.9.0-py3.12-nspkg.pth`.
-fn strip_version(path: &str, version: &str) -> String {
+pub(crate) fn strip_version(path: &str, version: &str) -> String {
     if version.is_empty() {
         path.to_string()
     } else {

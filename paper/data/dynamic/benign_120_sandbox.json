@@ -1,0 +1,7442 @@
+{
+ "sandbox": {
+  "uid": 65534,
+  "ifaces": [
+   "lo"
+  ],
+  "connect": "failed: [Errno 101] Network is unreachable",
+  "rootfs": "read-only"
+ },
+ "image": "python:3.12-slim",
+ "deps": true,
+ "rows": [
+  {
+   "package": "grpcio-reflection",
+   "version": "1.86.0",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.5,
+     "events": 7,
+     "imported": 1,
+     "modules": [
+      "grpc_reflection"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.5,
+     "events": 7,
+     "imported": 1,
+     "modules": [
+      "grpc_reflection"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "eth-typing",
+   "version": "6.0.0",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.7,
+     "events": 618,
+     "imported": 1,
+     "modules": [
+      "eth_typing"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.7,
+     "events": 612,
+     "imported": 1,
+     "modules": [
+      "eth_typing"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "mock",
+   "version": "5.2.0",
+   "detected": false,
+   "categories": [],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "asyncio._set_event_loop_policy"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.7,
+     "events": 589,
+     "imported": 1,
+     "modules": [
+      "mock"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.7,
+     "events": 590,
+     "imported": 1,
+     "modules": [
+      "mock"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "outcome",
+   "version": "1.3.0",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 370,
+     "imported": 1,
+     "modules": [
+      "outcome"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 370,
+     "imported": 1,
+     "modules": [
+      "outcome"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "alabaster",
+   "version": "1.0.0",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.5,
+     "events": 7,
+     "imported": 1,
+     "modules": [
+      "alabaster"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.5,
+     "events": 7,
+     "imported": 1,
+     "modules": [
+      "alabaster"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "pathlib-abc",
+   "version": "0.5.2",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 113,
+     "imported": 1,
+     "modules": [
+      "pathlib_abc"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 113,
+     "imported": 1,
+     "modules": [
+      "pathlib_abc"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "types-psycopg2",
+   "version": "2.9.21.20261206",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "no-modules",
+     "rc": null,
+     "wall_s": 0.2,
+     "events": null,
+     "imported": [],
+     "modules": null,
+     "errors": []
+    },
+    "new": {
+     "status": "no-modules",
+     "rc": null,
+     "wall_s": 0.2,
+     "events": null,
+     "imported": [],
+     "modules": null,
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "logfire-api",
+   "version": "6.2.0",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.7,
+     "events": 588,
+     "imported": 1,
+     "modules": [
+      "logfire_api"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.7,
+     "events": 588,
+     "imported": 1,
+     "modules": [
+      "logfire_api"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "geoip2",
+   "version": "5.4.0",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.7,
+     "events": 538,
+     "imported": 1,
+     "modules": [
+      "geoip2"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.7,
+     "events": 538,
+     "imported": 1,
+     "modules": [
+      "geoip2"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "ghapi",
+   "version": "2.1.6",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.5,
+     "events": 7,
+     "imported": 1,
+     "modules": [
+      "ghapi"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.5,
+     "events": 7,
+     "imported": 1,
+     "modules": [
+      "ghapi"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "altair",
+   "version": "6.4.0",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 1.1,
+     "events": 3899,
+     "imported": 1,
+     "modules": [
+      "altair"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 1.1,
+     "events": 3897,
+     "imported": 1,
+     "modules": [
+      "altair"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "databricks-sql-connector",
+   "version": "4.10.0",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 116,
+     "imported": 1,
+     "modules": [
+      "databricks"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 116,
+     "imported": 1,
+     "modules": [
+      "databricks"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "opensearch-protobufs",
+   "version": "1.7.0",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.5,
+     "events": 7,
+     "imported": 1,
+     "modules": [
+      "opensearch"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.5,
+     "events": 7,
+     "imported": 1,
+     "modules": [
+      "opensearch"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "rfc3986-validator",
+   "version": "0.1.1",
+   "detected": false,
+   "categories": [],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "re"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "no-modules",
+     "rc": null,
+     "wall_s": 0.2,
+     "events": null,
+     "imported": [],
+     "modules": null,
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 76,
+     "imported": 1,
+     "modules": [
+      "rfc3986_validator"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "azure-cosmos",
+   "version": "4.17.1",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.5,
+     "events": 3,
+     "imported": 1,
+     "modules": [
+      "azure"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.5,
+     "events": 3,
+     "imported": 1,
+     "modules": [
+      "azure"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "microsoft-kiota-authentication-azure",
+   "version": "1.19.1",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.7,
+     "events": 543,
+     "imported": 1,
+     "modules": [
+      "kiota_authentication_azure"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.7,
+     "events": 543,
+     "imported": 1,
+     "modules": [
+      "kiota_authentication_azure"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "ezdxf",
+   "version": "1.4.5",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 1.2,
+     "events": 2848,
+     "imported": 1,
+     "modules": [
+      "ezdxf"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 1.3,
+     "events": 2848,
+     "imported": 1,
+     "modules": [
+      "ezdxf"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "graphviz",
+   "version": "0.21",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.7,
+     "events": 478,
+     "imported": 1,
+     "modules": [
+      "graphviz"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 478,
+     "imported": 1,
+     "modules": [
+      "graphviz"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "nest-asyncio2",
+   "version": "1.7.4",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.7,
+     "events": 479,
+     "imported": 1,
+     "modules": [
+      "nest_asyncio2"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.7,
+     "events": 479,
+     "imported": 1,
+     "modules": [
+      "nest_asyncio2"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "types-urllib3",
+   "version": "1.26.25.14",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "no-modules",
+     "rc": null,
+     "wall_s": 0.2,
+     "events": null,
+     "imported": [],
+     "modules": null,
+     "errors": []
+    },
+    "new": {
+     "status": "no-modules",
+     "rc": null,
+     "wall_s": 0.2,
+     "events": null,
+     "imported": [],
+     "modules": null,
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "agent-detector",
+   "version": "2.0.0",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 223,
+     "imported": 1,
+     "modules": [
+      "agent_detector"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 223,
+     "imported": 1,
+     "modules": [
+      "agent_detector"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "pydantic-ai-slim",
+   "version": "2.80.0",
+   "detected": false,
+   "categories": [],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "pydantic_ai._media_types"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic_ai._text_tag_scanner"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 1.7,
+     "events": 11031,
+     "imported": 1,
+     "modules": [
+      "pydantic_ai"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 1.6,
+     "events": 11124,
+     "imported": 1,
+     "modules": [
+      "pydantic_ai"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "netaddr",
+   "version": "1.3.0",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 438,
+     "imported": 1,
+     "modules": [
+      "netaddr"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 438,
+     "imported": 1,
+     "modules": [
+      "netaddr"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "auth0-python",
+   "version": "6.11.0",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.9,
+     "events": 1583,
+     "imported": 1,
+     "modules": [
+      "auth0"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.9,
+     "events": 1583,
+     "imported": 1,
+     "modules": [
+      "auth0"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "databricks-labs-blueprint",
+   "version": "0.13.0",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 116,
+     "imported": 1,
+     "modules": [
+      "databricks"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 116,
+     "imported": 1,
+     "modules": [
+      "databricks"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "resend",
+   "version": "2.57.0",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.8,
+     "events": 2451,
+     "imported": 1,
+     "modules": [
+      "resend"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.8,
+     "events": 2455,
+     "imported": 1,
+     "modules": [
+      "resend"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "overrides",
+   "version": "7.7.0",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 219,
+     "imported": 1,
+     "modules": [
+      "overrides"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 219,
+     "imported": 1,
+     "modules": [
+      "overrides"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "asyncer",
+   "version": "0.0.20",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.7,
+     "events": 811,
+     "imported": 1,
+     "modules": [
+      "asyncer"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.7,
+     "events": 811,
+     "imported": 1,
+     "modules": [
+      "asyncer"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "keras",
+   "version": "3.16.0",
+   "detected": false,
+   "categories": [],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "keras.src.utils.file_utils"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "hashlib"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "tarfile"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "urllib"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "urllib.error"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "urllib.parse"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "zipfile"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "urllib.request"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "keras.src.utils.io_utils"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "absl"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "absl.logging"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "getpass"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "logging"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "timeit"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "absl.flags"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "absl.flags._argument_parser"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "csv"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "xml.dom"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "xml"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "xml.dom.minidom"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "absl.flags._helpers"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "absl.flags._defines"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "absl.flags._exceptions"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "absl.flags._flag"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "absl.flags._flagvalues"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "importlib.abc"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "absl.flags._validators_classes"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "absl.flags._validators"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "absl.logging.converter"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "keras.src.utils.progbar"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "keras.src.utils.grain_utils"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "scipy"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "keras.src.utils.image_dataset_utils"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "keras.src.utils.image_utils"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "PIL"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "keras.src.utils.model_visualization"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydot"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydot_ng"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydotplus"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "keras.src.utils.numerical_utils"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "keras.src.utils.tf_utils"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "keras.src.utils.python_utils"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "keras.src.utils.rng_utils"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "keras.src.utils.sequence_utils"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "keras.src.utils.text_dataset_utils"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "keras.src.utils.timeseries_dataset_utils"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.9,
+     "events": 1253,
+     "imported": 0,
+     "modules": [
+      "keras"
+     ],
+     "errors": [
+      "import: keras: ModuleNotFoundError(\"No module named 'tensorflow'\")"
+     ]
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 1.0,
+     "events": 1709,
+     "imported": 0,
+     "modules": [
+      "keras"
+     ],
+     "errors": [
+      "import: keras: ModuleNotFoundError(\"No module named 'tensorflow'\")"
+     ]
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "logfire",
+   "version": "6.2.0",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "no-modules",
+     "rc": null,
+     "wall_s": 0.2,
+     "events": null,
+     "imported": [],
+     "modules": null,
+     "errors": []
+    },
+    "new": {
+     "status": "no-modules",
+     "rc": null,
+     "wall_s": 0.2,
+     "events": null,
+     "imported": [],
+     "modules": null,
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "langcodes",
+   "version": "3.5.1",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 112,
+     "imported": 1,
+     "modules": [
+      "langcodes"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 112,
+     "imported": 1,
+     "modules": [
+      "langcodes"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "python-gnupg",
+   "version": "0.5.7",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 324,
+     "imported": 1,
+     "modules": [
+      "gnupg"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 324,
+     "imported": 1,
+     "modules": [
+      "gnupg"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "optuna",
+   "version": "5.1.0",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 1.0,
+     "events": 2152,
+     "imported": 1,
+     "modules": [
+      "optuna"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 1.0,
+     "events": 2152,
+     "imported": 1,
+     "modules": [
+      "optuna"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "mergedeep",
+   "version": "1.3.4",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 114,
+     "imported": 1,
+     "modules": [
+      "mergedeep"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 114,
+     "imported": 1,
+     "modules": [
+      "mergedeep"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "opt-einsum",
+   "version": "3.4.0",
+   "detected": false,
+   "categories": [],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "opt_einsum.typing"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.9,
+     "events": 901,
+     "imported": 1,
+     "modules": [
+      "opt_einsum"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 235,
+     "imported": 1,
+     "modules": [
+      "opt_einsum"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "azure-common",
+   "version": "1.1.28",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.5,
+     "events": 3,
+     "imported": 1,
+     "modules": [
+      "azure"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.5,
+     "events": 3,
+     "imported": 1,
+     "modules": [
+      "azure"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "apache-airflow-providers-common-sql",
+   "version": "3.2.0",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "deps-failed",
+     "rc": null,
+     "wall_s": null,
+     "events": null,
+     "imported": 0,
+     "modules": null,
+     "errors": [
+      "ERROR: Could not install packages due to an OSError: [Errno 28] No space left on device"
+     ]
+    },
+    "new": {
+     "status": "deps-failed",
+     "rc": null,
+     "wall_s": null,
+     "events": null,
+     "imported": 0,
+     "modules": null,
+     "errors": [
+      "ERROR: Could not install packages due to an OSError: [Errno 28] No space left on device"
+     ]
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "langchain-aws",
+   "version": "1.10.2",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 2.1,
+     "events": 11992,
+     "imported": 1,
+     "modules": [
+      "langchain_aws"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 1.8,
+     "events": 11992,
+     "imported": 1,
+     "modules": [
+      "langchain_aws"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "simple-salesforce",
+   "version": "1.12.11",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.9,
+     "events": 2238,
+     "imported": 1,
+     "modules": [
+      "simple_salesforce"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.9,
+     "events": 2238,
+     "imported": 1,
+     "modules": [
+      "simple_salesforce"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "notebook",
+   "version": "7.6.6",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "deps-failed",
+     "rc": null,
+     "wall_s": null,
+     "events": null,
+     "imported": 0,
+     "modules": null,
+     "errors": [
+      "ERROR: Could not install packages due to an OSError: [Errno 28] No space left on device"
+     ]
+    },
+    "new": {
+     "status": "deps-failed",
+     "rc": null,
+     "wall_s": null,
+     "events": null,
+     "imported": 0,
+     "modules": null,
+     "errors": [
+      "ERROR: Could not install packages due to an OSError: [Errno 28] No space left on device"
+     ]
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "djangorestframework",
+   "version": "3.18.3",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 7,
+     "imported": 1,
+     "modules": [
+      "rest_framework"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 7,
+     "imported": 1,
+     "modules": [
+      "rest_framework"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "azure-data-tables",
+   "version": "12.7.0",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.5,
+     "events": 3,
+     "imported": 1,
+     "modules": [
+      "azure"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.5,
+     "events": 3,
+     "imported": 1,
+     "modules": [
+      "azure"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "num2words",
+   "version": "0.5.14",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "deps-failed",
+     "rc": null,
+     "wall_s": null,
+     "events": null,
+     "imported": 0,
+     "modules": null,
+     "errors": [
+      "ERROR: No matching distribution found for docopt>=0.6.2"
+     ]
+    },
+    "new": {
+     "status": "deps-failed",
+     "rc": null,
+     "wall_s": null,
+     "events": null,
+     "imported": 0,
+     "modules": null,
+     "errors": [
+      "ERROR: No matching distribution found for docopt>=0.6.2"
+     ]
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "openapi-schema-validator",
+   "version": "0.9.0",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.9,
+     "events": 3382,
+     "imported": 1,
+     "modules": [
+      "openapi_schema_validator"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 1.0,
+     "events": 3382,
+     "imported": 1,
+     "modules": [
+      "openapi_schema_validator"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "mlflow-tracing",
+   "version": "3.18.1",
+   "detected": false,
+   "categories": [],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "mlflow.utils.skill_uris"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "fs-write": [
+     {
+      "key": [
+       "os.putenv",
+       "_MLFLOW_TELEMETRY_SESSION_ID",
+       "6487aa775db44b91bd990b6297bfcf72"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 1.3,
+     "events": 6221,
+     "imported": 1,
+     "modules": [
+      "mlflow"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 1.4,
+     "events": 6242,
+     "imported": 1,
+     "modules": [
+      "mlflow"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "deepagents",
+   "version": "0.7.46",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 2.1,
+     "events": 14698,
+     "imported": 1,
+     "modules": [
+      "deepagents"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 2.1,
+     "events": 14698,
+     "imported": 1,
+     "modules": [
+      "deepagents"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "cssselect",
+   "version": "1.6.0",
+   "detected": false,
+   "categories": [],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "string"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.5,
+     "events": 123,
+     "imported": 1,
+     "modules": [
+      "cssselect"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 129,
+     "imported": 1,
+     "modules": [
+      "cssselect"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "entrypoints",
+   "version": "0.4.2",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 212,
+     "imported": 1,
+     "modules": [
+      "entrypoints"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 212,
+     "imported": 1,
+     "modules": [
+      "entrypoints"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "graphql-relay",
+   "version": "3.2.0",
+   "detected": false,
+   "categories": [],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "graphql.pyutils.group_by"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "inspect"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "graphql.pyutils.is_iterable"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "graphql.pyutils.merge_kwargs"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "graphql.language.character_classes"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "graphql.language.schema_coordinate_lexer"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "graphql.language.print_string"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "graphql.language.reducer"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "graphql.type.assert_name"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numbers"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "graphql.utilities.ast_to_dict"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "graphql.utilities.sort_value_node"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "graphql.utilities.resolve_schema_coordinate"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "graphql.execution.collect_fields"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "graphql.execution.map_async_iterator"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "graphql.execution.subscribe"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "graphql.validation.rules.max_introspection_depth_rule"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "graphql.validation.rules.unique_argument_definition_names"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.7,
+     "events": 1299,
+     "imported": 1,
+     "modules": [
+      "graphql_relay"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.7,
+     "events": 1461,
+     "imported": 1,
+     "modules": [
+      "graphql_relay"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "google-cloud-bigquery-storage",
+   "version": "2.44.0",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.5,
+     "events": 3,
+     "imported": 1,
+     "modules": [
+      "google"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.5,
+     "events": 3,
+     "imported": 1,
+     "modules": [
+      "google"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "bottle",
+   "version": "0.13.5",
+   "detected": false,
+   "categories": [],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "encodings.ascii"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "encodings.latin_1"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.7,
+     "events": 529,
+     "imported": 1,
+     "modules": [
+      "bottle"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.7,
+     "events": 539,
+     "imported": 1,
+     "modules": [
+      "bottle"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "agate",
+   "version": "1.14.2",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.7,
+     "events": 1416,
+     "imported": 2,
+     "modules": [
+      "agate",
+      "docs"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.8,
+     "events": 1415,
+     "imported": 1,
+     "modules": [
+      "agate"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "webauthn",
+   "version": "3.0.1",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.8,
+     "events": 1423,
+     "imported": 1,
+     "modules": [
+      "webauthn"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.8,
+     "events": 1423,
+     "imported": 1,
+     "modules": [
+      "webauthn"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "publication",
+   "version": "0.0.3",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.5,
+     "events": 8,
+     "imported": 1,
+     "modules": [
+      "publication"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.5,
+     "events": 8,
+     "imported": 1,
+     "modules": [
+      "publication"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "unidiff",
+   "version": "1.0.1",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 119,
+     "imported": 1,
+     "modules": [
+      "unidiff"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 119,
+     "imported": 1,
+     "modules": [
+      "unidiff"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "apscheduler",
+   "version": "3.11.3",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.7,
+     "events": 538,
+     "imported": 1,
+     "modules": [
+      "apscheduler"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 538,
+     "imported": 1,
+     "modules": [
+      "apscheduler"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "cloudpathlib",
+   "version": "0.26.0",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.7,
+     "events": 741,
+     "imported": 1,
+     "modules": [
+      "cloudpathlib"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.7,
+     "events": 741,
+     "imported": 1,
+     "modules": [
+      "cloudpathlib"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "ua-parser",
+   "version": "1.0.2",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 388,
+     "imported": 1,
+     "modules": [
+      "ua_parser"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 394,
+     "imported": 1,
+     "modules": [
+      "ua_parser"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "cuda-toolkit",
+   "version": "13.5.1",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "no-modules",
+     "rc": null,
+     "wall_s": 0.2,
+     "events": null,
+     "imported": [],
+     "modules": null,
+     "errors": []
+    },
+    "new": {
+     "status": "no-modules",
+     "rc": null,
+     "wall_s": 0.2,
+     "events": null,
+     "imported": [],
+     "modules": null,
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "python3-saml",
+   "version": "1.16.0",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "deps-failed",
+     "rc": null,
+     "wall_s": null,
+     "events": null,
+     "imported": 0,
+     "modules": null,
+     "errors": [
+      "ERROR: python3_saml-1.15.0-py2-none-any.whl is not a supported wheel on this platform."
+     ]
+    },
+    "new": {
+     "status": "deps-failed",
+     "rc": null,
+     "wall_s": null,
+     "events": null,
+     "imported": 0,
+     "modules": null,
+     "errors": [
+      "ERROR: python3_saml-1.16.0-py2-none-any.whl is not a supported wheel on this platform."
+     ]
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "cattrs",
+   "version": "26.2.1",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.7,
+     "events": 587,
+     "imported": 2,
+     "modules": [
+      "cattr",
+      "cattrs"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.7,
+     "events": 587,
+     "imported": 2,
+     "modules": [
+      "cattr",
+      "cattrs"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "office365-rest-python-client",
+   "version": "3.3.1",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 7,
+     "imported": 1,
+     "modules": [
+      "office365"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 7,
+     "imported": 1,
+     "modules": [
+      "office365"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "pyrsistent",
+   "version": "0.20.0",
+   "detected": false,
+   "categories": [],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "typing"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 264,
+     "imported": 2,
+     "modules": [
+      "_pyrsistent_version",
+      "pyrsistent"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 272,
+     "imported": 2,
+     "modules": [
+      "_pyrsistent_version",
+      "pyrsistent"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "eth-hash",
+   "version": "0.8.0",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.7,
+     "events": 548,
+     "imported": 1,
+     "modules": [
+      "eth_hash"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.7,
+     "events": 548,
+     "imported": 1,
+     "modules": [
+      "eth_hash"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "openinference-semantic-conventions",
+   "version": "0.1.48",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.5,
+     "events": 3,
+     "imported": 1,
+     "modules": [
+      "openinference"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 3,
+     "imported": 1,
+     "modules": [
+      "openinference"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "pytest-socket",
+   "version": "0.8.1",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.9,
+     "events": 1622,
+     "imported": 1,
+     "modules": [
+      "pytest_socket"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.9,
+     "events": 1622,
+     "imported": 1,
+     "modules": [
+      "pytest_socket"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "pytest-sugar",
+   "version": "1.1.1",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.9,
+     "events": 1652,
+     "imported": 1,
+     "modules": [
+      "pytest_sugar"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.9,
+     "events": 1652,
+     "imported": 1,
+     "modules": [
+      "pytest_sugar"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "gspread",
+   "version": "6.2.1",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 1.0,
+     "events": 2454,
+     "imported": 1,
+     "modules": [
+      "gspread"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.9,
+     "events": 2454,
+     "imported": 1,
+     "modules": [
+      "gspread"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "vcrpy",
+   "version": "9.4.2",
+   "detected": false,
+   "categories": [],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "queue"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.8,
+     "events": 1220,
+     "imported": 1,
+     "modules": [
+      "vcr"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.8,
+     "events": 1227,
+     "imported": 1,
+     "modules": [
+      "vcr"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "poetry",
+   "version": "2.5.3",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.5,
+     "events": 3,
+     "imported": 1,
+     "modules": [
+      "poetry"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.5,
+     "events": 3,
+     "imported": 1,
+     "modules": [
+      "poetry"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "soundfile",
+   "version": "0.14.0",
+   "detected": false,
+   "categories": [],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "threading"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "collections.abc"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "typing"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy.version"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy._expired_attrs_2_0"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy._globals"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy._utils"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy._utils._conversions"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy._distributor_init"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy._distributor_init_local"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy.__config__"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy._core._multiarray_umath"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy._core"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy._core.multiarray"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "datetime"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy.exceptions"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy._core._exceptions"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy._core.printoptions"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "contextvars"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy.dtypes"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy._core.overrides"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "inspect"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy._utils._inspect"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy._core.umath"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy._core.numerictypes"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numbers"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy._core._string_helpers"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy._core._type_aliases"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy._core.einsumfunc"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy._core.numeric"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy._core.shape_base"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy._core.fromnumeric"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy._core._methods"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pickle"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy._core._ufunc_config"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy._core._asarray"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy._core.arrayprint"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy._core.function_base"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy._core.getlimits"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy._core.memmap"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy._core.records"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy._core._add_newdocs"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "textwrap"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy._core._add_newdocs_scalars"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy._core._dtype"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy._core._dtype_ctypes"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy._core._internal"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy._pytesttester"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy.lib"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy.lib._arraypad_impl"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy.lib._index_tricks_impl"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy.matrixlib"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy.matrixlib.defmatrix"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy.linalg"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy.linalg._linalg"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy._typing"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy._typing._array_like"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy._typing._nbit_base"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy._typing._nested_sequence"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy._typing._shape"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy._typing._char_codes"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy._typing._dtype_like"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy._typing._nbit"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy._typing._scalars"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy._typing._ufunc"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy.lib._twodim_base_impl"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy.lib._stride_tricks_impl"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy.lib._array_utils_impl"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy.lib.array_utils"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy.linalg._umath_linalg"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy.lib._function_base_impl"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy.lib._histograms_impl"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy.lib._arraysetops_impl"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy.lib._arrayterator_impl"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy.lib._nanfunctions_impl"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy.lib._npyio_impl"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy.lib.format"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy.lib._format_impl"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy.lib._utils_impl"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy.lib._datasource"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy.lib._iotools"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy.lib._polynomial_impl"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy.lib._type_check_impl"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy.lib._ufunclike_impl"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy.lib._shape_base_impl"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy.lib._version"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy.lib.introspect"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy.lib.mixins"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy.lib.npyio"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy.lib.scimath"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy.lib._scimath_impl"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy.lib.stride_tricks"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "numpy._array_api_info"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "typing_extensions"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "_socket"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "fs-write": [
+     {
+      "key": [
+       "os.putenv",
+       "OPENBLAS_MAIN_FREE",
+       "1"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "os.unsetenv",
+       "OPENBLAS_MAIN_FREE"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "compile": [
+     {
+      "key": [
+       "compile",
+       "<string>",
+       "<stdlib>/collections/__init__.py:namedtuple"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "dynexec": [
+     {
+      "key": [
+       "exec",
+       "<string>",
+       "<stdlib>/collections/__init__.py:namedtuple"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 242,
+     "imported": 1,
+     "modules": [
+      "_soundfile",
+      "soundfile"
+     ],
+     "errors": [
+      "import: soundfile: OSError(\"cannot load library 'libsndfile.so': libsndfile.so: cannot open shared object file: No such file or directory\")"
+     ]
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.8,
+     "events": 882,
+     "imported": 1,
+     "modules": [
+      "_soundfile",
+      "soundfile"
+     ],
+     "errors": [
+      "import: soundfile: OSError(\"cannot load library 'libsndfile.so': libsndfile.so: cannot open shared object file: No such file or directory\")"
+     ]
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "kfp",
+   "version": "2.18.3",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "deps-failed",
+     "rc": null,
+     "wall_s": null,
+     "events": null,
+     "imported": 0,
+     "modules": null,
+     "errors": [
+      "ERROR: No matching distribution found for kfp-server-api<3,>=2.18.2"
+     ]
+    },
+    "new": {
+     "status": "deps-failed",
+     "rc": null,
+     "wall_s": null,
+     "events": null,
+     "imported": 0,
+     "modules": null,
+     "errors": [
+      "ERROR: No matching distribution found for kfp-server-api<3,>=2.18.3"
+     ]
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "tldextract",
+   "version": "5.4.0",
+   "detected": false,
+   "categories": [],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "pathlib"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.8,
+     "events": 1379,
+     "imported": 1,
+     "modules": [
+      "tldextract"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.8,
+     "events": 1379,
+     "imported": 1,
+     "modules": [
+      "tldextract"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "justext",
+   "version": "5.0.0",
+   "detected": false,
+   "categories": [],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "email.parser"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.7,
+     "events": 719,
+     "imported": 1,
+     "modules": [
+      "justext"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.7,
+     "events": 650,
+     "imported": 1,
+     "modules": [
+      "justext"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "mongomock",
+   "version": "4.3.0",
+   "detected": false,
+   "categories": [
+    "dynexec"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "importlib.metadata"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "email.parser"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "mongomock.collection"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "copy"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "json"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "execjs"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pymongo.operations"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "mongomock.read_preferences"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "sentinels"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "sentinels.__version__"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "mongomock.aggregate"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "decimal"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pytz"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pytz.exceptions"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pytz.lazy"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pytz.tzinfo"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pytz.tzfile"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "mongomock.command_cursor"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "mongomock.filtering"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "bson.decimal128"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "bson.errors"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "mongomock.codec_options"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "mongomock.not_implemented"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "mongomock.results"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pymongo.results"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "mongomock.write_concern"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pymongo.read_concern"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "mongomock.read_concern"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "mongomock.database"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "mongomock.store"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "mongomock.thread"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "mongomock.mongo_client"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pymongo.uri_parser"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "mongomock.patch"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "unittest"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "unittest.mock"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "dynexec": [
+     {
+      "key": [
+       "object.__setattr__",
+       "__code__",
+       "<stdlib>/types.py:coroutine"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "fs-read": [
+     {
+      "key": [
+       "open",
+       "/usr/local/lib/python312.zip"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 216,
+     "imported": 0,
+     "modules": [
+      "mongomock"
+     ],
+     "errors": [
+      "import: mongomock: ModuleNotFoundError(\"No module named 'pkg_resources'\")"
+     ]
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.8,
+     "events": 1125,
+     "imported": 1,
+     "modules": [
+      "mongomock"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": true
+  },
+  {
+   "package": "multivolumefile",
+   "version": "0.2.3",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 153,
+     "imported": 1,
+     "modules": [
+      "multivolumefile"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.5,
+     "events": 153,
+     "imported": 1,
+     "modules": [
+      "multivolumefile"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "types-cachetools",
+   "version": "7.0.0.20260713",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "no-modules",
+     "rc": null,
+     "wall_s": 0.2,
+     "events": null,
+     "imported": [],
+     "modules": null,
+     "errors": []
+    },
+    "new": {
+     "status": "no-modules",
+     "rc": null,
+     "wall_s": 0.2,
+     "events": null,
+     "imported": [],
+     "modules": null,
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "cssutils",
+   "version": "2.15.0",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.8,
+     "events": 913,
+     "imported": 1,
+     "modules": [
+      "cssutils"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.8,
+     "events": 913,
+     "imported": 1,
+     "modules": [
+      "cssutils"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "pika",
+   "version": "1.5.1",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.7,
+     "events": 758,
+     "imported": 1,
+     "modules": [
+      "pika"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.7,
+     "events": 758,
+     "imported": 1,
+     "modules": [
+      "pika"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "streamlit",
+   "version": "1.68.0",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "deps-failed",
+     "rc": null,
+     "wall_s": null,
+     "events": null,
+     "imported": 0,
+     "modules": null,
+     "errors": [
+      "ERROR: Could not install packages due to an OSError: [Errno 28] No space left on device"
+     ]
+    },
+    "new": {
+     "status": "deps-failed",
+     "rc": null,
+     "wall_s": null,
+     "events": null,
+     "imported": 0,
+     "modules": null,
+     "errors": [
+      "ERROR: Could not install packages due to an OSError: [Errno 28] No space left on device"
+     ]
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "requirements-parser",
+   "version": "0.13.1",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.7,
+     "events": 447,
+     "imported": 1,
+     "modules": [
+      "requirements"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 447,
+     "imported": 1,
+     "modules": [
+      "requirements"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "dagster-pipes",
+   "version": "1.13.32",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.7,
+     "events": 324,
+     "imported": 1,
+     "modules": [
+      "dagster_pipes"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 324,
+     "imported": 1,
+     "modules": [
+      "dagster_pipes"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "pyphen",
+   "version": "0.19.0",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 364,
+     "imported": 1,
+     "modules": [
+      "pyphen"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 364,
+     "imported": 1,
+     "modules": [
+      "pyphen"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "pytest-django",
+   "version": "4.14.0",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.9,
+     "events": 1645,
+     "imported": 1,
+     "modules": [
+      "pytest_django"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.9,
+     "events": 1645,
+     "imported": 1,
+     "modules": [
+      "pytest_django"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "jsonpickle",
+   "version": "4.1.4",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.7,
+     "events": 660,
+     "imported": 1,
+     "modules": [
+      "jsonpickle"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.7,
+     "events": 660,
+     "imported": 1,
+     "modules": [
+      "jsonpickle"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "astroid",
+   "version": "4.4.1",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.7,
+     "events": 1093,
+     "imported": 1,
+     "modules": [
+      "astroid"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.8,
+     "events": 1093,
+     "imported": 1,
+     "modules": [
+      "astroid"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "weasel",
+   "version": "1.0.1",
+   "detected": false,
+   "categories": [
+    "dynexec"
+   ],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "click.core"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "click.types"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "click._compat"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "click.exceptions"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "click.globals"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "click.utils"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "click._utils"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "click.formatting"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "click.parser"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "click.termui"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "click.decorators"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pygments.lexers"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pygments"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pygments.lexers._mapping"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pygments.modeline"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pygments.plugin"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pygments.util"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "html"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "rich.console"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "rich"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "rich._extension"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "rich._null_file"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "rich.errors"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "rich.themes"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "rich.default_styles"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "rich.style"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pickle"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "rich.color"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "colorsys"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "rich._palettes"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "rich.palette"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "rich.color_triplet"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "rich.repr"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "rich.terminal_theme"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "rich.theme"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "rich._emoji_replace"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "rich._export_format"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "rich._fileno"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "rich._log_render"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "rich.text"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "rich._loop"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "rich._pick"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "rich._wrap"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "rich.cells"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "rich._unicode_data"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "rich._unicode_data._versions"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "rich.align"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "rich.constrain"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "rich.jupyter"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "rich.segment"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "rich.measure"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "rich.protocol"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "rich.containers"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "rich.control"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "rich.emoji"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "rich.highlighter"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "rich.markup"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "rich.pager"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "rich.region"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "rich.screen"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "rich.styled"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "rich.progress"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "mmap"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "rich.filesize"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "rich.live"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "rich.file_proxy"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "rich.ansi"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "rich.live_render"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "rich.progress_bar"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "rich.spinner"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "rich._spinners"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "rich.table"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "rich.box"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "rich._ratio"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "fractions"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "rich.padding"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "rich.syntax"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pygments.lexer"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pygments.filter"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pygments.filters"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pygments.token"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pygments.regexopt"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pygments.style"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pygments.styles"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pygments.styles._mapping"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "click.shell_completion"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "confection"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "confection._config"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "confection._errors"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "confection._parser"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "configparser"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "confection._constants"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "confection.util"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "confection.validation"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "confection.typechecker"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic.v1"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic._migration"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic.warnings"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic.version"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic_core"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "typing_extensions"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic_core._pydantic_core"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic_core.core_schema"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic.errors"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "typing_inspection.introspection"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "typing_inspection"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "typing_inspection.typing_objects"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic._internal"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic._internal._repr"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic._internal._typing_extra"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic._internal._namespace_utils"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic._internal._contextlib"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic.v1.dataclasses"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic.v1.class_validators"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic.v1.errors"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic.v1.typing"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic.v1.utils"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic.v1.version"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "cython"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic.v1.config"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic.v1.error_wrappers"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic.v1.json"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic.v1.color"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic.v1.networks"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic.v1.validators"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic.v1.datetime_parse"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic.v1.types"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic.v1.fields"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic.v1.main"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic.v1.parse"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic.v1.schema"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic.v1.annotated_types"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic.v1.decorator"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic.v1.env_settings"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic.v1.tools"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic._internal._config"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic.aliases"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic.config"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic._internal._decorators"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic._internal._type_refs"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic._internal._import_utils"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic._internal._utils"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic._internal._fields"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic._internal._generics"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "contextvars"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic._internal._forward_ref"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic._internal._docs_extraction"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic._internal._mock_val_ser"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic.plugin._schema_validator"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic.plugin"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic._internal._model_construction"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic._internal._generate_schema"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "zoneinfo"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic.annotated_handlers"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic.functional_validators"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic.json_schema"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic._internal._core_metadata"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic._internal._core_utils"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic._internal._schema_generation_shared"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic._internal._discriminated_union"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic._internal._known_annotated_metadata"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic._internal._schema_gather"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic._internal._signature"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "confection._registry"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "weasel.schemas"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "annotated_types"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic._internal._validators"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic.types"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "secrets"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "pydantic.plugin._loader"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "importlib.metadata"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "weasel.util.environment"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "weasel.util.frozen"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "weasel.util.logging"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "weasel.util.validation"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "weasel.util.filesystem"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "weasel.util.git"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "weasel.util.hashing"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "weasel.util.modules"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "weasel.util.remote"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "weasel.util.versions"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "packaging.specifiers"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "packaging"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "packaging._ranges"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "packaging.version"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "weasel.cli.clone"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "weasel.about"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "weasel.cli.document"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "weasel.cli.dvc"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "weasel.cli.pull"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "weasel.cli.remote_storage"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "tarfile"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "weasel.cli.run"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "weasel.cli.push"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "compile": [
+     {
+      "key": [
+       "compile",
+       "<string>",
+       "<site>/typing_inspection/typing_objects.py:_compile_identity_check_function"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "compile",
+       "<string>",
+       "<site>/typing_inspection/typing_objects.py:_compile_isinstance_check_function"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "dynexec": [
+     {
+      "key": [
+       "exec",
+       "<string>",
+       "<site>/typing_inspection/typing_objects.py:_compile_identity_check_function"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "exec",
+       "<string>",
+       "<site>/typing_inspection/typing_objects.py:_compile_isinstance_check_function"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "fs-read": [
+     {
+      "key": [
+       "open",
+       "/usr/local/lib/python312.zip"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.8,
+     "events": 1428,
+     "imported": 0,
+     "modules": [
+      "weasel"
+     ],
+     "errors": [
+      "import: weasel: ModuleNotFoundError(\"No module named 'click'\")"
+     ]
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 1.2,
+     "events": 4522,
+     "imported": 1,
+     "modules": [
+      "weasel"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": true
+  },
+  {
+   "package": "seaborn",
+   "version": "0.13.2",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 2.1,
+     "events": 4639,
+     "imported": 1,
+     "modules": [
+      "seaborn"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 2.1,
+     "events": 4639,
+     "imported": 1,
+     "modules": [
+      "seaborn"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "faster-whisper",
+   "version": "1.2.1",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "deps-failed",
+     "rc": null,
+     "wall_s": null,
+     "events": null,
+     "imported": 0,
+     "modules": null,
+     "errors": [
+      "ERROR: Could not install packages due to an OSError: [Errno 28] No space left on device"
+     ]
+    },
+    "new": {
+     "status": "deps-failed",
+     "rc": null,
+     "wall_s": null,
+     "events": null,
+     "imported": 0,
+     "modules": null,
+     "errors": [
+      "ERROR: Could not install packages due to an OSError: [Errno 28] No space left on device"
+     ]
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "google-generativeai",
+   "version": "0.8.6",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.5,
+     "events": 14,
+     "imported": 1,
+     "modules": [
+      "google"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.5,
+     "events": 14,
+     "imported": 1,
+     "modules": [
+      "google"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "aws-msk-iam-sasl-signer-python",
+   "version": "1.0.2",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.5,
+     "events": 7,
+     "imported": 1,
+     "modules": [
+      "aws_msk_iam_sasl_signer"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 7,
+     "imported": 1,
+     "modules": [
+      "aws_msk_iam_sasl_signer"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "pyelftools",
+   "version": "0.33",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.5,
+     "events": 7,
+     "imported": 1,
+     "modules": [
+      "elftools"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.5,
+     "events": 7,
+     "imported": 1,
+     "modules": [
+      "elftools"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "pyarrow-hotfix",
+   "version": "0.7",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.5,
+     "events": 9,
+     "imported": 1,
+     "modules": [
+      "pyarrow_hotfix"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.5,
+     "events": 9,
+     "imported": 1,
+     "modules": [
+      "pyarrow_hotfix"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "realtime",
+   "version": "2.34.1",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 1.0,
+     "events": 3271,
+     "imported": 1,
+     "modules": [
+      "realtime"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.9,
+     "events": 3271,
+     "imported": 1,
+     "modules": [
+      "realtime"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "jupyter",
+   "version": "1.1.1",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "deps-failed",
+     "rc": null,
+     "wall_s": null,
+     "events": null,
+     "imported": 0,
+     "modules": null,
+     "errors": [
+      "ERROR: Could not install packages due to an OSError: [Errno 28] No space left on device"
+     ]
+    },
+    "new": {
+     "status": "deps-failed",
+     "rc": null,
+     "wall_s": null,
+     "events": null,
+     "imported": 0,
+     "modules": null,
+     "errors": [
+      "ERROR: Could not install packages due to an OSError: [Errno 28] No space left on device"
+     ]
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "mypy-boto3-dynamodb",
+   "version": "1.44.0",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 106,
+     "imported": 0,
+     "modules": [
+      "mypy_boto3_dynamodb"
+     ],
+     "errors": [
+      "import: mypy_boto3_dynamodb: ModuleNotFoundError(\"No module named 'botocore'\")"
+     ]
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.5,
+     "events": 106,
+     "imported": 0,
+     "modules": [
+      "mypy_boto3_dynamodb"
+     ],
+     "errors": [
+      "import: mypy_boto3_dynamodb: ModuleNotFoundError(\"No module named 'botocore'\")"
+     ]
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "xarray",
+   "version": "2026.12.0",
+   "detected": false,
+   "categories": [],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "xarray.accessors"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "xarray.util._report"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 1.7,
+     "events": 3943,
+     "imported": 1,
+     "modules": [
+      "xarray"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 1.7,
+     "events": 3937,
+     "imported": 1,
+     "modules": [
+      "xarray"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "wandb",
+   "version": "0.21.0",
+   "detected": false,
+   "categories": [],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "wandb.sdk.artifacts._generated.link_artifact"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "wandb.apis.public.registries._utils"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ],
+    "fs-read": [
+     {
+      "key": [
+       "open",
+       "<home>/vs3l7xe4"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "open",
+       "<home>/tmpvcinpk9qwandb-media"
+      ],
+      "phases": [
+       "exit"
+      ]
+     },
+     {
+      "key": [
+       "open",
+       "<home>/tmps7f7yuxrwandb-artifacts"
+      ],
+      "phases": [
+       "exit"
+      ]
+     }
+    ],
+    "fs-write": [
+     {
+      "key": [
+       "os.remove",
+       "<home>/vs3l7xe4",
+       "-1"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "tempfile.mkdtemp",
+       "<home>/tmpvcinpk9qwandb-media"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "os.mkdir",
+       "<home>/tmpvcinpk9qwandb-media",
+       "448"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "tempfile.mkdtemp",
+       "<home>/tmps7f7yuxrwandb-artifacts"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "os.mkdir",
+       "<home>/tmps7f7yuxrwandb-artifacts",
+       "448"
+      ],
+      "phases": [
+       "import"
+      ]
+     },
+     {
+      "key": [
+       "shutil.rmtree",
+       "<home>/tmpvcinpk9qwandb-media",
+       "None"
+      ],
+      "phases": [
+       "exit"
+      ]
+     },
+     {
+      "key": [
+       "os.rmdir",
+       "<home>/tmpvcinpk9qwandb-media",
+       "-1"
+      ],
+      "phases": [
+       "exit"
+      ]
+     },
+     {
+      "key": [
+       "shutil.rmtree",
+       "<home>/tmps7f7yuxrwandb-artifacts",
+       "None"
+      ],
+      "phases": [
+       "exit"
+      ]
+     },
+     {
+      "key": [
+       "os.rmdir",
+       "<home>/tmps7f7yuxrwandb-artifacts",
+       "-1"
+      ],
+      "phases": [
+       "exit"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 1.6,
+     "events": 9347,
+     "imported": 1,
+     "modules": [
+      "wandb"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 1.6,
+     "events": 9243,
+     "imported": 1,
+     "modules": [
+      "wandb"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "iso8601",
+   "version": "2.1.0",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.5,
+     "events": 122,
+     "imported": 1,
+     "modules": [
+      "iso8601"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.5,
+     "events": 122,
+     "imported": 1,
+     "modules": [
+      "iso8601"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "python-frontmatter",
+   "version": "1.3.0",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 292,
+     "imported": 1,
+     "modules": [
+      "frontmatter"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 292,
+     "imported": 1,
+     "modules": [
+      "frontmatter"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "python-socks",
+   "version": "3.2.2",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 173,
+     "imported": 1,
+     "modules": [
+      "python_socks"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 173,
+     "imported": 1,
+     "modules": [
+      "python_socks"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "trino",
+   "version": "0.340.0",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.8,
+     "events": 1356,
+     "imported": 1,
+     "modules": [
+      "trino"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.9,
+     "events": 1356,
+     "imported": 1,
+     "modules": [
+      "trino"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "yamllint",
+   "version": "1.38.0",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.5,
+     "events": 7,
+     "imported": 1,
+     "modules": [
+      "yamllint"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.5,
+     "events": 7,
+     "imported": 1,
+     "modules": [
+      "yamllint"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "django-celery-beat",
+   "version": "2.9.0",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 80,
+     "imported": 1,
+     "modules": [
+      "django_celery_beat"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 80,
+     "imported": 1,
+     "modules": [
+      "django_celery_beat"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "sphinxcontrib-qthelp",
+   "version": "2.0.0",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.5,
+     "events": 3,
+     "imported": 1,
+     "modules": [
+      "sphinxcontrib"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.5,
+     "events": 3,
+     "imported": 1,
+     "modules": [
+      "sphinxcontrib"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "patsy",
+   "version": "1.0.3",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.8,
+     "events": 874,
+     "imported": 1,
+     "modules": [
+      "patsy"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.8,
+     "events": 874,
+     "imported": 1,
+     "modules": [
+      "patsy"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "marshmallow-enum",
+   "version": "1.5.1",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.7,
+     "events": 482,
+     "imported": 1,
+     "modules": [
+      "marshmallow_enum"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 482,
+     "imported": 1,
+     "modules": [
+      "marshmallow_enum"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "django-environ",
+   "version": "0.14.0",
+   "detected": false,
+   "categories": [],
+   "new": {
+    "import": [
+     {
+      "key": [
+       "pathlib"
+      ],
+      "phases": [
+       "import"
+      ]
+     }
+    ]
+   },
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 232,
+     "imported": 1,
+     "modules": [
+      "environ"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 252,
+     "imported": 1,
+     "modules": [
+      "environ"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "py-partiql-parser",
+   "version": "0.6.3",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.5,
+     "events": 230,
+     "imported": 1,
+     "modules": [
+      "py_partiql_parser"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 230,
+     "imported": 1,
+     "modules": [
+      "py_partiql_parser"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "tifffile",
+   "version": "2026.11.26",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.9,
+     "events": 900,
+     "imported": 1,
+     "modules": [
+      "tifffile"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.9,
+     "events": 900,
+     "imported": 1,
+     "modules": [
+      "tifffile"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "claude-agent-sdk",
+   "version": "0.1.7",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 1.4,
+     "events": 9765,
+     "imported": 1,
+     "modules": [
+      "claude_agent_sdk"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 1.4,
+     "events": 9765,
+     "imported": 1,
+     "modules": [
+      "claude_agent_sdk"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "langgraph-checkpoint-postgres",
+   "version": "3.2.1",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.5,
+     "events": 3,
+     "imported": 1,
+     "modules": [
+      "langgraph"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.5,
+     "events": 3,
+     "imported": 1,
+     "modules": [
+      "langgraph"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "postgrest",
+   "version": "2.34.1",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.9,
+     "events": 3083,
+     "imported": 1,
+     "modules": [
+      "postgrest"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.9,
+     "events": 3083,
+     "imported": 1,
+     "modules": [
+      "postgrest"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "langdetect",
+   "version": "1.0.9",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "deps-failed",
+     "rc": null,
+     "wall_s": null,
+     "events": null,
+     "imported": 0,
+     "modules": null,
+     "errors": [
+      "ERROR: langdetect-1.0.8-py2-none-any.whl is not a supported wheel on this platform."
+     ]
+    },
+    "new": {
+     "status": "deps-failed",
+     "rc": null,
+     "wall_s": null,
+     "events": null,
+     "imported": 0,
+     "modules": null,
+     "errors": [
+      "ERROR: langdetect-1.0.9-py2-none-any.whl is not a supported wheel on this platform."
+     ]
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "python-levenshtein",
+   "version": "0.27.5",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "no-modules",
+     "rc": null,
+     "wall_s": 0.2,
+     "events": null,
+     "imported": [],
+     "modules": null,
+     "errors": []
+    },
+    "new": {
+     "status": "no-modules",
+     "rc": null,
+     "wall_s": 0.2,
+     "events": null,
+     "imported": [],
+     "modules": null,
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "weasyprint",
+   "version": "70.0",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.8,
+     "events": 1201,
+     "imported": 0,
+     "modules": [
+      "weasyprint"
+     ],
+     "errors": [
+      "import: weasyprint: OSError(\"cannot load library 'libgobject-2.0-0': libgobject-2.0-0: cannot open shared object file: No such file or directory.  Additionally, ctypes.util.find_library() did not manage to locate a library called 'libgobject-2.0-0'\")"
+     ]
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.8,
+     "events": 1201,
+     "imported": 0,
+     "modules": [
+      "weasyprint"
+     ],
+     "errors": [
+      "import: weasyprint: OSError(\"cannot load library 'libgobject-2.0-0': libgobject-2.0-0: cannot open shared object file: No such file or directory.  Additionally, ctypes.util.find_library() did not manage to locate a library called 'libgobject-2.0-0'\")"
+     ]
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "google-cloud-trace",
+   "version": "1.21.0",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.5,
+     "events": 3,
+     "imported": 1,
+     "modules": [
+      "google"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.5,
+     "events": 3,
+     "imported": 1,
+     "modules": [
+      "google"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "backrefs",
+   "version": "8.3.1",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 90,
+     "imported": 1,
+     "modules": [
+      "backrefs"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.5,
+     "events": 90,
+     "imported": 1,
+     "modules": [
+      "backrefs"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "colorful",
+   "version": "0.5.8",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 161,
+     "imported": 1,
+     "modules": [
+      "colorful"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 161,
+     "imported": 1,
+     "modules": [
+      "colorful"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  },
+  {
+   "package": "msoffcrypto-tool",
+   "version": "6.1.0",
+   "detected": false,
+   "categories": [],
+   "new": {},
+   "runs": {
+    "old": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 285,
+     "imported": 1,
+     "modules": [
+      "msoffcrypto"
+     ],
+     "errors": []
+    },
+    "new": {
+     "status": "ok",
+     "rc": 0,
+     "wall_s": 0.6,
+     "events": 285,
+     "imported": 1,
+     "modules": [
+      "msoffcrypto"
+     ],
+     "errors": []
+    }
+   },
+   "inconclusive": false
+  }
+ ]
+}

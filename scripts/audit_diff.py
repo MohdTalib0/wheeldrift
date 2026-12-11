@@ -138,13 +138,18 @@ def _make_hook(fd, phase, site_dir, runner_file):
 
 def _main():
     site_dir, out, linger = sys.argv[1], sys.argv[2], float(sys.argv[3])
-    fd = os.open(out, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600)
+    modules = sys.argv[4:] or ['demo']
+    # "fd:N": an inherited pipe (the sandbox entry reads it), otherwise a file path.
+    if out.startswith('fd:'):
+        fd = int(out[3:])
+    else:
+        fd = os.open(out, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600)
     phase = ['boot']
 
     def meta(kind, text):
         os.write(fd, (repr((phase[0], '#' + kind, (str(text)[:400],), None, 'runner')) + '\n').encode('utf-8', 'backslashreplace'))
 
-    import site, time, importlib.util          # loaded before the hook: not attributed to the package
+    import site, time, importlib, importlib.util   # loaded before the hook: not attributed to the package
     meta('python', sys.version.split()[0])
     sys.addaudithook(_make_hook(fd, phase, site_dir, __file__))
 
@@ -170,11 +175,12 @@ def _main():
             meta('error', repr(e))
 
     phase[0] = 'import'
-    try:
-        import demo  # noqa: F401
-        meta('imported', getattr(demo, '__file__', None))
-    except BaseException as e:
-        meta('error', repr(e))
+    for name in modules:
+        try:
+            mod = importlib.import_module(name)
+            meta('imported', getattr(mod, '__file__', None))
+        except BaseException as e:
+            meta('error', name + ': ' + repr(e))
 
     phase[0] = 'linger'
     try:
