@@ -1,0 +1,3366 @@
+[
+ {
+  "package": "h5py",
+  "version": "3.16.0",
+  "base": "h5py-3.15.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+  "cand": "h5py-3.16.0-cp312-cp312-manylinux_2_28_x86_64.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 60,
+   "identical": 60,
+   "new_tag": "3.16.0",
+   "old_tag": "3.15.1",
+   "repository": "github.com/h5py/h5py",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 2.0
+ },
+ {
+  "package": "dacite",
+  "version": "1.9.3",
+  "base": "dacite-1.9.2-py3-none-any.whl",
+  "cand": "dacite-1.9.3-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 10,
+   "identical": 10,
+   "new_tag": "v1.9.3",
+   "old_tag": "v1.9.2",
+   "repository": "github.com/konradhalas/dacite",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 2.0
+ },
+ {
+  "package": "pathvalidate",
+  "version": "3.3.1",
+  "base": "pathvalidate-3.3.0-py3-none-any.whl",
+  "cand": "pathvalidate-3.3.1-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 14,
+   "identical": 14,
+   "new_tag": "v3.3.1",
+   "old_tag": "v3.3.0",
+   "repository": "github.com/thombashi/pathvalidate",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.4
+ },
+ {
+  "package": "dependency-injector",
+  "version": "4.49.1",
+  "base": "dependency_injector-4.49.0-cp310-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+  "cand": "dependency_injector-4.49.1-cp310-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 9,
+   "identical": 9,
+   "new_tag": "4.49.1",
+   "old_tag": "4.49.0",
+   "repository": "github.com/ets-labs/python-dependency-injector",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 2.0
+ },
+ {
+  "package": "opensearch-protobufs",
+  "version": "1.7.0",
+  "base": "opensearch_protobufs-1.6.0-py3-none-any.whl",
+  "cand": "opensearch_protobufs-1.7.0-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 11,
+   "identical": 0,
+   "new_tag": "1.7.0",
+   "old_tag": "1.6.0",
+   "repository": "github.com/opensearch-project/opensearch-protobufs",
+   "status": "no file of the wheel matches the tagged source; not compared"
+  },
+  "findings": [],
+  "secs": 1.9
+ },
+ {
+  "package": "passlib",
+  "version": "1.9.6",
+  "base": "passlib-1.9.5-py3-none-any.whl",
+  "cand": "passlib-1.9.6-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 60,
+   "identical": 60,
+   "new_tag": "1.9.6",
+   "old_tag": "1.9.5",
+   "repository": "github.com/notypecheck/passlib",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.6
+ },
+ {
+  "package": "ctranslate2",
+  "version": "4.9.2",
+  "base": "ctranslate2-4.9.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+  "cand": "ctranslate2-4.9.2-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 27,
+   "identical": 27,
+   "new_tag": "v4.9.2",
+   "old_tag": "v4.9.1",
+   "repository": "github.com/opennmt/ctranslate2",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 3.3
+ },
+ {
+  "package": "publication",
+  "version": "0.0.3",
+  "base": "publication-0.0.2-py2.py3-none-any.whl",
+  "cand": "publication-0.0.3-py2.py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "repository": "github.com/glyph/publication",
+   "status": "no tag for 0.0.3 in github.com/glyph/publication"
+  },
+  "findings": [],
+  "secs": 0.4
+ },
+ {
+  "package": "google-adk",
+  "version": "2.16.0",
+  "base": "google_adk-2.15.1-py3-none-any.whl",
+  "cand": "google_adk-2.16.0-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 837,
+   "identical": 837,
+   "new_tag": "v2.16.0",
+   "old_tag": "v2.15.1",
+   "repository": "github.com/google/adk-python",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 11.5
+ },
+ {
+  "package": "langcodes",
+  "version": "3.5.1",
+  "base": "langcodes-3.5.0-py3-none-any.whl",
+  "cand": "langcodes-3.5.1-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 13,
+   "identical": 13,
+   "new_tag": "v3.5.1",
+   "old_tag": "v3.5.0",
+   "repository": "github.com/georgkrause/langcodes",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.4
+ },
+ {
+  "package": "sseclient-py",
+  "version": "2.1.1",
+  "base": "sseclient_py-2.1.0-py3-none-any.whl",
+  "cand": "sseclient_py-2.1.1-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 2,
+   "identical": 2,
+   "new_tag": "sseclient-py-2.1.1",
+   "old_tag": "sseclient-py-2.1.0",
+   "repository": "github.com/mpetazzoni/sseclient",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.3
+ },
+ {
+  "package": "dpath",
+  "version": "2.2.0",
+  "base": "dpath-2.1.6-py3-none-any.whl",
+  "cand": "dpath-2.2.0-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 7,
+   "identical": 7,
+   "new_tag": "v2.2.0",
+   "old_tag": "v2.1.6",
+   "repository": "github.com/dpath-maintainers/dpath-python",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.4
+ },
+ {
+  "package": "graphql-relay",
+  "version": "3.2.0",
+  "base": "graphql_relay-3.1.5-py3-none-any.whl",
+  "cand": "graphql_relay-3.2.0-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 13,
+   "identical": 13,
+   "new_tag": "v3.2.0",
+   "old_tag": "v3.1.5",
+   "repository": "github.com/graphql-python/graphql-relay-py",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.3
+ },
+ {
+  "package": "python-crontab",
+  "version": "3.4.0",
+  "base": "python_crontab-3.3.0-py3-none-any.whl",
+  "cand": "python_crontab-3.4.0-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 3,
+   "identical": 3,
+   "new_tag": "v3.4.0",
+   "old_tag": "v3.3.0",
+   "repository": "gitlab.com/doctormo/python-crontab",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 2.5
+ },
+ {
+  "package": "keras",
+  "version": "3.16.0",
+  "base": "keras-3.15.1-py3-none-any.whl",
+  "cand": "keras-3.16.0-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 76,
+   "compared": 626,
+   "identical": 550,
+   "new_tag": "v3.16.0",
+   "old_tag": "v3.15.1",
+   "repository": "github.com/keras-team/keras",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 2.7
+ },
+ {
+  "package": "dockerfile-parse",
+  "version": "2.0.1",
+  "base": "dockerfile_parse-2.0.0-py2.py3-none-any.whl",
+  "cand": "dockerfile_parse-2.0.1-py2.py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 4,
+   "identical": 4,
+   "new_tag": "2.0.1",
+   "old_tag": "2.0.0",
+   "repository": "github.com/containerbuildsystem/dockerfile-parse",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.2
+ },
+ {
+  "package": "msrestazure",
+  "version": "0.6.4",
+  "base": "msrestazure-0.6.3-py2.py3-none-any.whl",
+  "cand": "msrestazure-0.6.4-py2.py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 11,
+   "identical": 11,
+   "new_tag": "v0.6.4",
+   "old_tag": "v0.6.3",
+   "repository": "github.com/azure/msrestazure-for-python",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.3
+ },
+ {
+  "package": "uuid6",
+  "version": "2025.0.1",
+  "base": "uuid6-2025.0.0-py3-none-any.whl",
+  "cand": "uuid6-2025.0.1-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 1,
+   "identical": 1,
+   "new_tag": "2025.0.1",
+   "old_tag": "2025.0.0",
+   "repository": "github.com/oittaa/uuid6-python",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.2
+ },
+ {
+  "package": "djangorestframework",
+  "version": "3.18.3",
+  "base": "djangorestframework-3.18.2-py3-none-any.whl",
+  "cand": "djangorestframework-3.18.3-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 65,
+   "identical": 65,
+   "new_tag": "3.18.3",
+   "old_tag": "3.18.2",
+   "repository": "github.com/encode/django-rest-framework",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 2.9
+ },
+ {
+  "package": "pytesseract",
+  "version": "0.3.13",
+  "base": "pytesseract-0.3.10-py3-none-any.whl",
+  "cand": "pytesseract-0.3.13-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 2,
+   "identical": 2,
+   "new_tag": "v0.3.13",
+   "old_tag": "v0.3.10",
+   "repository": "github.com/madmaze/pytesseract",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.7
+ },
+ {
+  "package": "prometheus-fastapi-instrumentator",
+  "version": "8.1.0",
+  "base": "prometheus_fastapi_instrumentator-8.0.2-py3-none-any.whl",
+  "cand": "prometheus_fastapi_instrumentator-8.1.0-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 5,
+   "identical": 5,
+   "new_tag": "v8.1.0",
+   "old_tag": "v8.0.2",
+   "repository": "github.com/trallnag/prometheus-fastapi-instrumentator",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.7
+ },
+ {
+  "package": "grpcio-reflection",
+  "version": "1.86.0",
+  "base": "grpcio_reflection-1.85.4-py3-none-any.whl",
+  "cand": "grpcio_reflection-1.86.0-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "status": "the previous release names no GitHub or GitLab repository"
+  },
+  "findings": [],
+  "secs": 0.0
+ },
+ {
+  "package": "h3",
+  "version": "4.5.1",
+  "base": "h3-4.5.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+  "cand": "h3-4.5.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+  "source_match": {
+   "already_mismatching": 3,
+   "compared": 13,
+   "identical": 10,
+   "new_tag": "v4.5.1",
+   "old_tag": "v4.5.0",
+   "repository": "github.com/uber/h3-py",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 2.3
+ },
+ {
+  "package": "spacy-legacy",
+  "version": "3.0.12",
+  "base": "spacy_legacy-3.0.11-py2.py3-none-any.whl",
+  "cand": "spacy_legacy-3.0.12-py2.py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "status": "the previous release names no GitHub or GitLab repository"
+  },
+  "findings": [],
+  "secs": 0.0
+ },
+ {
+  "package": "chromadb",
+  "version": "1.5.9",
+  "base": "chromadb-1.5.8-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+  "cand": "chromadb-1.5.9-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+  "source_match": {
+   "already_mismatching": 1,
+   "compared": 204,
+   "identical": 203,
+   "new_tag": "1.5.9",
+   "old_tag": "1.5.8",
+   "repository": "github.com/chroma-core/chroma",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 13.9
+ },
+ {
+  "package": "langchain-google-genai",
+  "version": "4.6.0",
+  "base": "langchain_google_genai-4.5.4-py3-none-any.whl",
+  "cand": "langchain_google_genai-4.6.0-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "repository": "github.com/langchain-ai/langchain-google",
+   "status": "no tag for 4.6.0 in github.com/langchain-ai/langchain-google"
+  },
+  "findings": [],
+  "secs": 0.6
+ },
+ {
+  "package": "pydeck",
+  "version": "0.9.3",
+  "base": "pydeck-0.9.2-py2.py3-none-any.whl",
+  "cand": "pydeck-0.9.3-py2.py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "repository": "github.com/visgl/deck.gl",
+   "status": "no tag for 0.9.3 in github.com/visgl/deck.gl"
+  },
+  "findings": [],
+  "secs": 1.1
+ },
+ {
+  "package": "optuna",
+  "version": "5.1.0",
+  "base": "optuna-5.0.0-py3-none-any.whl",
+  "cand": "optuna-5.1.0-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 213,
+   "identical": 213,
+   "new_tag": "v5.1.0",
+   "old_tag": "v5.0.0",
+   "repository": "github.com/optuna/optuna",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 2.0
+ },
+ {
+  "package": "apprise",
+  "version": "2.4.0",
+  "base": "apprise-2.3.0-py3-none-any.whl",
+  "cand": "apprise-2.4.0-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 301,
+   "identical": 301,
+   "new_tag": "v2.4.0",
+   "old_tag": "v2.3.0",
+   "repository": "github.com/caronc/apprise",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 6.7
+ },
+ {
+  "package": "maxminddb",
+  "version": "3.3.0",
+  "base": "maxminddb-3.2.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+  "cand": "maxminddb-3.3.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 7,
+   "identical": 7,
+   "new_tag": "v3.3.0",
+   "old_tag": "v3.2.0",
+   "repository": "github.com/maxmind/maxmind-db-reader-python",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.6
+ },
+ {
+  "package": "pytzdata",
+  "version": "2020.1",
+  "base": "pytzdata-2019.3-py2.py3-none-any.whl",
+  "cand": "pytzdata-2020.1-py2.py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 9,
+   "identical": 9,
+   "new_tag": "2020.1",
+   "old_tag": "2019.3",
+   "repository": "github.com/sdispater/pytzdata",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 2.3
+ },
+ {
+  "package": "livekit-api",
+  "version": "2.0.1",
+  "base": "livekit_api-2.0.0-py3-none-any.whl",
+  "cand": "livekit_api-2.0.1-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "repository": "github.com/livekit/python-sdks",
+   "status": "no tag for 2.0.1 in github.com/livekit/python-sdks"
+  },
+  "findings": [],
+  "secs": 0.6
+ },
+ {
+  "package": "contextlib2",
+  "version": "21.6.0",
+  "base": "contextlib2-0.6.0-py2.py3-none-any.whl",
+  "cand": "contextlib2-21.6.0-py2.py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "status": "the previous release names no GitHub or GitLab repository"
+  },
+  "findings": [],
+  "secs": 0.0
+ },
+ {
+  "package": "dagster-shared",
+  "version": "1.13.32",
+  "base": "dagster_shared-1.13.31-py3-none-any.whl",
+  "cand": "dagster_shared-1.13.32-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 47,
+   "identical": 47,
+   "new_tag": "1.13.32",
+   "old_tag": "1.13.31",
+   "repository": "github.com/dagster-io/dagster",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 137.8
+ },
+ {
+  "package": "simpleeval",
+  "version": "1.0.8",
+  "base": "simpleeval-1.0.7-py3-none-any.whl",
+  "cand": "simpleeval-1.0.8-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 1,
+   "identical": 1,
+   "new_tag": "1.0.8",
+   "old_tag": "1.0.7",
+   "repository": "github.com/danthedeckie/simpleeval",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.3
+ },
+ {
+  "package": "aiosmtplib",
+  "version": "5.1.3",
+  "base": "aiosmtplib-5.1.2-py3-none-any.whl",
+  "cand": "aiosmtplib-5.1.3-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 12,
+   "identical": 12,
+   "new_tag": "v5.1.3",
+   "old_tag": "v5.1.2",
+   "repository": "github.com/cole/aiosmtplib",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.4
+ },
+ {
+  "package": "selenium",
+  "version": "4.54.0",
+  "base": "selenium-4.53.0-py3-none-any.whl",
+  "cand": "selenium-4.54.0-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "status": "the previous release names no GitHub or GitLab repository"
+  },
+  "findings": [],
+  "secs": 0.5
+ },
+ {
+  "package": "svix",
+  "version": "2.11.2",
+  "base": "svix-2.11.1-py3-none-any.whl",
+  "cand": "svix-2.11.2-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 346,
+   "identical": 346,
+   "new_tag": "v2.11.2",
+   "old_tag": "v2.11.1",
+   "repository": "github.com/svix/svix-webhooks",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 2.0
+ },
+ {
+  "package": "nats-py",
+  "version": "2.17.0",
+  "base": "nats_py-2.16.0-py3-none-any.whl",
+  "cand": "nats_py-2.17.0-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 22,
+   "identical": 22,
+   "new_tag": "v2.17.0",
+   "old_tag": "v2.16.0",
+   "repository": "github.com/nats-io/nats.py",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.8
+ },
+ {
+  "package": "pydub",
+  "version": "0.25.1",
+  "base": "pydub-0.25.0-py2.py3-none-any.whl",
+  "cand": "pydub-0.25.1-py2.py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "status": "the previous release names no GitHub or GitLab repository"
+  },
+  "findings": [],
+  "secs": 0.0
+ },
+ {
+  "package": "rich-toolkit",
+  "version": "0.20.6",
+  "base": "rich_toolkit-0.20.5-py3-none-any.whl",
+  "cand": "rich_toolkit-0.20.6-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "status": "the previous release names no GitHub or GitLab repository"
+  },
+  "findings": [],
+  "secs": 0.0
+ },
+ {
+  "package": "kafka-python",
+  "version": "3.0.13",
+  "base": "kafka_python-3.0.12-py3-none-any.whl",
+  "cand": "kafka_python-3.0.13-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 232,
+   "identical": 232,
+   "new_tag": "3.0.13",
+   "old_tag": "3.0.12",
+   "repository": "github.com/dpkp/kafka-python",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 3.2
+ },
+ {
+  "package": "pip-audit",
+  "version": "2.10.1",
+  "base": "pip_audit-2.10.0-py3-none-any.whl",
+  "cand": "pip_audit-2.10.1-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 27,
+   "identical": 27,
+   "new_tag": "v2.10.1",
+   "old_tag": "v2.10.0",
+   "repository": "github.com/pypa/pip-audit",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.7
+ },
+ {
+  "package": "types-cachetools",
+  "version": "7.0.0.20260713",
+  "base": "types_cachetools-7.0.0.20260518-py3-none-any.whl",
+  "cand": "types_cachetools-7.0.0.20260713-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "repository": "github.com/python/typeshed",
+   "status": "no tag for 7.0.0.20260713 in github.com/python/typeshed"
+  },
+  "findings": [],
+  "secs": 0.7
+ },
+ {
+  "package": "python-socks",
+  "version": "3.2.2",
+  "base": "python_socks-3.2.1-py3-none-any.whl",
+  "cand": "python_socks-3.2.2-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 56,
+   "identical": 56,
+   "new_tag": "v3.2.2",
+   "old_tag": "v3.2.1",
+   "repository": "github.com/romis2012/python-socks",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.4
+ },
+ {
+  "package": "hatch-vcs",
+  "version": "0.5.0",
+  "base": "hatch_vcs-0.4.0-py3-none-any.whl",
+  "cand": "hatch_vcs-0.5.0-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 7,
+   "identical": 7,
+   "new_tag": "v0.5.0",
+   "old_tag": "v0.4.0",
+   "repository": "github.com/ofek/hatch-vcs",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.1
+ },
+ {
+  "package": "prefect",
+  "version": "3.9.6",
+  "base": "prefect-3.9.5-py3-none-any.whl",
+  "cand": "prefect-3.9.6-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 2,
+   "compared": 833,
+   "identical": 831,
+   "new_tag": "3.9.6",
+   "old_tag": "3.9.5",
+   "repository": "github.com/prefecthq/prefect",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 32.5
+ },
+ {
+  "package": "mistralai",
+  "version": "3.11.0",
+  "base": "mistralai-3.10.0-py3-none-any.whl",
+  "cand": "mistralai-3.11.0-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "repository": "github.com/mistralai/client-python",
+   "status": "no tag for 3.11.0 in github.com/mistralai/client-python"
+  },
+  "findings": [],
+  "secs": 0.9
+ },
+ {
+  "package": "sendgrid",
+  "version": "6.12.5",
+  "base": "sendgrid-6.12.4-py3-none-any.whl",
+  "cand": "sendgrid-6.12.5-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 94,
+   "identical": 94,
+   "new_tag": "6.12.5",
+   "old_tag": "6.12.4",
+   "repository": "github.com/sendgrid/sendgrid-python",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.9
+ },
+ {
+  "package": "pypdf2",
+  "version": "3.0.1",
+  "base": "pypdf2-3.0.0-py3-none-any.whl",
+  "cand": "pypdf2-3.0.1-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "old_tag": "3.0.0",
+   "repository": "github.com/py-pdf/pypdf2",
+   "status": "no tag for 3.0.1 in github.com/py-pdf/pypdf2"
+  },
+  "findings": [
+   [
+    "medium",
+    "source.no-tag",
+    "<source>",
+    "github.com/py-pdf/pypdf2 has no tag for 3.0.1; 3.0.0 was tagged 3.0.0"
+   ]
+  ],
+  "secs": 0.6
+ },
+ {
+  "package": "resend",
+  "version": "2.57.0",
+  "base": "resend-2.56.3-py3-none-any.whl",
+  "cand": "resend-2.57.0-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 93,
+   "identical": 93,
+   "new_tag": "v2.57.0",
+   "old_tag": "v2.56.3",
+   "repository": "github.com/resendlabs/resend-python",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.5
+ },
+ {
+  "package": "jupyterlab-widgets",
+  "version": "3.0.17",
+  "base": "jupyterlab_widgets-3.0.16-py3-none-any.whl",
+  "cand": "jupyterlab_widgets-3.0.17-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "repository": "github.com/jupyter-widgets/ipywidgets",
+   "status": "no tag for 3.0.17 in github.com/jupyter-widgets/ipywidgets"
+  },
+  "findings": [],
+  "secs": 0.8
+ },
+ {
+  "package": "pytest-split",
+  "version": "0.11.0",
+  "base": "pytest_split-0.10.0-py3-none-any.whl",
+  "cand": "pytest_split-0.11.0-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 4,
+   "identical": 4,
+   "new_tag": "0.11.0",
+   "old_tag": "0.10.0",
+   "repository": "github.com/jerry-git/pytest-split",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.3
+ },
+ {
+  "package": "mutagen",
+  "version": "1.48.1",
+  "base": "mutagen-1.48.0-py3-none-any.whl",
+  "cand": "mutagen-1.48.1-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 57,
+   "identical": 57,
+   "new_tag": "release-1.48.1",
+   "old_tag": "release-1.48.0",
+   "repository": "github.com/quodlibet/mutagen",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 4.1
+ },
+ {
+  "package": "murmurhash",
+  "version": "1.0.16",
+  "base": "murmurhash-1.0.15-cp312-cp312-manylinux1_x86_64.manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_5_x86_64.whl",
+  "cand": "murmurhash-1.0.16-cp312-cp312-manylinux1_x86_64.manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_5_x86_64.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 4,
+   "identical": 4,
+   "new_tag": "release-v1.0.16",
+   "old_tag": "release-v1.0.15",
+   "repository": "github.com/explosion/murmurhash",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.2
+ },
+ {
+  "package": "supabase-functions",
+  "version": "2.34.1",
+  "base": "supabase_functions-2.34.0-py3-none-any.whl",
+  "cand": "supabase_functions-2.34.1-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 8,
+   "identical": 8,
+   "new_tag": "v2.34.1",
+   "old_tag": "v2.34.0",
+   "repository": "github.com/supabase/supabase-py",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.6
+ },
+ {
+  "package": "python-levenshtein",
+  "version": "0.27.5",
+  "base": "python_levenshtein-0.27.4-py3-none-any.whl",
+  "cand": "python_levenshtein-0.27.5-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "new_tag": "v0.27.5",
+   "old_tag": "v0.27.4",
+   "repository": "github.com/rapidfuzz/python-levenshtein",
+   "status": "the wheel has no Python files to compare"
+  },
+  "findings": [],
+  "secs": 1.2
+ },
+ {
+  "package": "rfc3986",
+  "version": "2.0.0",
+  "base": "rfc3986-1.5.0-py2.py3-none-any.whl",
+  "cand": "rfc3986-2.0.0-py2.py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "status": "the previous release names no GitHub or GitLab repository"
+  },
+  "findings": [],
+  "secs": 0.0
+ },
+ {
+  "package": "alabaster",
+  "version": "1.0.0",
+  "base": "alabaster-0.7.16-py3-none-any.whl",
+  "cand": "alabaster-1.0.0-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 2,
+   "identical": 2,
+   "new_tag": "1.0.0",
+   "old_tag": "0.7.16",
+   "repository": "github.com/sphinx-doc/alabaster",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.3
+ },
+ {
+  "package": "cookiecutter",
+  "version": "2.7.1",
+  "base": "cookiecutter-2.7.0-py3-none-any.whl",
+  "cand": "cookiecutter-2.7.1-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 18,
+   "identical": 18,
+   "new_tag": "v2.7.1",
+   "old_tag": "v2.7.0",
+   "repository": "github.com/cookiecutter/cookiecutter",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.5
+ },
+ {
+  "package": "py",
+  "version": "1.11.0",
+  "base": "py-1.10.0-py2.py3-none-any.whl",
+  "cand": "py-1.11.0-py2.py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "status": "the previous release names no GitHub or GitLab repository"
+  },
+  "findings": [],
+  "secs": 0.0
+ },
+ {
+  "package": "hvac",
+  "version": "2.4.0",
+  "base": "hvac-2.3.0-py3-none-any.whl",
+  "cand": "hvac-2.4.0-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 67,
+   "identical": 67,
+   "new_tag": "v2.4.0",
+   "old_tag": "v2.3.0",
+   "repository": "github.com/hvac/hvac",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.6
+ },
+ {
+  "package": "pyserial",
+  "version": "3.5",
+  "base": "pyserial-3.4-py2.py3-none-any.whl",
+  "cand": "pyserial-3.5-py2.py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 26,
+   "identical": 26,
+   "new_tag": "v3.5",
+   "old_tag": "v3.4",
+   "repository": "github.com/pyserial/pyserial",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.4
+ },
+ {
+  "package": "jpype1",
+  "version": "1.8.1",
+  "base": "jpype1-1.7.1-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+  "cand": "jpype1-1.8.1-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 31,
+   "identical": 31,
+   "new_tag": "v1.8.1",
+   "old_tag": "v1.7.1",
+   "repository": "github.com/jpype-project/jpype",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.8
+ },
+ {
+  "package": "cel-python",
+  "version": "0.5.0",
+  "base": "cel_python-0.4.0-py3-none-any.whl",
+  "cand": "cel_python-0.5.0-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "status": "the previous release names no GitHub or GitLab repository"
+  },
+  "findings": [],
+  "secs": 0.0
+ },
+ {
+  "package": "pebble",
+  "version": "5.2.3",
+  "base": "pebble-5.2.2-py3-none-any.whl",
+  "cand": "pebble-5.2.3-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 18,
+   "identical": 18,
+   "new_tag": "5.2.3",
+   "old_tag": "5.2.2",
+   "repository": "github.com/noxdafox/pebble",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.4
+ },
+ {
+  "package": "gevent",
+  "version": "26.9.0",
+  "base": "gevent-26.8.0-cp312-cp312-manylinux_2_28_x86_64.whl",
+  "cand": "gevent-26.9.0-cp312-cp312-manylinux_2_28_x86_64.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 262,
+   "identical": 262,
+   "new_tag": "26.9.0",
+   "old_tag": "26.8.0",
+   "repository": "github.com/gevent/gevent",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 3.4
+ },
+ {
+  "package": "ansicolors",
+  "version": "1.1.8",
+  "base": "ansicolors-1.1.7-py2.py3-none-any.whl",
+  "cand": "ansicolors-1.1.8-py2.py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "repository": "github.com/jonathaneunice/colors",
+   "status": "no tag for 1.1.8 in github.com/jonathaneunice/colors"
+  },
+  "findings": [],
+  "secs": 0.4
+ },
+ {
+  "package": "cymem",
+  "version": "2.0.16",
+  "base": "cymem-2.0.13-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+  "cand": "cymem-2.0.16-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 3,
+   "identical": 3,
+   "new_tag": "release-v2.0.16",
+   "old_tag": "release-v2.0.13",
+   "repository": "github.com/explosion/cymem",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.1
+ },
+ {
+  "package": "livekit",
+  "version": "0.2.3",
+  "base": "livekit-0.2.2-py3-none-any.whl",
+  "cand": "livekit-0.2.3-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 20,
+   "identical": 20,
+   "new_tag": "v0.2.3",
+   "old_tag": "v0.2.2",
+   "repository": "github.com/livekit/client-sdk-python",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 3.7
+ },
+ {
+  "package": "elementpath",
+  "version": "5.1.4",
+  "base": "elementpath-5.1.3-py3-none-any.whl",
+  "cand": "elementpath-5.1.4-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 69,
+   "identical": 69,
+   "new_tag": "v5.1.4",
+   "old_tag": "v5.1.3",
+   "repository": "github.com/sissaschool/elementpath",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 2.4
+ },
+ {
+  "package": "pickleshare",
+  "version": "0.7.5",
+  "base": "pickleshare-0.7.4-py2.py3-none-any.whl",
+  "cand": "pickleshare-0.7.5-py2.py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 1,
+   "identical": 1,
+   "new_tag": "0.7.5",
+   "old_tag": "0.7.4",
+   "repository": "github.com/pickleshare/pickleshare",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.1
+ },
+ {
+  "package": "argparse",
+  "version": "1.4.0",
+  "base": "argparse-1.3.0-py2.py3-none-any.whl",
+  "cand": "argparse-1.4.0-py2.py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "status": "the previous release names no GitHub or GitLab repository"
+  },
+  "findings": [],
+  "secs": 0.0
+ },
+ {
+  "package": "validators",
+  "version": "0.36.0",
+  "base": "validators-0.35.0-py3-none-any.whl",
+  "cand": "validators-0.36.0-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 32,
+   "identical": 32,
+   "new_tag": "0.36.0",
+   "old_tag": "0.35.0",
+   "repository": "github.com/python-validators/validators",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.3
+ },
+ {
+  "package": "entrypoints",
+  "version": "0.4.2",
+  "base": "entrypoints-0.4.1-py3-none-any.whl",
+  "cand": "entrypoints-0.4.2-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 1,
+   "identical": 1,
+   "new_tag": "0.4.2",
+   "old_tag": "0.4.1",
+   "repository": "github.com/takluyver/entrypoints",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.1
+ },
+ {
+  "package": "firebase-admin",
+  "version": "7.8.0",
+  "base": "firebase_admin-7.7.0-py3-none-any.whl",
+  "cand": "firebase_admin-7.8.0-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 33,
+   "identical": 33,
+   "new_tag": "v7.8.0",
+   "old_tag": "v7.7.0",
+   "repository": "github.com/firebase/firebase-admin-python",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.6
+ },
+ {
+  "package": "ipdb",
+  "version": "0.13.13",
+  "base": "ipdb-0.13.12-py3-none-any.whl",
+  "cand": "ipdb-0.13.13-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 3,
+   "identical": 3,
+   "new_tag": "0.13.13",
+   "old_tag": "0.13.12",
+   "repository": "github.com/gotcha/ipdb",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.2
+ },
+ {
+  "package": "pip-tools",
+  "version": "7.7.0",
+  "base": "pip_tools-7.6.2-py3-none-any.whl",
+  "cand": "pip_tools-7.7.0-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 33,
+   "identical": 33,
+   "new_tag": "v7.7.0",
+   "old_tag": "v7.6.2",
+   "repository": "github.com/jazzband/pip-tools",
+   "status": "compared"
+  },
+  "findings": [
+   [
+    "medium",
+    "source.repository-changed",
+    "<source>",
+    "metadata now names github.com/pypa/pip-tools as the repository; the previous release named github.com/jazzband/pip-tools, which is what was compared"
+   ]
+  ],
+  "secs": 2.5
+ },
+ {
+  "package": "extract-msg",
+  "version": "0.58.3",
+  "base": "extract_msg-0.58.2-py3-none-any.whl",
+  "cand": "extract_msg-0.58.3-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 88,
+   "identical": 88,
+   "new_tag": "v0.58.3",
+   "old_tag": "v0.58.2",
+   "repository": "github.com/teammsgextractor/msg-extractor",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 3.1
+ },
+ {
+  "package": "adlfs",
+  "version": "2026.8.0",
+  "base": "adlfs-2026.5.0-py3-none-any.whl",
+  "cand": "adlfs-2026.8.0-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "status": "the previous release names no GitHub or GitLab repository"
+  },
+  "findings": [],
+  "secs": 0.0
+ },
+ {
+  "package": "peft",
+  "version": "0.22.0",
+  "base": "peft-0.21.3-py3-none-any.whl",
+  "cand": "peft-0.22.0-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 255,
+   "identical": 255,
+   "new_tag": "v0.22.0",
+   "old_tag": "v0.21.3",
+   "repository": "github.com/huggingface/peft",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 12.8
+ },
+ {
+  "package": "langchain-community",
+  "version": "0.4.2",
+  "base": "langchain_community-0.4.1-py3-none-any.whl",
+  "cand": "langchain_community-0.4.2-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "repository": "github.com/langchain-ai/langchain-community",
+   "status": "no tag for 0.4.2 in github.com/langchain-ai/langchain-community"
+  },
+  "findings": [],
+  "secs": 1.0
+ },
+ {
+  "package": "protobuf-py",
+  "version": "0.7.0",
+  "base": "protobuf_py-0.6.0-py3-none-any.whl",
+  "cand": "protobuf_py-0.7.0-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "new_tag": "v0.7.0",
+   "old_tag": "v0.6.0",
+   "repository": "github.com/bufbuild/protobuf-py",
+   "status": "the wheel has no Python files to compare"
+  },
+  "findings": [],
+  "secs": 11.0
+ },
+ {
+  "package": "bytecode",
+  "version": "0.19.2",
+  "base": "bytecode-0.19.1-py3-none-any.whl",
+  "cand": "bytecode-0.19.2-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 1,
+   "compared": 8,
+   "identical": 7,
+   "new_tag": "0.19.2",
+   "old_tag": "0.19.1",
+   "repository": "github.com/matthieudartiailh/bytecode",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 2.3
+ },
+ {
+  "package": "types-pytz",
+  "version": "2026.6.0.20261206",
+  "base": "types_pytz-2026.6.0.20261202-py3-none-any.whl",
+  "cand": "types_pytz-2026.6.0.20261206-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "repository": "github.com/python/typeshed",
+   "status": "no tag for 2026.6.0.20261206 in github.com/python/typeshed"
+  },
+  "findings": [],
+  "secs": 0.7
+ },
+ {
+  "package": "ollama",
+  "version": "0.6.5",
+  "base": "ollama-0.6.4-py3-none-any.whl",
+  "cand": "ollama-0.6.5-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 4,
+   "identical": 4,
+   "new_tag": "v0.6.5",
+   "old_tag": "v0.6.4",
+   "repository": "github.com/ollama/ollama-python",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.3
+ },
+ {
+  "package": "pyinstaller-hooks-contrib",
+  "version": "2026.11",
+  "base": "pyinstaller_hooks_contrib-2026.10-py3-none-any.whl",
+  "cand": "pyinstaller_hooks_contrib-2026.11-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 722,
+   "identical": 722,
+   "new_tag": "v2026.11",
+   "old_tag": "v2026.10",
+   "repository": "github.com/pyinstaller/pyinstaller-hooks-contrib",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 2.1
+ },
+ {
+  "package": "asyncer",
+  "version": "0.0.20",
+  "base": "asyncer-0.0.19-py3-none-any.whl",
+  "cand": "asyncer-0.0.20-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 3,
+   "identical": 3,
+   "new_tag": "0.0.20",
+   "old_tag": "0.0.19",
+   "repository": "github.com/fastapi/asyncer",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.6
+ },
+ {
+  "package": "ua-parser",
+  "version": "1.0.2",
+  "base": "ua_parser-1.0.1-py3-none-any.whl",
+  "cand": "ua_parser-1.0.2-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 12,
+   "identical": 12,
+   "new_tag": "1.0.2",
+   "old_tag": "1.0.1",
+   "repository": "github.com/ua-parser/uap-python",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.7
+ },
+ {
+  "package": "ppft",
+  "version": "1.7.8",
+  "base": "ppft-1.7.7-py3-none-any.whl",
+  "cand": "ppft-1.7.8-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 1,
+   "compared": 28,
+   "identical": 27,
+   "new_tag": "1.7.8",
+   "old_tag": "1.7.7",
+   "repository": "github.com/uqfoundation/ppft",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.4
+ },
+ {
+  "package": "cachebox",
+  "version": "6.2.11",
+  "base": "cachebox-6.2.10-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+  "cand": "cachebox-6.2.11-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 4,
+   "identical": 4,
+   "new_tag": "v6.2.11",
+   "old_tag": "v6.2.10",
+   "repository": "github.com/awolverp/cachebox",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.4
+ },
+ {
+  "package": "openai-agents",
+  "version": "0.26.2",
+  "base": "openai_agents-0.26.1-py3-none-any.whl",
+  "cand": "openai_agents-0.26.2-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 313,
+   "identical": 313,
+   "new_tag": "v0.26.2",
+   "old_tag": "v0.26.1",
+   "repository": "github.com/openai/openai-agents-python",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 8.0
+ },
+ {
+  "package": "pygithub",
+  "version": "2.11.0",
+  "base": "pygithub-2.10.0-py3-none-any.whl",
+  "cand": "pygithub-2.11.0-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 182,
+   "identical": 182,
+   "new_tag": "v2.11.0",
+   "old_tag": "v2.10.0",
+   "repository": "github.com/pygithub/pygithub",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 6.0
+ },
+ {
+  "package": "python-calamine",
+  "version": "0.10.0",
+  "base": "python_calamine-0.9.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+  "cand": "python_calamine-0.10.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 1,
+   "identical": 1,
+   "new_tag": "v0.10.0",
+   "old_tag": "v0.9.1",
+   "repository": "github.com/dimastbk/python-calamine",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 2.5
+ },
+ {
+  "package": "uritools",
+  "version": "7.0.3",
+  "base": "uritools-7.0.2-py3-none-any.whl",
+  "cand": "uritools-7.0.3-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 1,
+   "identical": 1,
+   "new_tag": "v7.0.3",
+   "old_tag": "v7.0.2",
+   "repository": "github.com/tkem/uritools",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.1
+ },
+ {
+  "package": "pytest-runner",
+  "version": "6.0.1",
+  "base": "pytest_runner-6.0.0-py3-none-any.whl",
+  "cand": "pytest_runner-6.0.1-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 1,
+   "identical": 1,
+   "new_tag": "v6.0.1",
+   "old_tag": "v6.0.0",
+   "repository": "github.com/pytest-dev/pytest-runner",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.1
+ },
+ {
+  "package": "msoffcrypto-tool",
+  "version": "6.1.0",
+  "base": "msoffcrypto_tool-6.0.0-py3-none-any.whl",
+  "cand": "msoffcrypto_tool-6.1.0-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 16,
+   "identical": 16,
+   "new_tag": "v6.1.0",
+   "old_tag": "v6.0.0",
+   "repository": "github.com/nolze/msoffcrypto-tool",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.6
+ },
+ {
+  "package": "unidiff",
+  "version": "1.0.1",
+  "base": "unidiff-1.0.0-py3-none-any.whl",
+  "cand": "unidiff-1.0.1-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 6,
+   "identical": 6,
+   "new_tag": "v1.0.1",
+   "old_tag": "v1.0.0",
+   "repository": "github.com/matiasb/python-unidiff",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.3
+ },
+ {
+  "package": "ansible-core",
+  "version": "2.22.1",
+  "base": "ansible_core-2.22.0-py3-none-any.whl",
+  "cand": "ansible_core-2.22.1-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 3,
+   "compared": 761,
+   "identical": 758,
+   "new_tag": "v2.22.1",
+   "old_tag": "v2.22.0",
+   "repository": "github.com/ansible/ansible",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 3.2
+ },
+ {
+  "package": "fasteners",
+  "version": "0.20",
+  "base": "fasteners-0.19-py3-none-any.whl",
+  "cand": "fasteners-0.20-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 10,
+   "identical": 10,
+   "new_tag": "0.20",
+   "old_tag": "0.19",
+   "repository": "github.com/harlowja/fasteners",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 2.0
+ },
+ {
+  "package": "wandb",
+  "version": "0.21.0",
+  "base": "wandb-0.20.1-py3-none-any.whl",
+  "cand": "wandb-0.21.0-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 838,
+   "identical": 838,
+   "new_tag": "v0.21.0",
+   "old_tag": "v0.20.1",
+   "repository": "github.com/wandb/wandb",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 55.9
+ },
+ {
+  "package": "gcloud-aio-auth",
+  "version": "5.6.1",
+  "base": "gcloud_aio_auth-5.6.0-py3-none-any.whl",
+  "cand": "gcloud_aio_auth-5.6.1-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "repository": "github.com/talkiq/gcloud-aio",
+   "status": "no tag for 5.6.1 in github.com/talkiq/gcloud-aio"
+  },
+  "findings": [],
+  "secs": 0.6
+ },
+ {
+  "package": "mando",
+  "version": "0.8.2",
+  "base": "mando-0.8.1-py2.py3-none-any.whl",
+  "cand": "mando-0.8.2-py2.py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "status": "the previous release names no GitHub or GitLab repository"
+  },
+  "findings": [],
+  "secs": 0.0
+ },
+ {
+  "package": "aws-xray-sdk",
+  "version": "2.16.0",
+  "base": "aws_xray_sdk-2.15.0-py2.py3-none-any.whl",
+  "cand": "aws_xray_sdk-2.16.0-py2.py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 90,
+   "identical": 90,
+   "new_tag": "2.16.0",
+   "old_tag": "2.15.0",
+   "repository": "github.com/aws/aws-xray-sdk-python",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.5
+ },
+ {
+  "package": "parameterized",
+  "version": "0.9.0",
+  "base": "parameterized-0.8.1-py2.py3-none-any.whl",
+  "cand": "parameterized-0.9.0-py2.py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 3,
+   "identical": 3,
+   "new_tag": "v0.9.0",
+   "old_tag": "v0.8.1",
+   "repository": "github.com/wolever/parameterized",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.3
+ },
+ {
+  "package": "openapi-schema-validator",
+  "version": "0.9.0",
+  "base": "openapi_schema_validator-0.8.1-py3-none-any.whl",
+  "cand": "openapi_schema_validator-0.9.0-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 11,
+   "identical": 11,
+   "new_tag": "0.9.0",
+   "old_tag": "0.8.1",
+   "repository": "github.com/python-openapi/openapi-schema-validator",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 2.5
+ },
+ {
+  "package": "agate",
+  "version": "1.14.2",
+  "base": "agate-1.14.1-py3-none-any.whl",
+  "cand": "agate-1.14.2-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 100,
+   "identical": 100,
+   "new_tag": "1.14.2",
+   "old_tag": "1.14.1",
+   "repository": "github.com/wireservice/agate",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.5
+ },
+ {
+  "package": "pyrfc3339",
+  "version": "2.1.2",
+  "base": "pyrfc3339-2.1.1-py3-none-any.whl",
+  "cand": "pyrfc3339-2.1.2-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 3,
+   "identical": 3,
+   "new_tag": "v2.1.2",
+   "old_tag": "v2.1.1",
+   "repository": "github.com/kurtraschke/pyrfc3339",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.2
+ },
+ {
+  "package": "tinyhtml5",
+  "version": "2.1.0",
+  "base": "tinyhtml5-2.0.0-py3-none-any.whl",
+  "cand": "tinyhtml5-2.1.0-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 6,
+   "identical": 6,
+   "new_tag": "2.1.0",
+   "old_tag": "2.0.0",
+   "repository": "github.com/courtbouillon/tinyhtml5",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 2.0
+ },
+ {
+  "package": "gspread",
+  "version": "6.2.1",
+  "base": "gspread-6.2.0-py3-none-any.whl",
+  "cand": "gspread-6.2.1-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 10,
+   "identical": 10,
+   "new_tag": "v6.2.1",
+   "old_tag": "v6.2.0",
+   "repository": "github.com/burnash/gspread",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.7
+ },
+ {
+  "package": "confluent-kafka",
+  "version": "2.16.2",
+  "base": "confluent_kafka-2.16.1-cp312-cp312-manylinux_2_28_x86_64.whl",
+  "cand": "confluent_kafka-2.16.2-cp312-cp312-manylinux_2_28_x86_64.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 131,
+   "identical": 131,
+   "new_tag": "v2.16.2",
+   "old_tag": "v2.16.1",
+   "repository": "github.com/confluentinc/confluent-kafka-python",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 2.1
+ },
+ {
+  "package": "appdirs",
+  "version": "1.4.4",
+  "base": "appdirs-1.4.3-py2.py3-none-any.whl",
+  "cand": "appdirs-1.4.4-py2.py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 1,
+   "identical": 1,
+   "new_tag": "1.4.4",
+   "old_tag": "1.4.3",
+   "repository": "github.com/activestate/appdirs",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.6
+ },
+ {
+  "package": "google-cloud-translate",
+  "version": "3.28.0",
+  "base": "google_cloud_translate-3.27.0-py3-none-any.whl",
+  "cand": "google_cloud_translate-3.28.0-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "new_tag": "google-cloud-translate-v3.28.0",
+   "old_tag": "google-cloud-translate-v3.27.0",
+   "repository": "github.com/googleapis/google-cloud-python",
+   "status": "source archive holds more Python code than the size limit"
+  },
+  "findings": [],
+  "secs": 45.9
+ },
+ {
+  "package": "bandit",
+  "version": "1.9.4",
+  "base": "bandit-1.9.3-py3-none-any.whl",
+  "cand": "bandit-1.9.4-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 65,
+   "identical": 65,
+   "new_tag": "1.9.4",
+   "old_tag": "1.9.3",
+   "repository": "github.com/pycqa/bandit",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 2.3
+ },
+ {
+  "package": "swebench",
+  "version": "5.0.2",
+  "base": "swebench-5.0.1-py3-none-any.whl",
+  "cand": "swebench-5.0.2-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "old_tag": "v5.0.1",
+   "repository": "github.com/swe-bench/swe-bench",
+   "status": "no tag for 5.0.2 in github.com/swe-bench/swe-bench"
+  },
+  "findings": [
+   [
+    "medium",
+    "source.no-tag",
+    "<source>",
+    "github.com/swe-bench/swe-bench has no tag for 5.0.2; 5.0.1 was tagged v5.0.1"
+   ]
+  ],
+  "secs": 0.5
+ },
+ {
+  "package": "mkdocs",
+  "version": "1.6.1",
+  "base": "mkdocs-1.6.0-py3-none-any.whl",
+  "cand": "mkdocs-1.6.1-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 30,
+   "identical": 30,
+   "new_tag": "1.6.1",
+   "old_tag": "1.6.0",
+   "repository": "github.com/mkdocs/mkdocs",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 6.7
+ },
+ {
+  "package": "typer-slim",
+  "version": "0.24.0",
+  "base": "typer_slim-0.23.2-py3-none-any.whl",
+  "cand": "typer_slim-0.24.0-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "new_tag": "0.24.0",
+   "old_tag": "0.23.2",
+   "repository": "github.com/fastapi/typer",
+   "status": "the wheel has no Python files to compare"
+  },
+  "findings": [],
+  "secs": 2.5
+ },
+ {
+  "package": "jupyterlab",
+  "version": "4.6.7",
+  "base": "jupyterlab-4.6.6-py3-none-any.whl",
+  "cand": "jupyterlab-4.6.7-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 44,
+   "identical": 44,
+   "new_tag": "v4.6.7",
+   "old_tag": "v4.6.6",
+   "repository": "github.com/jupyterlab/jupyterlab",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 27.8
+ },
+ {
+  "package": "fastapi-cloud-cli",
+  "version": "0.29.1",
+  "base": "fastapi_cloud_cli-0.29.0-py3-none-any.whl",
+  "cand": "fastapi_cloud_cli-0.29.1-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 90,
+   "identical": 90,
+   "new_tag": "0.29.1",
+   "old_tag": "0.29.0",
+   "repository": "github.com/fastapilabs/fastapi-cloud-cli",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.6
+ },
+ {
+  "package": "resvg-py",
+  "version": "0.5.0",
+  "base": "resvg_py-0.4.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+  "cand": "resvg_py-0.5.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 1,
+   "identical": 0,
+   "new_tag": "0.5.0",
+   "old_tag": "0.4.0",
+   "repository": "github.com/baseplate-admin/resvg-py",
+   "status": "no file of the wheel matches the tagged source; not compared"
+  },
+  "findings": [],
+  "secs": 3.8
+ },
+ {
+  "package": "twilio",
+  "version": "9.14.0",
+  "base": "twilio-9.13.1-py2.py3-none-any.whl",
+  "cand": "twilio-9.14.0-py2.py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 773,
+   "identical": 773,
+   "new_tag": "9.14.0",
+   "old_tag": "9.13.1",
+   "repository": "github.com/twilio/twilio-python",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 3.1
+ },
+ {
+  "package": "pdf2image",
+  "version": "1.17.1",
+  "base": "pdf2image-1.17.0-py3-none-any.whl",
+  "cand": "pdf2image-1.17.1-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 5,
+   "identical": 5,
+   "new_tag": "v1.17.1",
+   "old_tag": "v1.17.0",
+   "repository": "github.com/belval/pdf2image",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 3.3
+ },
+ {
+  "package": "fastparquet",
+  "version": "2026.11.0",
+  "base": "fastparquet-2026.9.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+  "cand": "fastparquet-2026.11.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+  "source_match": {
+   "already_mismatching": 1,
+   "compared": 17,
+   "identical": 16,
+   "new_tag": "2026.11.0",
+   "old_tag": "2026.9.0",
+   "repository": "github.com/dask/fastparquet",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 28.6
+ },
+ {
+  "package": "cairosvg",
+  "version": "2.9.1",
+  "base": "cairosvg-2.9.0-py3-none-any.whl",
+  "cand": "cairosvg-2.9.1-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 17,
+   "identical": 17,
+   "new_tag": "2.9.1",
+   "old_tag": "2.9.0",
+   "repository": "github.com/kozea/cairosvg",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 3.9
+ },
+ {
+  "package": "rdflib",
+  "version": "7.6.0",
+  "base": "rdflib-7.5.0-py3-none-any.whl",
+  "cand": "rdflib-7.6.0-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 132,
+   "identical": 132,
+   "new_tag": "7.6.0",
+   "old_tag": "7.5.0",
+   "repository": "github.com/rdflib/rdflib",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 4.5
+ },
+ {
+  "package": "pip-api",
+  "version": "0.0.35",
+  "base": "pip_api-0.0.34-py3-none-any.whl",
+  "cand": "pip_api-0.0.35-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 33,
+   "identical": 33,
+   "new_tag": "0.0.35",
+   "old_tag": "0.0.34",
+   "repository": "github.com/di/pip-api",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.3
+ },
+ {
+  "package": "texttable",
+  "version": "1.7.5",
+  "base": "texttable-1.7.4-py2.py3-none-any.whl",
+  "cand": "texttable-1.7.5-py2.py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 1,
+   "identical": 1,
+   "new_tag": "v1.7.5",
+   "old_tag": "v1.7.4",
+   "repository": "github.com/foutaise/texttable",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.3
+ },
+ {
+  "package": "poetry-plugin-export",
+  "version": "1.10.2",
+  "base": "poetry_plugin_export-1.10.1-py3-none-any.whl",
+  "cand": "poetry_plugin_export-1.10.2-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 5,
+   "identical": 5,
+   "new_tag": "1.10.2",
+   "old_tag": "1.10.1",
+   "repository": "github.com/python-poetry/poetry-plugin-export",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.4
+ },
+ {
+  "package": "scantree",
+  "version": "0.0.4",
+  "base": "scantree-0.0.3-py3-none-any.whl",
+  "cand": "scantree-0.0.4-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 1,
+   "compared": 8,
+   "identical": 7,
+   "new_tag": "v0.0.4",
+   "old_tag": "v0.0.3",
+   "repository": "github.com/andhus/scantree",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.3
+ },
+ {
+  "package": "realtime",
+  "version": "2.34.1",
+  "base": "realtime-2.34.0-py3-none-any.whl",
+  "cand": "realtime-2.34.1-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 15,
+   "identical": 15,
+   "new_tag": "v2.34.1",
+   "old_tag": "v2.34.0",
+   "repository": "github.com/supabase/supabase-py",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.6
+ },
+ {
+  "package": "django-cors-headers",
+  "version": "4.9.0",
+  "base": "django_cors_headers-4.8.0-py3-none-any.whl",
+  "cand": "django_cors_headers-4.9.0-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 6,
+   "identical": 6,
+   "new_tag": "4.9.0",
+   "old_tag": "4.8.0",
+   "repository": "github.com/adamchainz/django-cors-headers",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.3
+ },
+ {
+  "package": "crashtest",
+  "version": "0.4.1",
+  "base": "crashtest-0.4.0-py3-none-any.whl",
+  "cand": "crashtest-0.4.1-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 10,
+   "identical": 10,
+   "new_tag": "0.4.1",
+   "old_tag": "0.4.0",
+   "repository": "github.com/sdispater/crashtest",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.3
+ },
+ {
+  "package": "time-machine",
+  "version": "3.6.0",
+  "base": "time_machine-3.5.1-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+  "cand": "time_machine-3.6.0-cp312-cp312-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 3,
+   "identical": 3,
+   "new_tag": "3.6.0",
+   "old_tag": "3.5.1",
+   "repository": "github.com/adamchainz/time-machine",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.4
+ },
+ {
+  "package": "tld",
+  "version": "0.13.2",
+  "base": "tld-0.13.1-py2.py3-none-any.whl",
+  "cand": "tld-0.13.2-py2.py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 14,
+   "identical": 14,
+   "new_tag": "0.13.2",
+   "old_tag": "0.13.1",
+   "repository": "github.com/barseghyanartur/tld",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.5
+ },
+ {
+  "package": "pcodedmp",
+  "version": "1.2.6",
+  "base": "pcodedmp-1.2.5-py2.py3-none-any.whl",
+  "cand": "pcodedmp-1.2.6-py2.py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 1,
+   "identical": 1,
+   "new_tag": "1.2.6",
+   "old_tag": "v1.2.5",
+   "repository": "github.com/bontchev/pcodedmp",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.3
+ },
+ {
+  "package": "autobahn",
+  "version": "26.11.2",
+  "base": "autobahn-26.11.1-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+  "cand": "autobahn-26.11.2-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 208,
+   "identical": 208,
+   "new_tag": "v26.11.2",
+   "old_tag": "v26.11.1",
+   "repository": "github.com/crossbario/autobahn-python",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 4.3
+ },
+ {
+  "package": "yamllint",
+  "version": "1.38.0",
+  "base": "yamllint-1.37.1-py3-none-any.whl",
+  "cand": "yamllint-1.38.0-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 32,
+   "identical": 32,
+   "new_tag": "v1.38.0",
+   "old_tag": "v1.37.1",
+   "repository": "github.com/adrienverge/yamllint",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.7
+ },
+ {
+  "package": "binaryornot",
+  "version": "0.6.0",
+  "base": "binaryornot-0.5.0-py3-none-any.whl",
+  "cand": "binaryornot-0.6.0-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 5,
+   "identical": 5,
+   "new_tag": "v0.6.0",
+   "old_tag": "v0.5.0",
+   "repository": "github.com/binaryornot/binaryornot",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.5
+ },
+ {
+  "package": "diskcache",
+  "version": "5.6.3",
+  "base": "diskcache-5.6.1-py3-none-any.whl",
+  "cand": "diskcache-5.6.3-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 7,
+   "identical": 7,
+   "new_tag": "v5.6.3",
+   "old_tag": "v5.6.1",
+   "repository": "github.com/grantjenks/python-diskcache",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.6
+ },
+ {
+  "package": "skops",
+  "version": "0.16.0",
+  "base": "skops-0.15.0-py3-none-any.whl",
+  "cand": "skops-0.16.0-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 44,
+   "identical": 43,
+   "new_tag": "v0.16.0",
+   "old_tag": "v0.15",
+   "repository": "github.com/skops-dev/skops",
+   "status": "compared"
+  },
+  "findings": [
+   [
+    "medium",
+    "source.mismatch",
+    "skops/_version.py",
+    "is not in the tagged source (github.com/skops-dev/skops at tag v0.16.0); the previous release had no such mismatch at this path"
+   ]
+  ],
+  "secs": 1.7
+ },
+ {
+  "package": "openinference-instrumentation",
+  "version": "0.1.84",
+  "base": "openinference_instrumentation-0.1.83-py3-none-any.whl",
+  "cand": "openinference_instrumentation-0.1.84-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "repository": "github.com/arize-ai/openinference",
+   "status": "no tag for 0.1.84 in github.com/arize-ai/openinference"
+  },
+  "findings": [],
+  "secs": 0.6
+ },
+ {
+  "package": "pytest-repeat",
+  "version": "0.9.4",
+  "base": "pytest_repeat-0.9.3-py3-none-any.whl",
+  "cand": "pytest_repeat-0.9.4-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 1,
+   "identical": 1,
+   "new_tag": "v0.9.4",
+   "old_tag": "v0.9.3",
+   "repository": "github.com/pytest-dev/pytest-repeat",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.7
+ },
+ {
+  "package": "flexparser",
+  "version": "0.4",
+  "base": "flexparser-0.3.1-py3-none-any.whl",
+  "cand": "flexparser-0.4-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 8,
+   "identical": 8,
+   "new_tag": "0.4",
+   "old_tag": "0.3.1",
+   "repository": "github.com/hgrecco/flexparser",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.2
+ },
+ {
+  "package": "parsimonious",
+  "version": "0.11.0",
+  "base": "parsimonious-0.10.0-py3-none-any.whl",
+  "cand": "parsimonious-0.11.0-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "old_tag": "0.10.0",
+   "repository": "github.com/erikrose/parsimonious",
+   "status": "no tag for 0.11.0 in github.com/erikrose/parsimonious"
+  },
+  "findings": [
+   [
+    "medium",
+    "source.no-tag",
+    "<source>",
+    "github.com/erikrose/parsimonious has no tag for 0.11.0; 0.10.0 was tagged 0.10.0"
+   ]
+  ],
+  "secs": 0.6
+ },
+ {
+  "package": "pylint",
+  "version": "4.1.5",
+  "base": "pylint-4.1.4-py3-none-any.whl",
+  "cand": "pylint-4.1.5-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 189,
+   "identical": 189,
+   "new_tag": "v4.1.5",
+   "old_tag": "v4.1.4",
+   "repository": "github.com/pylint-dev/pylint",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 2.1
+ },
+ {
+  "package": "azure-common",
+  "version": "1.1.28",
+  "base": "azure_common-1.1.27-py2.py3-none-any.whl",
+  "cand": "azure_common-1.1.28-py2.py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 8,
+   "identical": 8,
+   "new_tag": "azure-common_1.1.28",
+   "old_tag": "azure-common_1.1.27",
+   "repository": "github.com/azure/azure-sdk-for-python",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 128.2
+ },
+ {
+  "package": "thrift",
+  "version": "0.25.0",
+  "base": "thrift-0.24.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+  "cand": "thrift-0.25.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "status": "the previous release names no GitHub or GitLab repository"
+  },
+  "findings": [],
+  "secs": 0.0
+ },
+ {
+  "package": "cloudevents",
+  "version": "2.2.0",
+  "base": "cloudevents-2.1.0-py3-none-any.whl",
+  "cand": "cloudevents-2.2.0-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 56,
+   "identical": 56,
+   "new_tag": "2.2.0",
+   "old_tag": "2.1.0",
+   "repository": "github.com/cloudevents/sdk-python",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.7
+ },
+ {
+  "package": "google-cloud-tasks",
+  "version": "2.26.0",
+  "base": "google_cloud_tasks-2.25.0-py3-none-any.whl",
+  "cand": "google_cloud_tasks-2.26.0-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "new_tag": "google-cloud-tasks-v2.26.0",
+   "old_tag": "google-cloud-tasks-v2.25.0",
+   "repository": "github.com/googleapis/google-cloud-python",
+   "status": "source archive holds more Python code than the size limit"
+  },
+  "findings": [],
+  "secs": 48.2
+ },
+ {
+  "package": "python3-saml",
+  "version": "1.16.0",
+  "base": "python3_saml-1.15.0-py2-none-any.whl",
+  "cand": "python3_saml-1.16.0-py2-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 17,
+   "identical": 17,
+   "new_tag": "v1.16.0",
+   "old_tag": "v1.15.0",
+   "repository": "github.com/saml-toolkits/python3-saml",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.8
+ },
+ {
+  "package": "pgpy",
+  "version": "0.5.4",
+  "base": "PGPy-0.5.3-py2.py3-none-any.whl",
+  "cand": "PGPy-0.5.4-py2.py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 17,
+   "identical": 17,
+   "new_tag": "v0.5.4",
+   "old_tag": "v0.5.3",
+   "repository": "github.com/securityinnovation/pgpy",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 3.0
+ },
+ {
+  "package": "tblib",
+  "version": "3.2.2",
+  "base": "tblib-3.2.1-py3-none-any.whl",
+  "cand": "tblib-3.2.2-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 3,
+   "identical": 3,
+   "new_tag": "v3.2.2",
+   "old_tag": "v3.2.1",
+   "repository": "github.com/ionelmc/python-tblib",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.4
+ },
+ {
+  "package": "opencensus-context",
+  "version": "0.1.3",
+  "base": "opencensus_context-0.1.2-py2.py3-none-any.whl",
+  "cand": "opencensus_context-0.1.3-py2.py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "old_tag": "0.1.2",
+   "repository": "github.com/census-instrumentation/opencensus-python",
+   "status": "no tag for 0.1.3 in github.com/census-instrumentation/opencensus-python"
+  },
+  "findings": [
+   [
+    "medium",
+    "source.no-tag",
+    "<source>",
+    "github.com/census-instrumentation/opencensus-python has no tag for 0.1.3; 0.1.2 was tagged 0.1.2"
+   ]
+  ],
+  "secs": 0.6
+ },
+ {
+  "package": "swifter",
+  "version": "1.0.9",
+  "base": "swifter-1.0.8-py3-none-any.whl",
+  "cand": "swifter-1.0.9-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 6,
+   "identical": 6,
+   "new_tag": "1.0.9",
+   "old_tag": "1.0.8",
+   "repository": "github.com/jmcarpenter2/swifter",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 2.7
+ },
+ {
+  "package": "hiredis",
+  "version": "3.5.0",
+  "base": "hiredis-3.4.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+  "cand": "hiredis-3.5.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 2,
+   "identical": 2,
+   "new_tag": "v3.5.0",
+   "old_tag": "v3.4.2",
+   "repository": "github.com/redis/hiredis-py",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.3
+ },
+ {
+  "package": "obstore",
+  "version": "0.12.1",
+  "base": "obstore-0.12.0-cp311-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+  "cand": "obstore-0.12.1-cp311-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "status": "the previous release names no GitHub or GitLab repository"
+  },
+  "findings": [],
+  "secs": 0.2
+ },
+ {
+  "package": "natsort",
+  "version": "8.4.0",
+  "base": "natsort-8.3.1-py3-none-any.whl",
+  "cand": "natsort-8.4.0-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 10,
+   "identical": 10,
+   "new_tag": "8.4.0",
+   "old_tag": "8.3.1",
+   "repository": "github.com/sethmmorton/natsort",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.5
+ },
+ {
+  "package": "mlflow-skinny",
+  "version": "3.18.1",
+  "base": "mlflow_skinny-3.18.0-py3-none-any.whl",
+  "cand": "mlflow_skinny-3.18.1-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 37,
+   "compared": 1274,
+   "identical": 1237,
+   "new_tag": "v3.18.1",
+   "old_tag": "v3.18.0",
+   "repository": "github.com/mlflow/mlflow",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 235.2
+ },
+ {
+  "package": "types-redis",
+  "version": "4.6.0.20241004",
+  "base": "types_redis-4.6.0.20240903-py3-none-any.whl",
+  "cand": "types_redis-4.6.0.20241004-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "repository": "github.com/python/typeshed",
+   "status": "no tag for 4.6.0.20241004 in github.com/python/typeshed"
+  },
+  "findings": [],
+  "secs": 0.7
+ },
+ {
+  "package": "instructor",
+  "version": "1.18.0",
+  "base": "instructor-1.17.0-py3-none-any.whl",
+  "cand": "instructor-1.18.0-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 214,
+   "identical": 214,
+   "new_tag": "v1.18.0",
+   "old_tag": "v1.17.0",
+   "repository": "github.com/567-labs/instructor",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 76.8
+ },
+ {
+  "package": "opt-einsum",
+  "version": "3.4.0",
+  "base": "opt_einsum-3.3.0-py3-none-any.whl",
+  "cand": "opt_einsum-3.4.0-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 1,
+   "compared": 27,
+   "identical": 26,
+   "new_tag": "v3.4.0",
+   "old_tag": "v3.3.0",
+   "repository": "github.com/dgasmith/opt_einsum",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 2.7
+ },
+ {
+  "package": "xarray",
+  "version": "2026.12.0",
+  "base": "xarray-2026.9.0-py3-none-any.whl",
+  "cand": "xarray-2026.12.0-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 195,
+   "identical": 195,
+   "new_tag": "v2026.12.0",
+   "old_tag": "v2026.09.0",
+   "repository": "github.com/pydata/xarray",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 3.0
+ },
+ {
+  "package": "rasterio",
+  "version": "1.5.2",
+  "base": "rasterio-1.5.1-cp312-cp312-manylinux_2_28_x86_64.whl",
+  "cand": "rasterio-1.5.2-cp312-cp312-manylinux_2_28_x86_64.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 57,
+   "identical": 57,
+   "new_tag": "1.5.2",
+   "old_tag": "1.5.1",
+   "repository": "github.com/rasterio/rasterio",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 10.2
+ },
+ {
+  "package": "aws-msk-iam-sasl-signer-python",
+  "version": "1.0.2",
+  "base": "aws_msk_iam_sasl_signer_python-1.0.1-py2.py3-none-any.whl",
+  "cand": "aws_msk_iam_sasl_signer_python-1.0.2-py2.py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 3,
+   "identical": 3,
+   "new_tag": "v1.0.2",
+   "old_tag": "v1.0.1",
+   "repository": "github.com/aws/aws-msk-iam-sasl-signer-python",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.2
+ },
+ {
+  "package": "torchvision",
+  "version": "0.29.1",
+  "base": "torchvision-0.29.0-cp312-cp312-manylinux_2_28_x86_64.whl",
+  "cand": "torchvision-0.29.1-cp312-cp312-manylinux_2_28_x86_64.whl",
+  "source_match": {
+   "already_mismatching": 1,
+   "compared": 185,
+   "identical": 184,
+   "new_tag": "v0.29.1",
+   "old_tag": "v0.29.0",
+   "repository": "github.com/pytorch/vision",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 15.3
+ },
+ {
+  "package": "cchardet",
+  "version": "2.4.1",
+  "base": "cchardet-2.4.0-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+  "cand": "cchardet-2.4.1-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 3,
+   "identical": 3,
+   "new_tag": "v2.4.1",
+   "old_tag": "v2.4.0",
+   "repository": "github.com/pyyoshi/cchardet",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.6
+ },
+ {
+  "package": "pyppmd",
+  "version": "1.3.3",
+  "base": "pyppmd-1.3.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+  "cand": "pyppmd-1.3.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 3,
+   "identical": 3,
+   "new_tag": "v1.3.3",
+   "old_tag": "v1.3.2",
+   "repository": "github.com/miurahr/pyppmd",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 3.4
+ },
+ {
+  "package": "granian",
+  "version": "2.8.10",
+  "base": "granian-2.8.9-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+  "cand": "granian-2.8.10-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 24,
+   "identical": 24,
+   "new_tag": "v2.8.10",
+   "old_tag": "v2.8.9",
+   "repository": "github.com/emmett-framework/granian",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 2.8
+ },
+ {
+  "package": "metricflow",
+  "version": "0.214.0",
+  "base": "metricflow-0.213.0-py3-none-any.whl",
+  "cand": "metricflow-0.214.0-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 501,
+   "identical": 501,
+   "new_tag": "v0.214.0",
+   "old_tag": "v0.213.0",
+   "repository": "github.com/dbt-labs/metricflow",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 6.2
+ },
+ {
+  "package": "aliyun-trace",
+  "version": "1.0.3",
+  "base": "aliyun_trace-1.0.2-py3-none-any.whl",
+  "cand": "aliyun_trace-1.0.3-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "status": "the previous release names no GitHub or GitLab repository"
+  },
+  "findings": [],
+  "secs": 0.0
+ },
+ {
+  "package": "zopfli",
+  "version": "0.4.3",
+  "base": "zopfli-0.4.2-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+  "cand": "zopfli-0.4.3-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+  "source_match": {
+   "already_mismatching": 1,
+   "compared": 5,
+   "identical": 4,
+   "new_tag": "v0.4.3",
+   "old_tag": "v0.4.2",
+   "repository": "github.com/fonttools/py-zopfli",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.3
+ },
+ {
+  "package": "mlflow",
+  "version": "3.18.1",
+  "base": "mlflow-3.18.0-py3-none-any.whl",
+  "cand": "mlflow-3.18.1-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 37,
+   "compared": 1274,
+   "identical": 1237,
+   "new_tag": "v3.18.1",
+   "old_tag": "v3.18.0",
+   "repository": "github.com/mlflow/mlflow",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 186.7
+ },
+ {
+  "package": "burner-redis",
+  "version": "0.1.7",
+  "base": "burner_redis-0.1.6-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+  "cand": "burner_redis-0.1.7-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "repository": "github.com/prefecthq/burner-redis",
+   "status": "github.com/prefecthq/burner-redis: cannot list tags: http status: 401"
+  },
+  "findings": [],
+  "secs": 0.4
+ },
+ {
+  "package": "pypika",
+  "version": "0.51.1",
+  "base": "pypika-0.51.0-py2.py3-none-any.whl",
+  "cand": "pypika-0.51.1-py2.py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 15,
+   "identical": 15,
+   "new_tag": "v0.51.1",
+   "old_tag": "v0.51.0",
+   "repository": "github.com/kayak/pypika",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.9
+ },
+ {
+  "package": "coloredlogs",
+  "version": "15.0.1",
+  "base": "coloredlogs-15.0-py2.py3-none-any.whl",
+  "cand": "coloredlogs-15.0.1-py2.py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "status": "the previous release names no GitHub or GitLab repository"
+  },
+  "findings": [],
+  "secs": 0.0
+ },
+ {
+  "package": "jaydebeapi",
+  "version": "1.2.3",
+  "base": "JayDeBeApi-1.2.2-py2-none-any.whl",
+  "cand": "JayDeBeApi-1.2.3-py2-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 1,
+   "identical": 1,
+   "new_tag": "v1.2.3",
+   "old_tag": "v1.2.2",
+   "repository": "github.com/baztian/jaydebeapi",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.2
+ },
+ {
+  "package": "bitarray",
+  "version": "3.12.5",
+  "base": "bitarray-3.12.4-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+  "cand": "bitarray-3.12.5-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 7,
+   "identical": 7,
+   "new_tag": "3.12.5",
+   "old_tag": "3.12.4",
+   "repository": "github.com/ilanschnell/bitarray",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 2.6
+ },
+ {
+  "package": "polyfactory",
+  "version": "3.5.0",
+  "base": "polyfactory-3.4.0-py3-none-any.whl",
+  "cand": "polyfactory-3.5.0-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 36,
+   "identical": 36,
+   "new_tag": "v3.5.0",
+   "old_tag": "v3.4.0",
+   "repository": "github.com/litestar-org/polyfactory",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.5
+ },
+ {
+  "package": "jsonlines",
+  "version": "4.0.0",
+  "base": "jsonlines-3.1.0-py3-none-any.whl",
+  "cand": "jsonlines-4.0.0-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 2,
+   "identical": 2,
+   "new_tag": "4.0.0",
+   "old_tag": "3.1.0",
+   "repository": "github.com/wbolster/jsonlines",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.2
+ },
+ {
+  "package": "langfuse",
+  "version": "5.3.0",
+  "base": "langfuse-5.2.0-py3-none-any.whl",
+  "cand": "langfuse-5.3.0-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 583,
+   "identical": 583,
+   "new_tag": "v5.3.0",
+   "old_tag": "v5.2.0",
+   "repository": "github.com/langfuse/langfuse-python",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 2.1
+ },
+ {
+  "package": "tree-sitter-typescript",
+  "version": "0.23.2",
+  "base": "tree_sitter_typescript-0.23.0-cp39-abi3-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+  "cand": "tree_sitter_typescript-0.23.2-cp39-abi3-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 1,
+   "identical": 1,
+   "new_tag": "v0.23.2",
+   "old_tag": "v0.23.0",
+   "repository": "github.com/tree-sitter/tree-sitter-typescript",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 2.0
+ },
+ {
+  "package": "pyzipper",
+  "version": "0.4.0",
+  "base": "pyzipper-0.3.6-py2.py3-none-any.whl",
+  "cand": "pyzipper-0.4.0-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 4,
+   "identical": 4,
+   "new_tag": "v0.4.0",
+   "old_tag": "v0.3.6",
+   "repository": "github.com/danifus/pyzipper",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 2.4
+ },
+ {
+  "package": "pandas-gbq",
+  "version": "0.35.5",
+  "base": "pandas_gbq-0.35.4-py3-none-any.whl",
+  "cand": "pandas_gbq-0.35.5-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "new_tag": "pandas-gbq-v0.35.5",
+   "old_tag": "pandas-gbq-v0.35.4",
+   "repository": "github.com/googleapis/google-cloud-python",
+   "status": "source archive holds more Python code than the size limit"
+  },
+  "findings": [],
+  "secs": 46.6
+ },
+ {
+  "package": "fastar",
+  "version": "0.12.0",
+  "base": "fastar-0.11.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+  "cand": "fastar-0.12.0-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 1,
+   "identical": 0,
+   "new_tag": "v0.12.0",
+   "old_tag": "v0.11.0",
+   "repository": "github.com/doctorjohn/fastar",
+   "status": "no file of the wheel matches the tagged source; not compared"
+  },
+  "findings": [],
+  "secs": 1.3
+ },
+ {
+  "package": "ujson",
+  "version": "6.1.0",
+  "base": "ujson-6.0.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+  "cand": "ujson-6.1.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "new_tag": "6.1.0",
+   "old_tag": "6.0.0",
+   "repository": "github.com/ultrajson/ultrajson",
+   "status": "the wheel has no Python files to compare"
+  },
+  "findings": [],
+  "secs": 5.7
+ },
+ {
+  "package": "jsonschema-rs",
+  "version": "0.65.0",
+  "base": "jsonschema_rs-0.64.1-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+  "cand": "jsonschema_rs-0.65.0-cp310-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "repository": "github.com/stranger6667/jsonschema",
+   "status": "no tag for 0.65.0 in github.com/stranger6667/jsonschema"
+  },
+  "findings": [],
+  "secs": 0.8
+ },
+ {
+  "package": "ray",
+  "version": "2.61.0",
+  "base": "ray-2.60.1-cp312-cp312-manylinux2014_x86_64.whl",
+  "cand": "ray-2.61.0-cp312-cp312-manylinux2014_x86_64.whl",
+  "source_match": {
+   "already_mismatching": 224,
+   "compared": 2475,
+   "identical": 2249,
+   "new_tag": "ray-2.61.0",
+   "old_tag": "ray-2.60.1",
+   "repository": "github.com/ray-project/ray",
+   "status": "compared"
+  },
+  "findings": [
+   [
+    "medium",
+    "source.mismatch",
+    "ray/core/generated/annotation_event_pb2.py",
+    "is not in the tagged source (github.com/ray-project/ray at tag ray-2.61.0); the previous release had no such mismatch at this path"
+   ],
+   [
+    "medium",
+    "source.mismatch",
+    "ray/core/generated/annotation_event_pb2_grpc.py",
+    "is not in the tagged source (github.com/ray-project/ray at tag ray-2.61.0); the previous release had no such mismatch at this path"
+   ]
+  ],
+  "secs": 162.7
+ },
+ {
+  "package": "python-engineio",
+  "version": "4.15.2",
+  "base": "python_engineio-4.15.1-py3-none-any.whl",
+  "cand": "python_engineio-4.15.2-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "status": "the previous release names no GitHub or GitLab repository"
+  },
+  "findings": [],
+  "secs": 0.0
+ },
+ {
+  "package": "jupyter-server",
+  "version": "2.21.1",
+  "base": "jupyter_server-2.21.0-py3-none-any.whl",
+  "cand": "jupyter_server-2.21.1-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 72,
+   "identical": 72,
+   "new_tag": "v2.21.1",
+   "old_tag": "v2.21.0",
+   "repository": "github.com/jupyter-server/jupyter_server",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.8
+ },
+ {
+  "package": "azure-servicebus",
+  "version": "7.15.0",
+  "base": "azure_servicebus-7.14.3-py3-none-any.whl",
+  "cand": "azure_servicebus-7.15.0-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 114,
+   "identical": 114,
+   "new_tag": "azure-servicebus_7.15.0",
+   "old_tag": "azure-servicebus_7.14.3",
+   "repository": "github.com/azure/azure-sdk-for-python",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 123.0
+ },
+ {
+  "package": "pyelftools",
+  "version": "0.33",
+  "base": "pyelftools-0.32-py3-none-any.whl",
+  "cand": "pyelftools-0.33-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 1,
+   "compared": 49,
+   "identical": 48,
+   "new_tag": "v0.33",
+   "old_tag": "v0.32",
+   "repository": "github.com/eliben/pyelftools",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 14.9
+ },
+ {
+  "package": "langgraph-checkpoint-postgres",
+  "version": "3.2.1",
+  "base": "langgraph_checkpoint_postgres-3.2.0-py3-none-any.whl",
+  "cand": "langgraph_checkpoint_postgres-3.2.1-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "repository": "github.com/langchain-ai/langgraph",
+   "status": "no tag for 3.2.1 in github.com/langchain-ai/langgraph"
+  },
+  "findings": [],
+  "secs": 0.7
+ },
+ {
+  "package": "netaddr",
+  "version": "1.3.0",
+  "base": "netaddr-1.2.1-py3-none-any.whl",
+  "cand": "netaddr-1.3.0-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 48,
+   "identical": 48,
+   "new_tag": "1.3.0",
+   "old_tag": "1.2.1",
+   "repository": "github.com/netaddr/netaddr",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 3.8
+ },
+ {
+  "package": "django-celery-beat",
+  "version": "2.9.0",
+  "base": "django_celery_beat-2.8.1-py3-none-any.whl",
+  "cand": "django_celery_beat-2.9.0-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 32,
+   "identical": 32,
+   "new_tag": "v2.9.0",
+   "old_tag": "v2.8.1",
+   "repository": "github.com/celery/django-celery-beat",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.5
+ },
+ {
+  "package": "bottle",
+  "version": "0.13.5",
+  "base": "bottle-0.13.4-py2.py3-none-any.whl",
+  "cand": "bottle-0.13.5-py2.py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 1,
+   "compared": 2,
+   "identical": 1,
+   "new_tag": "0.13.5",
+   "old_tag": "0.13.4",
+   "repository": "github.com/bottlepy/bottle",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.8
+ },
+ {
+  "package": "cdp-use",
+  "version": "1.4.5",
+  "base": "cdp_use-1.4.4-py3-none-any.whl",
+  "cand": "cdp_use-1.4.5-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "status": "the previous release names no GitHub or GitLab repository"
+  },
+  "findings": [],
+  "secs": 0.1
+ },
+ {
+  "package": "aiomysql",
+  "version": "0.3.2",
+  "base": "aiomysql-0.3.1-py3-none-any.whl",
+  "cand": "aiomysql-0.3.2-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 29,
+   "identical": 28,
+   "new_tag": "v0.3.2",
+   "repository": "github.com/aio-libs/aiomysql",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.2
+ },
+ {
+  "package": "geopandas",
+  "version": "1.2.1",
+  "base": "geopandas-1.2.0-py3-none-any.whl",
+  "cand": "geopandas-1.2.1-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 1,
+   "compared": 70,
+   "identical": 69,
+   "new_tag": "v1.2.1",
+   "old_tag": "v1.2.0",
+   "repository": "github.com/geopandas/geopandas",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 7.7
+ },
+ {
+  "package": "python-frontmatter",
+  "version": "1.3.0",
+  "base": "python_frontmatter-1.2.0-py3-none-any.whl",
+  "cand": "python_frontmatter-1.3.0-py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 4,
+   "identical": 4,
+   "new_tag": "v1.3.0",
+   "old_tag": "v1.2.0",
+   "repository": "github.com/eyeseast/python-frontmatter",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 1.3
+ },
+ {
+  "package": "slack-bolt",
+  "version": "1.31.1",
+  "base": "slack_bolt-1.31.0-py2.py3-none-any.whl",
+  "cand": "slack_bolt-1.31.1-py2.py3-none-any.whl",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 234,
+   "identical": 234,
+   "new_tag": "v1.31.1",
+   "old_tag": "v1.31.0",
+   "repository": "github.com/slackapi/bolt-python",
+   "status": "compared"
+  },
+  "findings": [],
+  "secs": 2.2
+ }
+]

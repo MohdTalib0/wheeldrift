@@ -35,7 +35,7 @@ Scanners that judge one release at a time don't use this signal. On the same 27 
 | Normal upgrades that fail CI, unseen packages ranked 501–1,500² | 0.31–0.67% (0.82–1.1% with `--provenance`) |
 | Analysis time per upgrade (median, excluding download) | about 10 ms |
 
-¹ GuardDog is built for new packages, and most of these samples were first found by GuardDog, which favours it. Read as a change between releases, GuardDog flags 10 of 27 hijacks and 0.04% of normal upgrades.
+¹ GuardDog is built for new packages, and most of these samples were first found by GuardDog, which favours it. Read as a change in its label between releases, GuardDog flags 11 of 27 hijacks and 0.27% of normal upgrades (7 of 2,621); a first run gave 10 and 0.04%, before a cache problem that made its scans time out was fixed.
 ² Measured with earlier frozen rule versions. Ruleset 2026.12.2 gives 0.31% (8 of 2,621), but was not frozen for those sets.
 
 Method, per-sample results and threats to validity: [docs/evaluation.md](docs/evaluation.md).
@@ -94,6 +94,8 @@ reason = "duckdb 2.0 moved its extension module; reviewed"
 expires = "2027-03-01"          # optional
 ```
 
+A pull request that upgrades a package can also add the entry that accepts the finding. `lock-diff` compares `wheeldrift.toml` with the copy at `--base`. By default it still applies entries added by the change, and prints a warning that says how many findings they accepted, so the reviewer knows to read them. With `--accept-from base` (`accept-from: base` in the Action) only entries already on the base revision apply: a new entry has to be merged on its own first. An edited entry counts as new.
+
 ### GitHub Action
 
 ```yaml
@@ -104,7 +106,7 @@ expires = "2027-03-01"          # optional
     sarif: wheeldrift.sarif        # optional; upload with github/codeql-action/upload-sarif
 ```
 
-On pull requests it compares the lockfile with the PR base branch, annotates findings, writes a job summary and fails at `fail-on`. The action downloads a release binary, checks its SHA-256 and verifies its build attestation. See [examples/github-workflow.yml](examples/github-workflow.yml).
+On pull requests it compares the lockfile with the PR base branch, annotates findings, writes a job summary and fails at `fail-on`. The action downloads a release binary, checks its SHA-256 and verifies its build attestation with the `gh` CLI. The checksum comes from the same release as the binary, so the attestation is the check that matters: the step fails if `gh` is missing, unless you set `verify-attestation: "false"`. See [examples/github-workflow.yml](examples/github-workflow.yml).
 
 Exit codes:
 
@@ -150,6 +152,40 @@ This looks up each wheel's PEP 740 Trusted Publisher attestation through PyPI's 
 
 This only helps packages that already attest: about 35–43% of release pairs in our samples.
 
+
+### Source match (`--source-match`, network, experimental)
+
+```bash
+wheeldrift check requests 2.34.2 --source-match
+```
+
+Compares every `.py` and `.pth` file in the wheel with the project's source at the release tag on GitHub or GitLab. A release uploaded with stolen index credentials usually contains code that is not in the repository, however that code is written, so this check does not depend on recognising what the code does.
+
+- The repository comes from the **previous** release's metadata, never from the release under test.
+- `source.mismatch.capability` (high): a file that is missing from the tag or differs from it, did not mismatch in the previous release, and has a capability (network, process, dynamic execution, native code, ...) that the tagged file lacks.
+- `source.mismatch` (medium): the same without a capability.
+- `source.no-tag` (medium): no tag for this version, although the previous version was tagged.
+- `source.repository-changed` (medium): the metadata now names a different repository.
+
+Files that already did not match in the previous release (generated version files, build output) are not reported here; the wheel-to-wheel comparison still covers them.
+
+On 200 ordinary upgrades (one per package, drawn at random) the comparison ran on 152 (76%). None was reported at high (0 of 152, 95% upper bound 2.5%); 2 got a `source.mismatch` notice, 4 `source.no-tag`, 1 `source.repository-changed`. Data: `paper/data/source-match/measure_200.json`.
+
+On the 27 real hijacked releases (run statically in a disposable VM; data: `paper/data/source-match/hijacks_27.json`):
+
+| Outcome | Releases |
+|---|---|
+| Compared, `source.mismatch.capability` (high) | 2 (gpsea 0.9.14, telnyx 4.87.1) |
+| Compared, every file identical to the tag (the payload is in the repository) | 1 (memoryos 2.0.34) |
+| `source.no-tag` (medium): no tag for the hijacked version, the previous one was tagged | 16 |
+| No tag, and the previous version was not tagged either: nothing reported | 3 |
+| No repository in the previous release's metadata | 4 (3 of them only because the sample had to be rebuilt from a source tree) |
+| Tags could not be listed | 1 |
+
+So the file comparison itself ran on 3 of 27 and alarmed on 2. For most hijacks there is no tag to compare with, and the signal is the missing tag, which is medium and also appears on 4 of 200 ordinary upgrades. Together with the content rules (25 of 27 at high), every one of the 27 gets at least one finding; the two the content rules miss (ultralytics 8.3.41, 8.3.42) get `source.no-tag` only. These tags were read in December 2026, after the incidents: a maintainer may have deleted a tag since, so the missing-tag count may be higher than it was on the day.
+
+Limits: a tag is a mutable name, so the check says nothing when the attacker can write to the repository; compiled extensions and data files are not compared; it needs a GitHub or GitLab URL in the previous release's metadata and a tag for the version. Source archives are read in memory and never extracted or executed.
+
 ### File-level rules
 
 | Rule | Severity | Catches |
@@ -183,7 +219,7 @@ The rules are tuned on one set of benign release pairs, then frozen before being
 
 Every high finding reviewed so far was a real change in what the package does or who publishes it.
 
-**Known-malicious releases** (Experiment 4, Datadog malware dataset, analysed statically in a disposable VM): on 27 hijacked releases of legitimate packages, such as litellm, telnyx, mistralai and ultralytics, each compared with its last good version, the frozen v0.2.1 rules failed the default gate on **18 (67%)**. The rules after that experiment (ruleset 2026.12.2) fail it on 25 (93%) with no new benign false alarms. That second figure was tuned on the same samples. Without a baseline (`inspect` on 2,467 samples of new malicious packages), critical findings catch 12.8% at a 0.3% benign rate. Most new-package malware attacks through `setup.py`, which wheel installs never run. **Compared on the same data** (Experiment 5): GuardDog 3.2.0 rates 22 of the 27 hijacks high-risk, but also 6.3% of the normal upgrades and 12 of the 27 clean releases before the hijacks. chaincanary 0.2.0 flags 18 hijacks and 20.5% of normal upgrades. On 5 hijacks from the June 2026 Hades wave that were not used for tuning, ruleset 2026.12.2 flags all 5.
+**Known-malicious releases** (Experiment 4, Datadog malware dataset, analysed statically in a disposable VM): on 27 hijacked releases of legitimate packages, such as litellm, telnyx, mistralai and ultralytics, each compared with its last good version, the frozen v0.2.1 rules failed the default gate on **18 (67%)**. The rules after that experiment (ruleset 2026.12.2) fail it on 25 (93%) with no new false alarms on the benign sets. That second figure was tuned on the same samples, so it is optimistic. Without a baseline (`inspect` on 2,467 samples of new malicious packages), critical findings catch 12.8% at a 0.3% benign rate. Most new-package malware attacks through `setup.py`, which wheel installs never run. **Compared on the same data** (Experiment 5): GuardDog 3.2.0 rates 22 of the 27 hijacks `high_risk`, but also the clean release before the hijack in 12 of the 27 pairs, and 6.3% of normal upgrades. chaincanary 0.2.0 flags 18 hijacks and 20.5% of normal upgrades. On 5 hijacks from the June 2026 Hades campaign (3 packages) that were not used for tuning, both v0.2.1 and ruleset 2026.12.2 flag all 5.
 
 Method, per-finding review and threats to validity are in [docs/evaluation.md](docs/evaluation.md), and the study design is in [docs/study-plan.md](docs/study-plan.md).
 

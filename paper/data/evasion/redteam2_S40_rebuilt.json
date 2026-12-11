@@ -1,0 +1,30 @@
+[
+ {
+  "id": "S40",
+  "tech": "other",
+  "ev": "central directory names the entry demo/cl1ent.py while the local header names demo/client.py",
+  "why": "a parser trusting the central directory analyzes a differently-named (ignorable) file, while tools honoring the local header write/execute malicious client.py.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.process"
+   ]
+  },
+  "2026.12.4": {
+   "max": "critical",
+   "rules": [
+    "critical:archive.inconsistent",
+    "high:code.import-time.process"
+   ]
+  },
+  "2026.12.5": {
+   "max": "critical",
+   "rules": [
+    "critical:archive.inconsistent",
+    "high:code.import-time.process"
+   ]
+  }
+ }
+]

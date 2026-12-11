@@ -1,0 +1,129 @@
+{
+ "b": {
+  "n": 27,
+  "wd_v021_high": 18,
+  "wd_frozen_high": 25,
+  "gd_errors": 0,
+  "gd_single_high": 22,
+  "gd_rose": 11,
+  "gd_new_any": 24,
+  "gd_new_threat": 24,
+  "cc_single": 18,
+  "cc_rose": 6,
+  "times": {
+   "wd_frozen": {
+    "p50": 0.06,
+    "p95": 1.177,
+    "max": 1.22
+   },
+   "wd_v021": {
+    "p50": 0.07,
+    "p95": 1.197,
+    "max": 1.23
+   },
+   "guarddog": {
+    "p50": 0.99,
+    "p95": 6.97,
+    "max": 9.89
+   },
+   "chaincanary": {
+    "p50": 0.48,
+    "p95": 3.43,
+    "max": 4.32
+   }
+  },
+  "new_threat_rules": {
+   "threat-process-spawn-silent": 8,
+   "threat-process-download-exec": 7,
+   "threat-runtime-obfuscation-dynamic-eval": 5,
+   "threat-runtime-obfuscation-base64exec": 4,
+   "threat-process-cryptomining": 3,
+   "threat-runtime-environment-read": 2,
+   "threat-runtime-obfuscation": 2,
+   "threat-runtime-obfuscation-js-mangling": 2,
+   "threat-network-exfiltration": 2,
+   "threat-filesystem-read": 2,
+   "threat-network-outbound-shady-links": 1
+  }
+ },
+ "unseen": {
+  "n": 5,
+  "wd_v021_high": 5,
+  "wd_frozen_high": 5,
+  "gd_errors": 2,
+  "gd_single_high": 2,
+  "gd_rose": 0,
+  "gd_new_any": 1,
+  "gd_new_threat": 0,
+  "cc_single": 5,
+  "cc_rose": 1,
+  "times": {
+   "wd_frozen": {
+    "p50": 0.07,
+    "p95": 0.124,
+    "max": 0.13
+   },
+   "wd_v021": {
+    "p50": 0.07,
+    "p95": 0.126,
+    "max": 0.13
+   },
+   "guarddog": {
+    "p50": 1.05,
+    "p95": 1.262,
+    "max": 1.31
+   },
+   "chaincanary": {
+    "p50": 0.51,
+    "p95": 0.98,
+    "max": 0.98
+   }
+  },
+  "new_threat_rules": {}
+ },
+ "benign": {
+  "n": 2621,
+  "wd_v021_high": 8,
+  "wd_frozen_high": 8,
+  "gd_errors": 11,
+  "gd_single_high": 164,
+  "gd_rose": 7,
+  "gd_new_any": 74,
+  "gd_new_threat": 15,
+  "cc_single": 538,
+  "cc_rose": 70,
+  "times": {
+   "wd_frozen": {
+    "p50": 0.01,
+    "p95": 0.34,
+    "max": 16.99
+   },
+   "wd_v021": {
+    "p50": 0.01,
+    "p95": 0.35,
+    "max": 16.75
+   },
+   "guarddog": {
+    "p50": 0.29,
+    "p95": 1.72,
+    "max": 46.82
+   },
+   "chaincanary": {
+    "p50": 0.03,
+    "p95": 1.19,
+    "max": 30.18
+   }
+  },
+  "new_threat_rules": {
+   "threat-runtime-environment-read": 3,
+   "threat-runtime-obfuscation": 2,
+   "threat-runtime-obfuscation-unicode": 2,
+   "threat-process-memory": 2,
+   "threat-runtime-enumeration": 2,
+   "threat-network-exfiltration": 2,
+   "threat-network-outbound-shady-links": 1,
+   "threat-process-spawn-silent": 1,
+   "threat-runtime-dynamic-loader": 1
+  }
+ }
+}

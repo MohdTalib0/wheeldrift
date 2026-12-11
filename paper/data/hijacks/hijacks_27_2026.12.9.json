@@ -1,0 +1,348 @@
+[
+ {
+  "package": "durabletask",
+  "version": "1.4.1",
+  "baseline": "1.4.0",
+  "layout": "wheel",
+  "ruleset": "2026.12.9",
+  "max": "high",
+  "high_rules": [
+   "code.import-time.network",
+   "code.import-time.process"
+  ]
+ },
+ {
+  "package": "durabletask",
+  "version": "1.4.2",
+  "baseline": "1.4.0",
+  "layout": "wheel",
+  "ruleset": "2026.12.9",
+  "max": "high",
+  "high_rules": [
+   "code.import-time.network",
+   "code.import-time.process"
+  ]
+ },
+ {
+  "package": "durabletask",
+  "version": "1.4.3",
+  "baseline": "1.4.0",
+  "layout": "wheel",
+  "ruleset": "2026.12.9",
+  "max": "high",
+  "high_rules": [
+   "code.import-time.network",
+   "code.import-time.process"
+  ]
+ },
+ {
+  "package": "elementary-data",
+  "version": "0.23.3",
+  "baseline": "0.23.2",
+  "layout": "wheel",
+  "ruleset": "2026.12.9",
+  "max": "critical",
+  "high_rules": [
+   "startup-hook.pth-import"
+  ]
+ },
+ {
+  "package": "gpsea",
+  "version": "0.9.14",
+  "baseline": "0.9.13",
+  "layout": "wheel",
+  "ruleset": "2026.12.9",
+  "max": "critical",
+  "high_rules": [
+   "record.mismatch",
+   "startup-hook.pth-import"
+  ]
+ },
+ {
+  "package": "guardrails-ai",
+  "version": "0.10.1",
+  "baseline": "0.10.0",
+  "layout": "wheel",
+  "ruleset": "2026.12.9",
+  "max": "high",
+  "high_rules": [
+   "code.import-time.network",
+   "code.import-time.process"
+  ]
+ },
+ {
+  "package": "lightning",
+  "version": "2.6.2",
+  "baseline": "2.6.1",
+  "layout": "wheel",
+  "ruleset": "2026.12.9",
+  "max": "high",
+  "high_rules": [
+   "code.import-time.process",
+   "code.new-capability.run-dropped-file"
+  ]
+ },
+ {
+  "package": "lightning",
+  "version": "2.6.3",
+  "baseline": "2.6.1",
+  "layout": "wheel",
+  "ruleset": "2026.12.9",
+  "max": "high",
+  "high_rules": [
+   "code.import-time.process",
+   "code.new-capability.run-dropped-file"
+  ]
+ },
+ {
+  "package": "litellm",
+  "version": "1.82.7",
+  "baseline": "1.82.6",
+  "layout": "sdist",
+  "ruleset": "2026.12.9",
+  "max": "critical",
+  "high_rules": [
+   "code.import-time.encoded-code",
+   "code.import-time.ip-url",
+   "code.import-time.network",
+   "code.import-time.process",
+   "code.import-time.run-dropped-file",
+   "code.import-time.secrets-and-network",
+   "opaque-data.new"
+  ]
+ },
+ {
+  "package": "litellm",
+  "version": "1.82.8",
+  "baseline": "1.82.6",
+  "layout": "wheel",
+  "ruleset": "2026.12.9",
+  "max": "critical",
+  "high_rules": [
+   "code.import-time.encoded-code",
+   "code.import-time.ip-url",
+   "code.import-time.network",
+   "code.import-time.process",
+   "code.import-time.run-dropped-file",
+   "code.import-time.secrets-and-network",
+   "startup-hook.pth-import"
+  ]
+ },
+ {
+  "package": "memoryos",
+  "version": "2.0.34",
+  "baseline": "2.0.33",
+  "layout": "wheel",
+  "ruleset": "2026.12.9",
+  "max": "high",
+  "high_rules": [
+   "code.import-time.process",
+   "code.import-time.run-dropped-file",
+   "code.new-capability.run-dropped-file",
+   "native-code.new"
+  ]
+ },
+ {
+  "package": "mflux-streamlit",
+  "version": "0.0.3",
+  "baseline": "0.0.2",
+  "layout": "wheel",
+  "ruleset": "2026.12.9",
+  "max": "critical",
+  "high_rules": [
+   "record.mismatch",
+   "startup-hook.pth-import"
+  ]
+ },
+ {
+  "package": "mflux-streamlit",
+  "version": "0.0.4",
+  "baseline": "0.0.2",
+  "layout": "wheel",
+  "ruleset": "2026.12.9",
+  "max": "critical",
+  "high_rules": [
+   "record.mismatch",
+   "startup-hook.pth-import"
+  ]
+ },
+ {
+  "package": "mistralai",
+  "version": "2.4.6",
+  "baseline": "2.4.5",
+  "layout": "wheel",
+  "ruleset": "2026.12.9",
+  "max": "high",
+  "high_rules": [
+   "code.import-time.ip-url",
+   "code.import-time.process"
+  ]
+ },
+ {
+  "package": "num2words",
+  "version": "0.5.15",
+  "baseline": "0.5.14",
+  "layout": "wheel",
+  "ruleset": "2026.12.9",
+  "max": "critical",
+  "high_rules": [
+   "native-code.disguised"
+  ]
+ },
+ {
+  "package": "num2words",
+  "version": "0.5.16",
+  "baseline": "0.5.14",
+  "layout": "wheel",
+  "ruleset": "2026.12.9",
+  "max": "critical",
+  "high_rules": [
+   "native-code.disguised"
+  ]
+ },
+ {
+  "package": "ppkt2synergy",
+  "version": "0.1.1",
+  "baseline": "0.1.0",
+  "layout": "wheel",
+  "ruleset": "2026.12.9",
+  "max": "critical",
+  "high_rules": [
+   "record.mismatch",
+   "startup-hook.pth-import"
+  ]
+ },
+ {
+  "package": "pyphetools",
+  "version": "0.9.120",
+  "baseline": "0.9.119",
+  "layout": "wheel",
+  "ruleset": "2026.12.9",
+  "max": "critical",
+  "high_rules": [
+   "record.mismatch",
+   "startup-hook.pth-import"
+  ]
+ },
+ {
+  "package": "telnyx",
+  "version": "4.87.1",
+  "baseline": "4.87.0",
+  "layout": "wheel",
+  "ruleset": "2026.12.9",
+  "max": "high",
+  "high_rules": [
+   "code.import-time.encoded-code",
+   "code.import-time.ip-url",
+   "code.import-time.network",
+   "code.import-time.process"
+  ]
+ },
+ {
+  "package": "telnyx",
+  "version": "4.87.2",
+  "baseline": "4.87.0",
+  "layout": "wheel",
+  "ruleset": "2026.12.9",
+  "max": "critical",
+  "high_rules": [
+   "code.import-time.encoded-code",
+   "code.import-time.ip-url",
+   "code.import-time.network",
+   "code.import-time.process",
+   "code.import-time.secrets-and-network"
+  ]
+ },
+ {
+  "package": "ultralytics",
+  "version": "8.3.41",
+  "baseline": "8.3.40",
+  "layout": "wheel",
+  "ruleset": "2026.12.9",
+  "max": "high",
+  "high_rules": [
+   "code.new-capability.run-dropped-file"
+  ]
+ },
+ {
+  "package": "ultralytics",
+  "version": "8.3.42",
+  "baseline": "8.3.40",
+  "layout": "wheel",
+  "ruleset": "2026.12.9",
+  "max": "high",
+  "high_rules": [
+   "code.new-capability.run-dropped-file"
+  ]
+ },
+ {
+  "package": "ultralytics",
+  "version": "8.3.45",
+  "baseline": "8.3.44",
+  "layout": "wheel",
+  "ruleset": "2026.12.9",
+  "max": "high",
+  "high_rules": [
+   "code.import-time.process"
+  ]
+ },
+ {
+  "package": "ultralytics",
+  "version": "8.3.46",
+  "baseline": "8.3.44",
+  "layout": "wheel",
+  "ruleset": "2026.12.9",
+  "max": "high",
+  "high_rules": [
+   "code.import-time.process"
+  ]
+ },
+ {
+  "package": "xinference",
+  "version": "2.6.0",
+  "baseline": "2.5.0",
+  "layout": "wheel",
+  "ruleset": "2026.12.9",
+  "max": "critical",
+  "high_rules": [
+   "code.import-time.encoded-code",
+   "code.import-time.ip-url",
+   "code.import-time.network",
+   "code.import-time.process",
+   "code.import-time.secrets-and-network",
+   "record.mismatch"
+  ]
+ },
+ {
+  "package": "xinference",
+  "version": "2.6.1",
+  "baseline": "2.5.0",
+  "layout": "tree",
+  "ruleset": "2026.12.9",
+  "max": "critical",
+  "high_rules": [
+   "code.import-time.decode-exec",
+   "code.import-time.dynamic-exec",
+   "code.import-time.encoded-code",
+   "code.import-time.ip-url",
+   "code.import-time.network",
+   "code.import-time.process",
+   "code.import-time.secrets-and-network"
+  ]
+ },
+ {
+  "package": "xinference",
+  "version": "2.6.2",
+  "baseline": "2.5.0",
+  "layout": "tree",
+  "ruleset": "2026.12.9",
+  "max": "critical",
+  "high_rules": [
+   "code.import-time.encoded-code",
+   "code.import-time.ip-url",
+   "code.import-time.network",
+   "code.import-time.process",
+   "code.import-time.secrets-and-network"
+  ]
+ }
+]

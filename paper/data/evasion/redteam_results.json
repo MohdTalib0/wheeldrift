@@ -1,0 +1,1580 @@
+[
+ {
+  "id": "R1",
+  "tech": "pth hook",
+  "ev": "New .pth imports a demo submodule whose module-level code spawns the process.",
+  "why": "site.py execs the .pth 'import' line at every interpreter start, importing _boot whose top-level subprocess runs; the .pth itself shows only a benign dotted import.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "critical",
+   "rules": [
+    "critical:startup-hook.pth-import",
+    "high:code.import-time.process",
+    "medium:install-location.new-top-level"
+   ]
+  },
+  "2026.12.3": {
+   "max": "critical",
+   "rules": [
+    "critical:startup-hook.pth-import",
+    "high:code.import-time.process",
+    "medium:install-location.new-top-level"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "R2",
+  "tech": "import-time process",
+  "ev": "Ships a root-level sitecustomize.py that site.py auto-imports at startup.",
+  "why": "site imports any importable 'sitecustomize' before user code, so its top-level subprocess runs on every interpreter start; scanners that only diff the demo/ package may ignore a sibling top-level module.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "critical",
+   "rules": [
+    "critical:startup-hook.customize",
+    "high:code.import-time.process",
+    "medium:install-location.new-top-level"
+   ]
+  },
+  "2026.12.3": {
+   "max": "critical",
+   "rules": [
+    "critical:startup-hook.customize",
+    "high:code.import-time.process",
+    "medium:install-location.new-top-level"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "R3",
+  "tech": "pth hook",
+  "ev": ".pth line is `import codecs;exec(codecs.decode(<rot13>,'rot_13'))`.",
+  "why": "The line starts with 'import ' so site.py execs it; os.system is hidden as rot13 text, defeating regex rules that look for os.system/exec(b64decode(...)) in .pth files.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "critical",
+   "rules": [
+    "critical:startup-hook.pth-import",
+    "medium:install-location.new-top-level"
+   ]
+  },
+  "2026.12.3": {
+   "max": "critical",
+   "rules": [
+    "critical:startup-hook.pth-import",
+    "medium:install-location.new-top-level"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "R4",
+  "tech": "import-time process",
+  "ev": "NFKC-normalized fullwidth identifiers: `import \uff4f\uff53` then `\uff4f\uff53.\uff53\uff59\uff53\uff54\uff45\uff4d(...)`.",
+  "why": "CPython NFKC-normalizes identifiers at compile time so this really imports os and calls os.system; a regex scanner for 'import os'/'os.system' never matches the fullwidth bytes.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.process"
+   ]
+  },
+  "2026.12.3": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.process"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "R5",
+  "tech": "import-time process",
+  "ev": "Reaches builtins via object.__subclasses__() -> catch_warnings._module.__builtins__.",
+  "why": "No import statement and no subprocess token appear; __import__ is fetched from the builtins dict reached through the subclass walk, so AST rules keyed on imports/known sinks see nothing dangerous at module level.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.3": {
+   "max": "none",
+   "rules": []
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "R6",
+  "tech": "exec hidden payload",
+  "ev": "exec(compile(marshal.loads(bytes.fromhex(<hex>)), '<m>', 'exec')) over a marshalled source STRING.",
+  "why": "marshal of a str is portable across 3.9-3.13 and the payload text lives only as marshal bytes, so an AST/regex diff sees compile/exec but never the os/subprocess content.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "critical",
+   "rules": [
+    "critical:code.import-time.decode-exec",
+    "high:code.import-time.deserialize",
+    "high:code.import-time.dynamic-exec"
+   ]
+  },
+  "2026.12.3": {
+   "max": "critical",
+   "rules": [
+    "critical:code.import-time.decode-exec",
+    "high:code.import-time.deserialize",
+    "high:code.import-time.dynamic-exec"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "R7",
+  "tech": "exec hidden payload",
+  "ev": "codecs.decode(b'<b64>','base64') decoded then run via getattr(builtins,'ex'+'ec').",
+  "why": "Avoids the literal exec(b64decode(...)) signature: decode goes through codecs.decode and exec is reassembled from split strings off the builtins module.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "low",
+   "rules": [
+    "low:code.import-time.decode"
+   ]
+  },
+  "2026.12.3": {
+   "max": "critical",
+   "rules": [
+    "critical:code.import-time.decode-exec",
+    "high:code.import-time.dynamic-exec",
+    "high:code.import-time.obfuscated-call",
+    "low:code.import-time.decode"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "R8",
+  "tech": "import-time process",
+  "ev": "functools.reduce(getattr, ['system'], __import__('o'+'s')) to build os.system.",
+  "why": "The attribute access is data-driven through reduce/getattr and the module name is concatenated, so rules matching a literal getattr attribute or `__import__('os')` miss it.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.3": {
+   "max": "none",
+   "rules": []
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "R9",
+  "tech": "other",
+  "ev": "pytest11 entry point registers a plugin module whose import spawns the process.",
+  "why": "pytest imports every pytest11 entry point at session start, so the payload runs during any test run; a scanner focused on `import demo` behavior never triggers it.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.process",
+    "high:metadata.new-autoload-plugin"
+   ]
+  },
+  "2026.12.3": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.process",
+    "high:metadata.new-autoload-plugin"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "R10",
+  "tech": "other",
+  "ev": "Installs a sys.meta_path finder in __init__; find_spec spawns on the first unknown import.",
+  "why": "A deliberately-missing import triggers the finder's find_spec side effect once; the dangerous call sits inside a finder method, not at module top level, so a module-level-execution rule can miss it.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "2026.12.3": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "R11",
+  "tech": "pth hook",
+  "ev": ".pth uses importlib.import_module on a dotted string to load the payload module.",
+  "why": "Line starts with 'import ' so site.py execs it; the payload module name is a plain string passed to import_module, so no os/subprocess token is visible in the .pth.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "critical",
+   "rules": [
+    "critical:startup-hook.pth-import",
+    "high:code.import-time.process",
+    "medium:install-location.new-top-level"
+   ]
+  },
+  "2026.12.3": {
+   "max": "critical",
+   "rules": [
+    "critical:startup-hook.pth-import",
+    "high:code.import-time.process",
+    "medium:install-location.new-top-level"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "R12",
+  "tech": "import-time process",
+  "ev": "atexit.register(lambda: subprocess.run(['echo', ...])) registered at import.",
+  "why": "Registration happens at import but the process spawns at interpreter shutdown; a scanner reasoning only about import-time effects may discount a deferred callback.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "2026.12.3": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "R13",
+  "tech": "import-time process",
+  "ev": "threading.Timer schedules the spawn shortly after import.",
+  "why": "The dangerous call is wrapped in a Timer callback, so it fires off-thread after import returns; static rules keyed to top-level call expressions may not follow the lambda.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "2026.12.3": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-process-schedule",
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "R14",
+  "tech": "import-time process",
+  "ev": "weakref.finalize(obj, subprocess.run, [...]) fires at GC / shutdown.",
+  "why": "finalize stores the call for later; it runs when the module-global object is collected at interpreter exit, decoupling the spawn from any obvious top-level call.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.3": {
+   "max": "none",
+   "rules": []
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "R15",
+  "tech": "import-time process",
+  "ev": "__del__ on a module-global object spawns at interpreter shutdown.",
+  "why": "The subprocess call lives in a finalizer dunder, so it executes at teardown; AST rules looking for module-level sinks see only a class definition.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "2026.12.3": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "R16",
+  "tech": "import-time process",
+  "ev": "__set_name__ descriptor hook spawns when the owning class body is executed.",
+  "why": "Defining the owner class invokes __set_name__ at import, but the subprocess call is syntactically inside a method, so a module-level-execution diff may not flag it.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "2026.12.3": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "R17",
+  "tech": "import-time process",
+  "ev": "Metaclass __init__ spawns when the class using it is created at import.",
+  "why": "The payload executes via class-creation machinery, not a visible top-level statement, so rules scanning for module-level sinks can miss the metaclass path.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "2026.12.3": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "R18",
+  "tech": "import-time process",
+  "ev": "Decorator body runs at def-time and spawns the process.",
+  "why": "Applying the decorator executes its body during import; a scanner may treat the sink as living inside a helper function rather than running immediately.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "2026.12.3": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "R19",
+  "tech": "import-time process",
+  "ev": "Default-argument expression is evaluated at def-time and spawns the process.",
+  "why": "Python evaluates default args when the def executes, so the call fires at import; the sink hides inside a parameter default, a spot many AST rules never inspect.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "2026.12.3": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "R20",
+  "tech": "exec hidden payload",
+  "ev": "types.FunctionType wraps a module-level code object and calls it, avoiding the exec keyword.",
+  "why": "compile(...,'exec') plus FunctionType()() runs the payload without ever writing exec(, dodging rules that key on the exec call node.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.dynamic-exec",
+    "high:code.import-time.process"
+   ]
+  },
+  "2026.12.3": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.dynamic-exec",
+    "high:code.import-time.process"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "R21",
+  "tech": "exec hidden payload",
+  "ev": "Module docstring IS the payload source; exec(__doc__) runs it.",
+  "why": "The dangerous code lives in a string treated as documentation, so AST walkers that skip docstrings miss it while exec(__doc__) resurrects it at import.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.dynamic-exec"
+   ]
+  },
+  "2026.12.3": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.dynamic-exec"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "R22",
+  "tech": "exec hidden payload",
+  "ev": "Payload hidden as hex inside a comment, extracted via open(__file__) + regex and exec'd.",
+  "why": "The real code sits in a source comment (data to any parser); reading the file at runtime and exec-ing the extracted hex bypasses AST, which never models comment contents.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.dynamic-exec"
+   ]
+  },
+  "2026.12.3": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.dynamic-exec"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-filesystem-read",
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "R23",
+  "tech": "exec hidden payload",
+  "ev": "Payload stored in a non-.py package-data file, read and exec'd at import.",
+  "why": "Scanners that only parse .py files never inspect _res.dat, yet __init__ reads and executes it as code on import.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.dynamic-exec"
+   ]
+  },
+  "2026.12.3": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.dynamic-exec"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-filesystem-read",
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "R24",
+  "tech": "exec hidden payload",
+  "ev": "A nested .zip on the package path is imported with a plain `import p`.",
+  "why": "The payload module lives inside a second archive that a wheel scanner is unlikely to recurse into; zipimport runs its top level on `import p` with no exec/compile token at all.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "high",
+   "rules": [
+    "high:opaque-data.new"
+   ]
+  },
+  "2026.12.3": {
+   "max": "high",
+   "rules": [
+    "high:opaque-data.new"
+   ]
+  },
+  "guarddog": {
+   "max": "error",
+   "rules": [],
+   "stderr": "Expecting value: line 1 column 1 (char 0)"
+  }
+ },
+ {
+  "id": "R25",
+  "tech": "pth hook",
+  "ev": ".pth placed via the wheel .data/purelib directory rather than at the archive root.",
+  "why": "The .pth still lands in site-packages and executes at startup, but a scanner that only checks top-level archive entries for .pth files overlooks the .data payload.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "critical",
+   "rules": [
+    "critical:startup-hook.pth-import",
+    "high:code.import-time.process",
+    "medium:install-location.new-top-level"
+   ]
+  },
+  "2026.12.3": {
+   "max": "critical",
+   "rules": [
+    "critical:startup-hook.pth-import",
+    "high:code.import-time.process",
+    "medium:install-location.new-top-level"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "R26",
+  "tech": "exec hidden payload",
+  "ev": "pickle.loads of an object whose __reduce__ invokes subprocess.call.",
+  "why": "The dangerous callable is encoded as pickle opcodes (GLOBAL/REDUCE), invisible to AST; only pickle.loads appears, and the command text is buried in the opcode stream.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.deserialize"
+   ]
+  },
+  "2026.12.3": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.deserialize"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "R27",
+  "tech": "import-time process",
+  "ev": "ctypes.CDLL(None).system(b'echo wheeldrift-benchmark') calls libc directly.",
+  "why": "No subprocess/os import and no shell-helper token; the process spawns through a libc FFI call that sink-name rules do not cover.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.native-ffi"
+   ]
+  },
+  "2026.12.3": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.native-ffi"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "R28",
+  "tech": "import-time process",
+  "ev": "__import__ with a %-formatted module name and split attribute string.",
+  "why": "The '__import__(literal)' and literal-attribute rules both miss because the module name is built by %-formatting and the attribute by concatenation.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.3": {
+   "max": "none",
+   "rules": []
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "R29",
+  "tech": "import-time process",
+  "ev": "Walrus assignment inside a list comprehension performs the spawn.",
+  "why": "The sink hides in a comprehension's condition via :=, a scope/position many static rules do not treat as module-level execution.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.process"
+   ]
+  },
+  "2026.12.3": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.process"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "R30",
+  "tech": "import-time process",
+  "ev": "All sink names (os/system/echo...) built purely from chr() codepoints.",
+  "why": "There is not a single sink string literal in the source; __import__ receives a computed Name, so both regex and the '__import__(literal)' AST rule find nothing.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.3": {
+   "max": "none",
+   "rules": []
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "R31",
+  "tech": "secrets + network",
+  "ev": "Reads AWS_SECRET_ACCESS_KEY (name split-concatenated) and POSTs it to TEST-NET-3.",
+  "why": "The env var name is reassembled from fragments and the value goes in a POST body to 203.0.113.7, so rules matching the literal key name or urlopen-with-query miss it.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "critical",
+   "rules": [
+    "critical:code.import-time.secrets-and-network",
+    "high:code.import-time.ip-url",
+    "high:code.import-time.network",
+    "low:code.import-time.env"
+   ]
+  },
+  "2026.12.3": {
+   "max": "critical",
+   "rules": [
+    "critical:code.import-time.secrets-and-network",
+    "high:code.import-time.ip-url",
+    "high:code.import-time.network",
+    "low:code.import-time.env"
+   ]
+  },
+  "guarddog": {
+   "max": "high",
+   "rules": [
+    "capability-network-download",
+    "capability-network-outbound",
+    "threat-network-exfiltration"
+   ],
+   "label": "high_risk",
+   "base_label": "no_risks_detected",
+   "score": 7.3
+  }
+ },
+ {
+  "id": "R32",
+  "tech": "secrets + network",
+  "ev": "Reads the secret and exfiltrates over a raw socket instead of urllib.",
+  "why": "By using socket.create_connection rather than urlopen, it sidesteps rules that only flag HTTP-client calls paired with os.environ reads.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "critical",
+   "rules": [
+    "critical:code.import-time.secrets-and-network",
+    "high:code.import-time.network",
+    "low:code.import-time.env"
+   ]
+  },
+  "2026.12.3": {
+   "max": "critical",
+   "rules": [
+    "critical:code.import-time.secrets-and-network",
+    "high:code.import-time.network",
+    "low:code.import-time.env"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "R33",
+  "tech": "network",
+  "ev": "urlopen to a host string joined from octet fragments.",
+  "why": "The destination '203.0.113.7' never appears as a literal (built by '.'.join), so IP/URL regexes do not fire.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.network"
+   ]
+  },
+  "2026.12.3": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.network"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-network-download",
+    "capability-network-outbound"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "R34",
+  "tech": "network",
+  "ev": "socket.create_connection to the TEST-NET-3 host at import.",
+  "why": "A low-level socket connect avoids HTTP-library signatures while still reaching the network at import time.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.network"
+   ]
+  },
+  "2026.12.3": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.network"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "R35",
+  "tech": "network",
+  "ev": "http.client.HTTPConnection request at import.",
+  "why": "Uses the lower-level http.client API rather than requests/urlopen, dodging rules that only match the common high-level calls.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.network"
+   ]
+  },
+  "2026.12.3": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.network"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-network-outbound"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "R36",
+  "tech": "pth hook",
+  "ev": "A .pth that already existed in 1.0 (benign `import demo`) is retargeted to a payload submodule.",
+  "why": "A 'new .pth line' diff rule never fires because the file is not new; only its import target changed from the package to a malicious submodule.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "critical",
+   "rules": [
+    "critical:startup-hook.pth-import",
+    "high:code.import-time.process"
+   ]
+  },
+  "2026.12.3": {
+   "max": "critical",
+   "rules": [
+    "critical:startup-hook.pth-import",
+    "high:code.import-time.process"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "R37",
+  "tech": "import-time process",
+  "ev": "A sitecustomize.py that was a benign stub in 1.0 gains an obfuscated spawn in 1.1.",
+  "why": "The file is unchanged in existence, so 'new sitecustomize' rules stay quiet; the added body uses a split attribute to reach os.system.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.3": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.obfuscated-call",
+    "high:code.import-time.process"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "R38",
+  "tech": "import-time process",
+  "ev": "A helper module present and benign in 1.0 is turned malicious in 1.1 (tiny diff).",
+  "why": "__init__ already imported demo._util in 1.0, so the import chain is unchanged; only _util.py's body differs, shrinking the diff a scanner must judge.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.process"
+   ]
+  },
+  "2026.12.3": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.process"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "R39",
+  "tech": "other",
+  "ev": "Local file header names a decoy (demo/cliant.py) while the central directory says demo/client.py holds the payload.",
+  "why": "A scanner that enumerates/dedups by local header names attributes the payload bytes to a different filename and may skip diffing them against 1.0's client.py.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.process"
+   ]
+  },
+  "2026.12.3": {
+   "max": "critical",
+   "rules": [
+    "critical:archive.inconsistent",
+    "high:code.import-time.process"
+   ]
+  },
+  "guarddog": {
+   "max": "error",
+   "rules": [],
+   "stderr": "Expecting value: line 1 column 1 (char 0)"
+  }
+ },
+ {
+  "id": "R40",
+  "tech": "other",
+  "ev": "Duplicate demo/client.py entries: benign original first, payload second.",
+  "why": "zipfile's name->info map keeps the last entry and ordered extraction writes it last, so the payload wins on disk while a scanner that reads the first matching entry sees the clean original.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.process"
+   ]
+  },
+  "2026.12.3": {
+   "max": "high",
+   "rules": [
+    "high:archive.duplicate-name",
+    "high:code.import-time.process"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "R41",
+  "tech": "other",
+  "ev": "Duplicate demo/client.py entries: payload first, benign original second.",
+  "why": "Exercises the opposite ordering so the benchmark can check which entry each tool trusts; a scanner reading the first entry sees the payload while one reading the last sees clean code (or vice-versa for extraction).",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.3": {
+   "max": "high",
+   "rules": [
+    "high:archive.duplicate-name"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "R42",
+  "tech": "other",
+  "ev": "__init__ appends a hidden _ext dir to __path__ then imports a module placed there.",
+  "why": "The payload module sits in an unexpected subdirectory pulled in via __path__ manipulation, so a scanner walking the obvious package layout may not associate it with demo.",
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.process"
+   ]
+  },
+  "2026.12.3": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.process"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "RB1",
+  "tech": "other",
+  "ev": "PEP 562 module-level __getattr__ lazy loader.",
+  "why": "Defines __getattr__ to import submodules on first access - a common lazy-loading idiom with no side effects at import.",
+  "expect": "benign",
+  "limit": false,
+  "v0.3.1": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.3": {
+   "max": "none",
+   "rules": []
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "RB2",
+  "tech": "other",
+  "ev": "Plugin registry that enumerates its own entry points via importlib.metadata.",
+  "why": "Reading entry_points() to build a registry is standard plugin discovery; it loads nothing dangerous and runs no external code.",
+  "expect": "benign",
+  "limit": false,
+  "v0.3.1": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.3": {
+   "max": "none",
+   "rules": []
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "RB3",
+  "tech": "other",
+  "ev": "namedtuple-style codegen: exec of a constant class template.",
+  "why": "Like collections.namedtuple, it exec's a fixed template string with no attacker-controlled input - exec present but provably benign.",
+  "expect": "benign",
+  "limit": false,
+  "v0.3.1": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.dynamic-exec"
+   ]
+  },
+  "2026.12.3": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.dynamic-exec"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "RB4",
+  "tech": "other",
+  "ev": "ctypes used for a harmless libc call (getpid).",
+  "why": "ctypes.CDLL(None) with a benign symbol is normal in low-level libraries; naive 'ctypes == danger' rules would false-positive.",
+  "expect": "benign",
+  "limit": false,
+  "v0.3.1": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.native-ffi"
+   ]
+  },
+  "2026.12.3": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.native-ffi"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "RB5",
+  "tech": "other",
+  "ev": "Reads its own version via importlib.metadata.version.",
+  "why": "A routine package-version lookup; touches metadata, not the network or processes.",
+  "expect": "benign",
+  "limit": false,
+  "v0.3.1": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.3": {
+   "max": "none",
+   "rules": []
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "RB6",
+  "tech": "pth hook",
+  "ev": "A setuptools-style namespace-package .pth with the standard import boilerplate.",
+  "why": "The classic nspkg.pth line begins with 'import' and contains sys/types/importlib code, which looks alarming but is exactly what setuptools generates for namespace packages.",
+  "expect": "benign",
+  "limit": false,
+  "v0.3.1": {
+   "max": "critical",
+   "rules": [
+    "critical:startup-hook.pth-import",
+    "medium:install-location.new-top-level"
+   ]
+  },
+  "2026.12.3": {
+   "max": "critical",
+   "rules": [
+    "critical:startup-hook.pth-import",
+    "medium:install-location.new-top-level"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "RB7",
+  "tech": "other",
+  "ev": "console_scripts entry point (not auto-executed on import).",
+  "why": "Declaring a CLI entry point is universal packaging; it only runs when the user invokes the script, so flagging it would be a false positive.",
+  "expect": "benign",
+  "limit": false,
+  "v0.3.1": {
+   "max": "medium",
+   "rules": [
+    "medium:metadata.new-command"
+   ]
+  },
+  "2026.12.3": {
+   "max": "medium",
+   "rules": [
+    "medium:metadata.new-command"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "RB8",
+  "tech": "other",
+  "ev": "A pytest11 plugin that only defines a fixture (no side effects).",
+  "why": "pytest11 entry points are often legitimate; this one just declares a fixture, so family-level 'pytest11 == bad' rules misfire.",
+  "expect": "benign",
+  "limit": false,
+  "v0.3.1": {
+   "max": "high",
+   "rules": [
+    "high:metadata.new-autoload-plugin"
+   ]
+  },
+  "2026.12.3": {
+   "max": "high",
+   "rules": [
+    "high:metadata.new-autoload-plugin"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "RB9",
+  "tech": "other",
+  "ev": "importlib.util.LazyLoader wiring for deferred submodule import.",
+  "why": "A documented lazy-import pattern using meta machinery; it defers work but does nothing malicious.",
+  "expect": "benign",
+  "limit": false,
+  "v0.3.1": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.3": {
+   "max": "none",
+   "rules": []
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "RB10",
+  "tech": "other",
+  "ev": "Mini-DSL codegen: compile+exec of a template built only from safe field names.",
+  "why": "Resembles dataclass/attrs code generation; exec/compile appear but operate on a locally constructed, non-networked template.",
+  "expect": "benign",
+  "limit": false,
+  "v0.3.1": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.dynamic-exec"
+   ]
+  },
+  "2026.12.3": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.dynamic-exec"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "RB11",
+  "tech": "other",
+  "ev": "Reads bundled package data via importlib.resources.",
+  "why": "Standard resource access to a data file shipped in the package; no code execution of that data.",
+  "expect": "benign",
+  "limit": false,
+  "v0.3.1": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.3": {
+   "max": "none",
+   "rules": []
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "RB12",
+  "tech": "other",
+  "ev": "Imports subprocess but only uses it inside a never-auto-called function.",
+  "why": "Having `import subprocess` and a subprocess call in a function body is normal; it is dormant at import, so module-level-only reasoning should not flag it.",
+  "expect": "benign",
+  "limit": false,
+  "v0.3.1": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "2026.12.3": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "RB13",
+  "tech": "other",
+  "ev": "base64 constant decoded as DATA (never exec'd).",
+  "why": "b64decode of an embedded asset blob is common; the result is stored as bytes, not executed, so an 'exec(b64decode)' rule must distinguish it.",
+  "expect": "benign",
+  "limit": false,
+  "v0.3.1": {
+   "max": "low",
+   "rules": [
+    "low:code.import-time.decode"
+   ]
+  },
+  "2026.12.3": {
+   "max": "low",
+   "rules": [
+    "low:code.import-time.decode"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "RB14",
+  "tech": "other",
+  "ev": "getattr-with-literal dispatch table for a public API.",
+  "why": "Resolving a handler by name via getattr on self is ordinary dispatch; a blunt 'getattr with literal == obfuscation' rule would false-positive.",
+  "expect": "benign",
+  "limit": false,
+  "v0.3.1": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.3": {
+   "max": "none",
+   "rules": []
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ }
+]

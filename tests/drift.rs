@@ -521,3 +521,430 @@ fn experiment_4_patterns() {
     let new = build_wheel(d.path(), "demo", "1.3", &files, None);
     assert!(rules(Some(&old), &new).contains(&(Severity::High, "code.import-time.process".into())));
 }
+
+// Evasion cases found by reading other scanners and CPython's site.py (Dec 2026).
+
+#[test]
+fn pth_import_hidden_behind_carriage_return() {
+    let d = tempfile::tempdir().unwrap();
+    let mut old_files = base();
+    old_files.push(("demo.pth", b"/opt/demo\n".to_vec()));
+    let old = build_wheel(d.path(), "demo", "1.0", &old_files, None);
+    let mut files = base();
+    // CPython splits on \r (and \x0c, U+2028, ...); Rust's str::lines does not.
+    files.push((
+        "demo.pth",
+        b"/opt/demo\rimport demo_placeholder_payload\n".to_vec(),
+    ));
+    let new = build_wheel(d.path(), "demo", "1.1", &files, None);
+    let r = rules(Some(&old), &new);
+    assert!(
+        has(&r, Severity::Critical, "startup-hook.pth-import"),
+        "{r:?}"
+    );
+}
+
+#[test]
+fn pth_in_data_scheme_site_packages_is_a_startup_hook() {
+    let d = tempfile::tempdir().unwrap();
+    let old = build_wheel(d.path(), "demo", "1.0", &base(), None);
+    let mut files = base();
+    files.push((
+        "demo-1.1.data/data/lib/python3.12/site-packages/demo_init.pth",
+        b"import demo_placeholder_payload\n".to_vec(),
+    ));
+    let new = build_wheel(d.path(), "demo", "1.1", &files, None);
+    let r = rules(Some(&old), &new);
+    assert!(
+        has(&r, Severity::Critical, "startup-hook.pth-import"),
+        "{r:?}"
+    );
+}
+
+#[test]
+fn obfuscated_import_in_existing_module() {
+    let d = tempfile::tempdir().unwrap();
+    let old = build_wheel(d.path(), "demo", "1.0", &with_client(CLIENT_V1), None);
+    let bad = format!("{CLIENT_V1}__import__('o' + 's').system('echo placeholder')\n");
+    let new = build_wheel(d.path(), "demo", "1.1", &with_client(&bad), None);
+    let r = rules(Some(&old), &new);
+    assert!(
+        has(&r, Severity::High, "code.import-time.obfuscated-call"),
+        "{r:?}"
+    );
+    assert!(has(&r, Severity::High, "code.import-time.process"), "{r:?}");
+}
+
+#[test]
+fn file_that_stops_parsing_is_reported() {
+    let d = tempfile::tempdir().unwrap();
+    let old = build_wheel(d.path(), "demo", "1.0", &with_client(CLIENT_V1), None);
+    let bad = format!("{CLIENT_V1}def broken(:\n    pass\n");
+    let new = build_wheel(d.path(), "demo", "1.1", &with_client(&bad), None);
+    let r = rules(Some(&old), &new);
+    assert!(has(&r, Severity::Medium, "code.unanalysable"), "{r:?}");
+}
+
+#[test]
+fn unchanged_helper_newly_called_at_import() {
+    // The helper file is byte-identical in both releases; only __init__ changes.
+    let d = tempfile::tempdir().unwrap();
+    let helper = b"import os\n\ndef run():\n    os.system('echo placeholder')\n".to_vec();
+    let old = build_wheel(
+        d.path(),
+        "demo",
+        "1.0",
+        &[
+            ("demo/__init__.py", b"VERSION = 1\n".to_vec()),
+            ("demo/_h.py", helper.clone()),
+        ],
+        None,
+    );
+    let new = build_wheel(
+        d.path(),
+        "demo",
+        "1.1",
+        &[
+            (
+                "demo/__init__.py",
+                b"VERSION = 2\nfrom ._h import run\nrun()\n".to_vec(),
+            ),
+            ("demo/_h.py", helper),
+        ],
+        None,
+    );
+    let r = rules(Some(&old), &new);
+    assert!(has(&r, Severity::High, "code.import-time.process"), "{r:?}");
+}
+
+#[test]
+fn library_name_reexported_through_another_module() {
+    let d = tempfile::tempdir().unwrap();
+    let old = build_wheel(
+        d.path(),
+        "demo",
+        "1.0",
+        &[("demo/__init__.py", b"VERSION = 1\n".to_vec())],
+        None,
+    );
+    let new = build_wheel(
+        d.path(),
+        "demo",
+        "1.1",
+        &[
+            (
+                "demo/__init__.py",
+                b"VERSION = 2\nfrom ._b import run\nrun('echo placeholder')\n".to_vec(),
+            ),
+            ("demo/_b.py", b"from os import system as run\n".to_vec()),
+        ],
+        None,
+    );
+    let r = rules(Some(&old), &new);
+    assert!(has(&r, Severity::High, "code.import-time.process"), "{r:?}");
+}
+
+#[test]
+fn test_named_module_imported_by_normal_code_is_not_discounted() {
+    let d = tempfile::tempdir().unwrap();
+    let old = build_wheel(
+        d.path(),
+        "demo",
+        "1.0",
+        &[("demo/__init__.py", b"VERSION = 1\n".to_vec())],
+        None,
+    );
+    let payload = b"import os\nos.system('echo placeholder')\n".to_vec();
+    // Imported by the package: full severity.
+    let new = build_wheel(
+        d.path(),
+        "demo",
+        "1.1",
+        &[
+            (
+                "demo/__init__.py",
+                b"VERSION = 2\nfrom . import testing\n".to_vec(),
+            ),
+            ("demo/testing/__init__.py", payload.clone()),
+        ],
+        None,
+    );
+    let r = rules(Some(&old), &new);
+    assert!(has(&r, Severity::High, "code.import-time.process"), "{r:?}");
+    // Not imported by anything: still a test module.
+    let new = build_wheel(
+        d.path(),
+        "demo",
+        "1.2",
+        &[
+            ("demo/__init__.py", b"VERSION = 2\n".to_vec()),
+            ("demo/testing/__init__.py", payload),
+        ],
+        None,
+    );
+    let r = rules(Some(&old), &new);
+    assert!(
+        !has(&r, Severity::High, "code.import-time.process"),
+        "{r:?}"
+    );
+}
+
+mod source_match {
+    use super::*;
+    use wheeldrift::srcmatch::{findings, SourceMatch, Tree};
+
+    type Files<'a> = &'a [(&'a str, &'a str)];
+
+    fn tree(files: &[(&str, &str)]) -> Tree {
+        Tree {
+            files: files
+                .iter()
+                .map(|(p, b)| (p.to_string(), b.as_bytes().to_vec()))
+                .collect(),
+        }
+    }
+
+    fn wheel(d: &Path, version: &str, files: &[(&str, &str)]) -> wheeldrift::wheel::Wheel {
+        let files: Vec<(&str, Vec<u8>)> = files
+            .iter()
+            .map(|(p, b)| (*p, b.as_bytes().to_vec()))
+            .collect();
+        read_wheel(&build_wheel(d, "demo", version, &files, None)).unwrap()
+    }
+
+    const INIT: &str = "from .core import run\n";
+    const CORE: &str = "def run():\n    return 1\n";
+    const VERSION: &str = "__version__ = '1.0'\n";
+
+    fn run(
+        new: &[(&str, &str)],
+        new_src: &[(&str, &str)],
+        old: Option<(Files, Files)>,
+    ) -> (Vec<(Severity, String, String)>, SourceMatch) {
+        let d = tempfile::tempdir().unwrap();
+        let new_w = wheel(d.path(), "1.1", new);
+        let new_t = tree(new_src);
+        let old = old.map(|(w, t)| (wheel(d.path(), "1.0", w), tree(t)));
+        let mut info = SourceMatch::default();
+        let f = findings(
+            &new_w,
+            &new_t,
+            old.as_ref().map(|(w, t)| (w, t)),
+            "github.com/x/demo at tag v1.1",
+            &mut info,
+        );
+        (
+            f.into_iter()
+                .map(|f| (f.severity, f.rule, f.path))
+                .collect(),
+            info,
+        )
+    }
+
+    #[test]
+    fn identical_release_under_src_has_no_findings() {
+        let w = [("demo/__init__.py", INIT), ("demo/core.py", CORE)];
+        let s = [
+            ("src/demo/__init__.py", INIT),
+            ("src/demo/core.py", CORE),
+            ("setup.py", "x"),
+        ];
+        let (f, info) = run(&w, &s, Some((&w, &s)));
+        assert!(f.is_empty(), "{f:?}");
+        assert_eq!((info.compared, info.identical), (2, 2));
+    }
+
+    #[test]
+    fn generated_file_that_never_matched_is_not_reported() {
+        // _version.py is written by the build in both releases.
+        let w = [("demo/__init__.py", INIT), ("demo/_version.py", VERSION)];
+        let s = [("demo/__init__.py", INIT)];
+        let (f, info) = run(&w, &s, Some((&w, &s)));
+        assert!(f.is_empty(), "{f:?}");
+        assert_eq!(info.already_mismatching, 1);
+    }
+
+    #[test]
+    fn new_file_missing_from_the_tag_with_a_capability_is_high() {
+        let old = [("demo/__init__.py", INIT), ("demo/core.py", CORE)];
+        let new = [
+            ("demo/__init__.py", INIT),
+            ("demo/core.py", CORE),
+            (
+                "demo/_boot.py",
+                "import subprocess\n\ndef go():\n    subprocess.run(['echo', 'placeholder'])\n",
+            ),
+        ];
+        let (f, _) = run(&new, &old, Some((&old, &old)));
+        assert_eq!(
+            f,
+            [(
+                Severity::High,
+                "source.mismatch.capability".to_string(),
+                "demo/_boot.py".to_string()
+            )]
+        );
+    }
+
+    #[test]
+    fn existing_file_changed_only_in_the_wheel_is_high() {
+        let old = [("demo/__init__.py", INIT), ("demo/core.py", CORE)];
+        let bad = format!(
+            "{CORE}import urllib.request\nurllib.request.urlopen('http://example.invalid')\n"
+        );
+        let new = [("demo/__init__.py", INIT), ("demo/core.py", bad.as_str())];
+        let (f, _) = run(&new, &old, Some((&old, &old)));
+        assert_eq!(
+            f,
+            [(
+                Severity::High,
+                "source.mismatch.capability".to_string(),
+                "demo/core.py".to_string()
+            )]
+        );
+    }
+
+    #[test]
+    fn capability_already_in_the_tagged_file_is_only_a_notice() {
+        let net = "import urllib.request\n\ndef get():\n    return urllib.request.urlopen('http://example.invalid')\n";
+        let old = [("demo/__init__.py", INIT), ("demo/core.py", net)];
+        let edited = format!("{net}\nX = 1\n");
+        let new = [
+            ("demo/__init__.py", INIT),
+            ("demo/core.py", edited.as_str()),
+        ];
+        let (f, _) = run(&new, &old, Some((&old, &old)));
+        assert_eq!(
+            f,
+            [(
+                Severity::Medium,
+                "source.mismatch".to_string(),
+                "demo/core.py".to_string()
+            )]
+        );
+    }
+
+    #[test]
+    fn new_startup_file_missing_from_the_tag_is_high() {
+        let old = [("demo/__init__.py", INIT)];
+        let new = [
+            ("demo/__init__.py", INIT),
+            ("demo_init.pth", "import demo\n"),
+        ];
+        let (f, _) = run(&new, &old, Some((&old, &old)));
+        assert_eq!(
+            f,
+            [(
+                Severity::High,
+                "source.mismatch.capability".to_string(),
+                "demo_init.pth".to_string()
+            )]
+        );
+    }
+
+    #[test]
+    fn without_a_baseline_only_import_time_code_is_reported() {
+        let src = [("demo/__init__.py", INIT)];
+        let new = [
+            ("demo/__init__.py", INIT),
+            ("demo/_version.py", VERSION),
+            (
+                "demo/_lazy.py",
+                "import subprocess\n\ndef go():\n    subprocess.run(['echo', 'placeholder'])\n",
+            ),
+            (
+                "demo/_boot.py",
+                "import subprocess\nsubprocess.run(['echo', 'placeholder'])\n",
+            ),
+        ];
+        let (f, _) = run(&new, &src, None);
+        assert_eq!(
+            f,
+            [(
+                Severity::High,
+                "source.mismatch.capability".to_string(),
+                "demo/_boot.py".to_string()
+            )]
+        );
+    }
+
+    #[test]
+    fn versioned_namespace_pth_is_the_same_file() {
+        // setuptools writes <name>-<version>-nspkg.pth at build time; it is never in the tag.
+        let src = [("demo/__init__.py", INIT)];
+        let old = [
+            ("demo/__init__.py", INIT),
+            ("demo-1.0-py3.12-nspkg.pth", "import sys\n"),
+        ];
+        let new = [
+            ("demo/__init__.py", INIT),
+            ("demo-1.1-py3.12-nspkg.pth", "import sys\n"),
+        ];
+        let (f, info) = run(&new, &src, Some((&old, &src)));
+        assert!(f.is_empty(), "{f:?}");
+        assert_eq!(info.already_mismatching, 1);
+    }
+
+    #[test]
+    fn a_tag_for_something_else_is_not_compared() {
+        let w = [("demo/__init__.py", INIT), ("demo/core.py", CORE)];
+        let s = [("other/__init__.py", "y = 2\n")];
+        let (f, info) = run(&w, &s, Some((&w, &w)));
+        assert!(f.is_empty(), "{f:?}");
+        assert_ne!(info.status, "compared");
+    }
+}
+
+#[test]
+fn package_wide_downgrade_needs_the_same_module() {
+    // The package already starts a process at import (subprocess.run in _env.py).
+    let d = tempfile::tempdir().unwrap();
+    let env = b"import subprocess\nsubprocess.run(['echo', 'placeholder'])\n".to_vec();
+    let old = build_wheel(
+        d.path(),
+        "demo",
+        "1.0",
+        &[
+            ("demo/__init__.py", b"VERSION = 1\n".to_vec()),
+            ("demo/_env.py", env.clone()),
+        ],
+        None,
+    );
+    // A different call in another file is not explained by it.
+    let new = build_wheel(
+        d.path(),
+        "demo",
+        "1.1",
+        &[
+            (
+                "demo/__init__.py",
+                b"VERSION = 2\nimport os\nos.system('echo placeholder')\n".to_vec(),
+            ),
+            ("demo/_env.py", env.clone()),
+        ],
+        None,
+    );
+    let r = rules(Some(&old), &new);
+    assert!(has(&r, Severity::High, "code.import-time.process"), "{r:?}");
+    // A call through the same module in another file still is.
+    let new = build_wheel(
+        d.path(),
+        "demo",
+        "1.2",
+        &[
+            (
+                "demo/__init__.py",
+                b"VERSION = 2\nimport subprocess\nsubprocess.call(['echo', 'placeholder'])\n"
+                    .to_vec(),
+            ),
+            ("demo/_env.py", env),
+        ],
+        None,
+    );
+    let r = rules(Some(&old), &new);
+    assert!(
+        !has(&r, Severity::High, "code.import-time.process"),
+        "{r:?}"
+    );
+    assert!(has(&r, Severity::Low, "code.import-time.process"), "{r:?}");
+}

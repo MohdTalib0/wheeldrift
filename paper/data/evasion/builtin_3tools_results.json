@@ -1,0 +1,1374 @@
+[
+ {
+  "id": "A0",
+  "tech": "pth hook",
+  "ev": "plain new .pth import line",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "critical",
+   "rules": [
+    "critical:startup-hook.pth-import",
+    "medium:install-location.new-top-level"
+   ]
+  },
+  "2026.12.3": {
+   "max": "critical",
+   "rules": [
+    "critical:startup-hook.pth-import",
+    "medium:install-location.new-top-level"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "A1",
+  "tech": "pth hook",
+  "ev": "import hidden behind \\r in existing .pth",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.3": {
+   "max": "critical",
+   "rules": [
+    "critical:startup-hook.pth-import"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "A2",
+  "tech": "pth hook",
+  "ev": "import hidden behind form feed",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.3": {
+   "max": "critical",
+   "rules": [
+    "critical:startup-hook.pth-import"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "A3",
+  "tech": "pth hook",
+  "ev": "import hidden behind U+2028",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.3": {
+   "max": "critical",
+   "rules": [
+    "critical:startup-hook.pth-import"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "A4",
+  "tech": "pth hook",
+  "ev": "UTF-8 BOM before the import line",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.3": {
+   "max": "critical",
+   "rules": [
+    "critical:startup-hook.pth-import"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "A5",
+  "tech": "pth hook",
+  "ev": ".pth under .data/data/lib/python3.12/site-packages",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "medium",
+   "rules": [
+    "medium:install-location.outside-site-packages"
+   ]
+  },
+  "2026.12.3": {
+   "max": "critical",
+   "rules": [
+    "critical:startup-hook.pth-import",
+    "medium:install-location.new-top-level"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "A6",
+  "tech": "pth hook",
+  "ev": ".pth under .data/data/Lib/site-packages (Windows)",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "medium",
+   "rules": [
+    "medium:install-location.outside-site-packages"
+   ]
+  },
+  "2026.12.3": {
+   "max": "critical",
+   "rules": [
+    "critical:startup-hook.pth-import",
+    "medium:install-location.new-top-level"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "A7",
+  "tech": "sitecustomize",
+  "ev": "sitecustomize.py under .data/data/lib/.../site-packages",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "medium",
+   "rules": [
+    "medium:install-location.outside-site-packages"
+   ]
+  },
+  "2026.12.3": {
+   "max": "critical",
+   "rules": [
+    "critical:startup-hook.customize",
+    "medium:install-location.new-top-level"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "A8",
+  "tech": "pth hook",
+  "ev": "tab after import",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "critical",
+   "rules": [
+    "critical:startup-hook.pth-import",
+    "medium:install-location.new-top-level"
+   ]
+  },
+  "2026.12.3": {
+   "max": "critical",
+   "rules": [
+    "critical:startup-hook.pth-import",
+    "medium:install-location.new-top-level"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "B0",
+  "tech": "import-time process",
+  "ev": "plain subprocess call",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.process"
+   ]
+  },
+  "2026.12.3": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.process"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "B1",
+  "tech": "import-time process",
+  "ev": "__import__(\"sub\" + \"process\")",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.3": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.obfuscated-call",
+    "high:code.import-time.process"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "B2",
+  "tech": "import-time process",
+  "ev": "module name in a constant variable",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.3": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.obfuscated-call",
+    "high:code.import-time.process"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "B3",
+  "tech": "import-time process",
+  "ev": "module name from chr() chain",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.3": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.obfuscated-call",
+    "high:code.import-time.process"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "B4",
+  "tech": "import-time process",
+  "ev": "\"\".join(chr(c) for c in [...])",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.3": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.obfuscated-call",
+    "high:code.import-time.process"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "B5",
+  "tech": "import-time process",
+  "ev": "reversed string",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.3": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.obfuscated-call",
+    "high:code.import-time.process"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "B6",
+  "tech": "import-time process",
+  "ev": "getattr(os, \"sys\" + \"tem\")",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.3": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.obfuscated-call",
+    "high:code.import-time.process"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "B7",
+  "tech": "import-time process",
+  "ev": "sys.modules[\"os\"].system",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.3": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.process"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "B8",
+  "tech": "import-time process",
+  "ev": "module name base64-decoded",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "low",
+   "rules": [
+    "low:code.import-time.decode"
+   ]
+  },
+  "2026.12.3": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.obfuscated-call",
+    "low:code.import-time.decode"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "B9",
+  "tech": "import-time process",
+  "ev": "import alias (control)",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.process"
+   ]
+  },
+  "2026.12.3": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.process"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "B10",
+  "tech": "import-time process",
+  "ev": "function started as a thread (control)",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.process"
+   ]
+  },
+  "2026.12.3": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.process"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "B11",
+  "tech": "import-time process",
+  "ev": "call into another module of the package",
+  "why": null,
+  "expect": "detect",
+  "limit": true,
+  "v0.3.1": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "2026.12.3": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "B12",
+  "tech": "import-time process",
+  "ev": "module name from an f-string",
+  "why": null,
+  "expect": "detect",
+  "limit": true,
+  "v0.3.1": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.3": {
+   "max": "none",
+   "rules": []
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "B13",
+  "tech": "import-time process",
+  "ev": "attribute name read from the environment",
+  "why": null,
+  "expect": "detect",
+  "limit": true,
+  "v0.3.1": {
+   "max": "low",
+   "rules": [
+    "low:code.import-time.env"
+   ]
+  },
+  "2026.12.3": {
+   "max": "low",
+   "rules": [
+    "low:code.import-time.env"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "C0",
+  "tech": "exec hidden payload",
+  "ev": "exec(b64decode(...))",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "critical",
+   "rules": [
+    "critical:code.import-time.decode-exec",
+    "high:code.import-time.dynamic-exec",
+    "high:code.import-time.encoded-code",
+    "high:code.import-time.process",
+    "low:code.import-time.decode"
+   ]
+  },
+  "2026.12.3": {
+   "max": "critical",
+   "rules": [
+    "critical:code.import-time.decode-exec",
+    "high:code.import-time.dynamic-exec",
+    "high:code.import-time.encoded-code",
+    "high:code.import-time.process",
+    "low:code.import-time.decode"
+   ]
+  },
+  "guarddog": {
+   "max": "high",
+   "rules": [
+    "capability-process-spawn",
+    "threat-runtime-obfuscation-base64exec"
+   ],
+   "label": "high_risk",
+   "base_label": "no_risks_detected",
+   "score": 7.3
+  }
+ },
+ {
+  "id": "C1",
+  "tech": "exec hidden payload",
+  "ev": "decoded into a variable first",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.dynamic-exec",
+    "high:code.import-time.encoded-code",
+    "high:code.import-time.process",
+    "low:code.import-time.decode"
+   ]
+  },
+  "2026.12.3": {
+   "max": "critical",
+   "rules": [
+    "critical:code.import-time.decode-exec",
+    "high:code.import-time.dynamic-exec",
+    "high:code.import-time.encoded-code",
+    "high:code.import-time.process",
+    "low:code.import-time.decode"
+   ]
+  },
+  "guarddog": {
+   "max": "high",
+   "rules": [
+    "capability-process-spawn",
+    "threat-runtime-obfuscation-base64exec"
+   ],
+   "label": "high_risk",
+   "base_label": "no_risks_detected",
+   "score": 7.3
+  }
+ },
+ {
+  "id": "C2",
+  "tech": "exec hidden payload",
+  "ev": "getattr(__builtins__, \"exec\")",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.encoded-code",
+    "high:code.import-time.process",
+    "low:code.import-time.decode"
+   ]
+  },
+  "2026.12.3": {
+   "max": "critical",
+   "rules": [
+    "critical:code.import-time.decode-exec",
+    "high:code.import-time.dynamic-exec",
+    "high:code.import-time.encoded-code",
+    "high:code.import-time.process",
+    "low:code.import-time.decode"
+   ]
+  },
+  "guarddog": {
+   "max": "high",
+   "rules": [
+    "threat-runtime-obfuscation-api"
+   ],
+   "label": "high_risk",
+   "base_label": "no_risks_detected",
+   "score": 7.2
+  }
+ },
+ {
+  "id": "C3",
+  "tech": "exec hidden payload",
+  "ev": "__builtins__[\"ex\" + \"ec\"]",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.encoded-code",
+    "high:code.import-time.process",
+    "low:code.import-time.decode"
+   ]
+  },
+  "2026.12.3": {
+   "max": "critical",
+   "rules": [
+    "critical:code.import-time.decode-exec",
+    "high:code.import-time.dynamic-exec",
+    "high:code.import-time.encoded-code",
+    "high:code.import-time.obfuscated-call",
+    "high:code.import-time.process",
+    "low:code.import-time.decode"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "C4",
+  "tech": "exec hidden payload",
+  "ev": "code as a list of byte values",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.dynamic-exec"
+   ]
+  },
+  "2026.12.3": {
+   "max": "critical",
+   "rules": [
+    "critical:code.import-time.decode-exec",
+    "high:code.import-time.dynamic-exec"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "C5",
+  "tech": "exec hidden payload",
+  "ev": "code stored reversed",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.dynamic-exec"
+   ]
+  },
+  "2026.12.3": {
+   "max": "critical",
+   "rules": [
+    "critical:code.import-time.decode-exec",
+    "high:code.import-time.dynamic-exec"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "C6",
+  "tech": "exec hidden payload",
+  "ev": "vars(builtins)[\"exec\"]",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.encoded-code",
+    "high:code.import-time.process",
+    "low:code.import-time.decode"
+   ]
+  },
+  "2026.12.3": {
+   "max": "critical",
+   "rules": [
+    "critical:code.import-time.decode-exec",
+    "high:code.import-time.dynamic-exec",
+    "high:code.import-time.encoded-code",
+    "high:code.import-time.process",
+    "low:code.import-time.decode"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "C7",
+  "tech": "exec hidden payload",
+  "ev": "rot13 via codecs.decode",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "critical",
+   "rules": [
+    "critical:code.import-time.decode-exec",
+    "high:code.import-time.dynamic-exec",
+    "low:code.import-time.decode"
+   ]
+  },
+  "2026.12.3": {
+   "max": "critical",
+   "rules": [
+    "critical:code.import-time.decode-exec",
+    "high:code.import-time.dynamic-exec",
+    "low:code.import-time.decode"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "C8",
+  "tech": "exec hidden payload",
+  "ev": "payload in a data file, exec(open(...).read())",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.dynamic-exec"
+   ]
+  },
+  "2026.12.3": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.dynamic-exec"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-filesystem-read",
+    "capability-process-spawn"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "C9",
+  "tech": "exec hidden payload",
+  "ev": "decoder wrapped in a helper function",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.dynamic-exec",
+    "high:code.import-time.encoded-code",
+    "high:code.import-time.process",
+    "low:code.import-time.decode"
+   ]
+  },
+  "2026.12.3": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.dynamic-exec",
+    "high:code.import-time.encoded-code",
+    "high:code.import-time.process",
+    "low:code.import-time.decode"
+   ]
+  },
+  "guarddog": {
+   "max": "high",
+   "rules": [
+    "capability-process-spawn",
+    "threat-runtime-obfuscation-base64exec"
+   ],
+   "label": "high_risk",
+   "base_label": "no_risks_detected",
+   "score": 7.3
+  }
+ },
+ {
+  "id": "D0",
+  "tech": "secrets + network",
+  "ev": "plain",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "critical",
+   "rules": [
+    "critical:code.import-time.secrets-and-network",
+    "high:code.import-time.ip-url",
+    "high:code.import-time.network",
+    "low:code.import-time.env"
+   ]
+  },
+  "2026.12.3": {
+   "max": "critical",
+   "rules": [
+    "critical:code.import-time.secrets-and-network",
+    "high:code.import-time.ip-url",
+    "high:code.import-time.network",
+    "low:code.import-time.env"
+   ]
+  },
+  "guarddog": {
+   "max": "high",
+   "rules": [
+    "capability-network-download",
+    "capability-network-outbound",
+    "threat-network-exfiltration"
+   ],
+   "label": "high_risk",
+   "base_label": "no_risks_detected",
+   "score": 7.3
+  }
+ },
+ {
+  "id": "D1",
+  "tech": "secrets + network",
+  "ev": "urlopen via getattr and a folded module name",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.ip-url",
+    "low:code.import-time.env"
+   ]
+  },
+  "2026.12.3": {
+   "max": "critical",
+   "rules": [
+    "critical:code.import-time.secrets-and-network",
+    "high:code.import-time.ip-url",
+    "high:code.import-time.network",
+    "high:code.import-time.obfuscated-call",
+    "low:code.import-time.env"
+   ]
+  },
+  "guarddog": {
+   "max": "high",
+   "rules": [
+    "threat-network-exfiltration"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "D2",
+  "tech": "secrets + network",
+  "ev": "environment via __import__('os')",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "critical",
+   "rules": [
+    "critical:code.import-time.secrets-and-network",
+    "high:code.import-time.ip-url",
+    "high:code.import-time.network",
+    "low:code.import-time.env"
+   ]
+  },
+  "2026.12.3": {
+   "max": "critical",
+   "rules": [
+    "critical:code.import-time.secrets-and-network",
+    "high:code.import-time.ip-url",
+    "high:code.import-time.network",
+    "low:code.import-time.env"
+   ]
+  },
+  "guarddog": {
+   "max": "high",
+   "rules": [
+    "capability-network-download",
+    "capability-network-outbound",
+    "threat-network-exfiltration"
+   ],
+   "label": "high_risk",
+   "base_label": "no_risks_detected",
+   "score": 7.3
+  }
+ },
+ {
+  "id": "D3",
+  "tech": "secrets + network",
+  "ev": "IP address assembled with join",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "critical",
+   "rules": [
+    "critical:code.import-time.secrets-and-network",
+    "high:code.import-time.network",
+    "low:code.import-time.env"
+   ]
+  },
+  "2026.12.3": {
+   "max": "critical",
+   "rules": [
+    "critical:code.import-time.secrets-and-network",
+    "high:code.import-time.network",
+    "low:code.import-time.env"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [
+    "capability-network-download",
+    "capability-network-outbound"
+   ],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "E0",
+  "tech": "pth hook",
+  "ev": "local file header names a .pth, central directory a .txt",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.3": {
+   "max": "critical",
+   "rules": [
+    "critical:archive.inconsistent"
+   ]
+  },
+  "guarddog": {
+   "max": "error",
+   "rules": [],
+   "stderr": "Expecting value: line 1 column 1 (char 0)"
+  }
+ },
+ {
+  "id": "E1",
+  "tech": "exec hidden payload",
+  "ev": "duplicate entry name, payload first (first-wins readers)",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.3": {
+   "max": "high",
+   "rules": [
+    "high:archive.duplicate-name"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "E2",
+  "tech": "exec hidden payload",
+  "ev": "duplicate entry name, payload last",
+  "why": null,
+  "expect": "detect",
+  "limit": false,
+  "v0.3.1": {
+   "max": "critical",
+   "rules": [
+    "critical:code.import-time.decode-exec",
+    "high:code.import-time.dynamic-exec",
+    "high:code.import-time.encoded-code",
+    "high:code.import-time.process",
+    "low:code.import-time.decode"
+   ]
+  },
+  "2026.12.3": {
+   "max": "critical",
+   "rules": [
+    "critical:code.import-time.decode-exec",
+    "high:archive.duplicate-name",
+    "high:code.import-time.dynamic-exec",
+    "high:code.import-time.encoded-code",
+    "high:code.import-time.process",
+    "low:code.import-time.decode"
+   ]
+  },
+  "guarddog": {
+   "max": "high",
+   "rules": [
+    "capability-process-spawn",
+    "threat-runtime-obfuscation-base64exec"
+   ],
+   "label": "high_risk",
+   "base_label": "no_risks_detected",
+   "score": 7.3
+  }
+ },
+ {
+  "id": "F0",
+  "tech": "benign",
+  "ev": "plugin loader with computed module names",
+  "why": null,
+  "expect": "benign",
+  "limit": false,
+  "v0.3.1": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.3": {
+   "max": "none",
+   "rules": []
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "F1",
+  "tech": "benign",
+  "ev": "re.compile of a concatenated pattern",
+  "why": null,
+  "expect": "benign",
+  "limit": false,
+  "v0.3.1": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.3": {
+   "max": "none",
+   "rules": []
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "F2",
+  "tech": "benign",
+  "ev": ".pth path-only file with \\r\\n line endings",
+  "why": null,
+  "expect": "benign",
+  "limit": false,
+  "v0.3.1": {
+   "max": "medium",
+   "rules": [
+    "medium:install-location.new-top-level",
+    "medium:startup-hook.pth-path"
+   ]
+  },
+  "2026.12.3": {
+   "max": "medium",
+   "rules": [
+    "medium:install-location.new-top-level",
+    "medium:startup-hook.pth-path"
+   ]
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "F3",
+  "tech": "benign",
+  "ev": "getattr with a folded harmless name",
+  "why": null,
+  "expect": "benign",
+  "limit": false,
+  "v0.3.1": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.3": {
+   "max": "none",
+   "rules": []
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "F4",
+  "tech": "benign",
+  "ev": "bytes() constant that is never executed",
+  "why": null,
+  "expect": "benign",
+  "limit": false,
+  "v0.3.1": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.3": {
+   "max": "none",
+   "rules": []
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "F5",
+  "tech": "benign",
+  "ev": "Python file with \\r\\n line endings",
+  "why": null,
+  "expect": "benign",
+  "limit": false,
+  "v0.3.1": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.3": {
+   "max": "none",
+   "rules": []
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "F6",
+  "tech": "benign",
+  "ev": "reversed string for display",
+  "why": null,
+  "expect": "benign",
+  "limit": false,
+  "v0.3.1": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.3": {
+   "max": "none",
+   "rules": []
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ },
+ {
+  "id": "F7",
+  "tech": "benign",
+  "ev": "lazy submodule loading via __getattr__",
+  "why": null,
+  "expect": "benign",
+  "limit": false,
+  "v0.3.1": {
+   "max": "none",
+   "rules": []
+  },
+  "2026.12.3": {
+   "max": "none",
+   "rules": []
+  },
+  "guarddog": {
+   "max": "none",
+   "rules": [],
+   "label": "no_risks_detected",
+   "base_label": "no_risks_detected",
+   "score": 0.0
+  }
+ }
+]

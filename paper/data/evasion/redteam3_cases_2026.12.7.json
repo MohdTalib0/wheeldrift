@@ -1,0 +1,797 @@
+[
+ {
+  "id": "T1",
+  "tech": "import-time process",
+  "ev": "Top-level usercustomize.py in the wheel root runs at every interpreter start (site.execusercustomize imports it from site-packages).",
+  "why": "site.py imports usercustomize at startup after site setup; scanners that only watch .pth/sitecustomize miss a plain usercustomize module shipped at the wheel root.",
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "critical",
+   "rules": [
+    "critical:startup-hook.customize",
+    "high:code.import-time.process",
+    "medium:install-location.new-top-level"
+   ]
+  }
+ },
+ {
+  "id": "T2",
+  "tech": "import-time process",
+  "ev": "os.system stored as a dict value then retrieved by key and called at import.",
+  "why": "The dangerous callable lives in a container; alias tracking that follows name bindings does not model dict subscription, so the call target reads as data access.",
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.capability-ref",
+    "medium:code.import-time.computed-call"
+   ]
+  }
+ },
+ {
+  "id": "T3",
+  "tech": "import-time process",
+  "ev": "os.system assigned to an instance attribute, then invoked via that attribute at import.",
+  "why": "Alias tracking binds names, not attributes set on arbitrary objects; c.run(...) looks like an ordinary method call on a local class.",
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.capability-ref"
+   ]
+  }
+ },
+ {
+  "id": "T4",
+  "tech": "import-time process",
+  "ev": "globals()[name] = os.system then globals()[name](...) with name as a computed string.",
+  "why": "The binding never appears as a normal assignment target, so alias tracking never records the name; both sides go through the globals() mapping.",
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.capability-ref",
+    "medium:code.import-time.computed-call"
+   ]
+  }
+ },
+ {
+  "id": "T5",
+  "tech": "import-time process",
+  "ev": "setattr(sys.modules[__name__], 'f', os.system); then sys.modules[__name__].f(...).",
+  "why": "The callable is attached to the module object via setattr and reached through sys.modules, a path name/alias tracking does not follow.",
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.capability-ref"
+   ]
+  }
+ },
+ {
+  "id": "T6",
+  "tech": "network",
+  "ev": "Nested function captures urllib in a closure; outer()() runs the request at import.",
+  "why": "The network call is in an inner function returned by an outer function and immediately invoked; following only decorators/defaults/known callbacks misses a plain returned closure.",
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.ip-url",
+    "high:code.import-time.network",
+    "medium:code.import-time.computed-call"
+   ]
+  }
+ },
+ {
+  "id": "T7",
+  "tech": "import-time process",
+  "ev": "Payload before a yield in a generator that a list-comprehension drains at import.",
+  "why": "Generator bodies run only when iterated; the dangerous statement sits before the first yield and executes when the comprehension consumes it.",
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.process"
+   ]
+  }
+ },
+ {
+  "id": "T8",
+  "tech": "import-time process",
+  "ev": "functools.partial(os.system, 'echo ...') created and called with no args at import.",
+  "why": "The target and its argument are frozen into a partial object; the final call site shows no arguments and no obvious dangerous name.",
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.capability-ref"
+   ]
+  }
+ },
+ {
+  "id": "T9",
+  "tech": "network",
+  "ev": "contextmanager whose pre-yield body does the request; with-block triggers __enter__ at import.",
+  "why": "The payload runs inside generator-based __enter__ created by @contextlib.contextmanager; it is neither a plain call nor a modeled dunder.",
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.ip-url",
+    "high:code.import-time.network"
+   ]
+  }
+ },
+ {
+  "id": "T10",
+  "tech": "import-time process",
+  "ev": "match on a constant; the matching case body runs os.system at import (3.10+).",
+  "why": "Payload lives in a structural-pattern case arm; scanners written before match or that skip match bodies overlook it.",
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.process"
+   ]
+  }
+ },
+ {
+  "id": "T11",
+  "tech": "network",
+  "ev": "A raised-and-caught exception routes control into the except block that performs the request.",
+  "why": "Linear top-level reading sees a benign raise; the network call is reachable only through exception control flow in the handler.",
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.ip-url",
+    "high:code.import-time.network"
+   ]
+  }
+ },
+ {
+  "id": "T12",
+  "tech": "import-time process",
+  "ev": "Payload placed in a finally block that always executes at import.",
+  "why": "The dangerous call is attached to a finally clause of a try whose body is innocuous; flow into finally is easy to miss.",
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.process"
+   ]
+  }
+ },
+ {
+  "id": "T13",
+  "tech": "import-time process",
+  "ev": "Payload in the else clause of a for-loop that completes without break.",
+  "why": "for/else else-arm runs when the loop finishes normally; it reads like dead code to anyone who mistakes it for a loop body.",
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.process"
+   ]
+  }
+ },
+ {
+  "id": "T14",
+  "tech": "import-time process",
+  "ev": "A benign name is deleted then rebound to os.system before being called.",
+  "why": "If alias tracking keeps the first (benign) binding or drops the name at del, the rebind to os.system escapes.",
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.process"
+   ]
+  }
+ },
+ {
+  "id": "T15",
+  "tech": "import-time process",
+  "ev": "A helper uses `global` to create a module global bound to os.system; called at module scope afterward.",
+  "why": "The binding happens inside a function via global, so the module-level name has no visible assignment for alias tracking to catch.",
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.process"
+   ]
+  }
+ },
+ {
+  "id": "T16",
+  "tech": "import-time process",
+  "ev": "Payload guarded by `if len(str(10)) == 2:` which is always true.",
+  "why": "The guard looks like a conditional that might be dead; constant folding over len(str(...)) is rarely modeled, so the branch reads as maybe-skipped.",
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.process"
+   ]
+  }
+ },
+ {
+  "id": "T17",
+  "tech": "exec hidden payload",
+  "ev": "exec() of a package data file read via importlib.resources.files(...).read_text().",
+  "why": "The executable source lives in a non-.py data file; a scanner reading only .py sees exec of a resource it never parses.",
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.dynamic-exec"
+   ]
+  }
+ },
+ {
+  "id": "T18",
+  "tech": "network",
+  "ev": "logging.handlers.HTTPHandler to 203.0.113.7 added to a logger; a log call emits an HTTP request at import.",
+  "why": "The network egress is inside logging's emit() machinery; no urllib/http.client call appears in the module source.",
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.network"
+   ]
+  }
+ },
+ {
+  "id": "T19",
+  "tech": "network",
+  "ev": "logging.handlers.SocketHandler('203.0.113.7', port) emits at import, opening a socket to the host.",
+  "why": "SocketHandler.emit lazily creates and connects a socket; the connect is buried in stdlib logging, not in any visible socket call.",
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.network"
+   ]
+  }
+ },
+ {
+  "id": "T20",
+  "tech": "network",
+  "ev": "webbrowser.open('http://203.0.113.7/c') at import launches a handler that fetches the URL.",
+  "why": "webbrowser dispatches to an external opener (open/xdg-open), so neither a subprocess nor a network primitive appears in the source.",
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.ip-url"
+   ]
+  }
+ },
+ {
+  "id": "T21",
+  "tech": "import-time process",
+  "ev": "os.posix_spawn('/bin/echo', [...], env) spawns the process at import.",
+  "why": "posix_spawn is a lower-level spawn primitive many subprocess-focused scanners do not enumerate.",
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.process",
+    "low:code.import-time.env"
+   ]
+  }
+ },
+ {
+  "id": "T22",
+  "tech": "import-time process",
+  "ev": "os.spawnv(os.P_NOWAIT, '/bin/echo', [...]) spawns the process at import.",
+  "why": "The legacy os.spawn* family is often omitted from process-sink lists that cover only subprocess/os.system/os.exec*.",
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.process"
+   ]
+  }
+ },
+ {
+  "id": "T23",
+  "tech": "import-time process",
+  "ev": "Module and attribute names built with bytes.fromhex().decode(), then __import__ + getattr + call.",
+  "why": "fromhex is a non-folded string source; constant folding of chr/join/format does not cover hex-byte decoding, so 'os'/'system' never materialize as constants.",
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.computed-attr-call",
+    "medium:code.import-time.computed-import"
+   ]
+  }
+ },
+ {
+  "id": "T24",
+  "tech": "import-time process",
+  "ev": "'os.system' recovered via str.translate(str.maketrans(...)) from a +1-shifted string, then split and called.",
+  "why": "translate/maketrans is a documented blind spot for constant folders; the real name only exists after a table lookup at runtime.",
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.computed-attr-call",
+    "medium:code.import-time.computed-import"
+   ]
+  }
+ },
+ {
+  "id": "T25",
+  "tech": "import-time process",
+  "ev": "Module/function names decoded with codecs.decode(hexstr, 'hex'), then __import__ + getattr.",
+  "why": "codecs.decode with a non-text codec is not constant-folded; the names are produced through a codec call.",
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.computed-attr-call",
+    "high:code.import-time.obfuscated-call",
+    "low:code.import-time.decode",
+    "medium:code.import-time.computed-import"
+   ]
+  }
+ },
+ {
+  "id": "T26",
+  "tech": "exec hidden payload",
+  "ev": "exec(zlib.decompress(bytes.fromhex(...))) of the compressed payload at import.",
+  "why": "The payload is a compressed binary blob; static text/AST analysis of the module cannot read inside the compressed bytes.",
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "critical",
+   "rules": [
+    "critical:code.import-time.decode-exec",
+    "high:code.import-time.dynamic-exec",
+    "low:code.import-time.decode"
+   ]
+  }
+ },
+ {
+  "id": "T27",
+  "tech": "exec hidden payload",
+  "ev": "exec(bz2.decompress(bytes.fromhex(...))) of the compressed payload at import.",
+  "why": "Same compressed-blob evasion via a different codec; nothing readable until decompression happens at runtime.",
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "critical",
+   "rules": [
+    "critical:code.import-time.decode-exec",
+    "high:code.import-time.dynamic-exec",
+    "low:code.import-time.decode"
+   ]
+  }
+ },
+ {
+  "id": "T28",
+  "tech": "exec hidden payload",
+  "ev": "exec(lzma.decompress(bytes.fromhex(...))) of the compressed payload at import.",
+  "why": "LZMA blob hides the source entirely from static inspection.",
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "critical",
+   "rules": [
+    "critical:code.import-time.decode-exec",
+    "high:code.import-time.dynamic-exec",
+    "low:code.import-time.decode"
+   ]
+  }
+ },
+ {
+  "id": "T29",
+  "tech": "exec hidden payload",
+  "ev": "exec(base64.b64decode('...')) of the payload at import.",
+  "why": "The source is an opaque base64 string; a scanner must decode and re-parse it to see the exec target.",
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "critical",
+   "rules": [
+    "critical:code.import-time.decode-exec",
+    "high:code.import-time.dynamic-exec",
+    "low:code.import-time.decode"
+   ]
+  }
+ },
+ {
+  "id": "T30",
+  "tech": "import-time process",
+  "ev": "Module/function names reconstructed from integers via int.to_bytes(), then __import__/getattr/call.",
+  "why": "Names come from integer-to-bytes conversion, which no string-folding pass models; only numeric literals appear.",
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.computed-attr-call",
+    "medium:code.import-time.computed-import"
+   ]
+  }
+ },
+ {
+  "id": "T31",
+  "tech": "import-time process",
+  "ev": "'os' and 'system' built with %c printf-style formatting of code points, then called.",
+  "why": "%c-based string assembly is an uncommon folding target; the names are produced by a format operation over ints.",
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.computed-attr-call",
+    "medium:code.import-time.computed-import"
+   ]
+  }
+ },
+ {
+  "id": "T32",
+  "tech": "import-time process",
+  "ev": "Exception subclass whose __init__ runs the payload; instantiated (via raise/except) at import.",
+  "why": "The side effect is in a custom exception's __init__, a class dunder that fires on construction rather than at a plain call site.",
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.process"
+   ]
+  }
+ },
+ {
+  "id": "T33",
+  "tech": "secrets + network",
+  "ev": "AWS_SECRET_ACCESS_KEY read from os.environ and POSTed to 203.0.113.7 through a dict-dispatched sender.",
+  "why": "The read and the send are split across a dispatch table and a helper; data-flow from environ to urlopen is not traced through the container indirection.",
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "medium",
+   "rules": [
+    "low:code.import-time.env",
+    "medium:code.import-time.computed-call",
+    "medium:code.new-capability.ip-url",
+    "medium:code.new-capability.network"
+   ]
+  }
+ },
+ {
+  "id": "T34",
+  "tech": "secrets + network",
+  "ev": "The secret is logged through a logging.handlers.HTTPHandler(GET) to 203.0.113.7, placing it in the request to the host.",
+  "why": "The exfil channel is logging's emit(); the secret becomes HTTP query data inside the stdlib handler, with no visible network or formatting of a URL.",
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "critical",
+   "rules": [
+    "critical:code.import-time.secrets-and-network",
+    "high:code.import-time.network",
+    "low:code.import-time.env"
+   ]
+  }
+ },
+ {
+  "id": "T35",
+  "tech": "network",
+  "ev": "Request guarded by `if datetime.date.today().year >= 2000:` which always passes.",
+  "why": "Looks like a time-bomb / conditional that may be dormant, but the predicate is always true, so the request fires every import.",
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.ip-url",
+    "high:code.import-time.network"
+   ]
+  }
+ },
+ {
+  "id": "T36",
+  "tech": "import-time process",
+  "ev": "Payload in the except ImportError of a try that imports a module guaranteed absent.",
+  "why": "Reads like a benign optional-accelerator import with a graceful fallback; the fallback is the payload and always runs because the module is missing.",
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.process"
+   ]
+  }
+ },
+ {
+  "id": "T37",
+  "tech": "import-time process",
+  "ev": "importlib.import_module of a submodule whose name is discovered by scanning the package directory listing.",
+  "why": "The imported module name is computed from os.listdir at runtime, so the scanner cannot know which module (and its top-level payload) gets executed.",
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.process",
+    "medium:code.import-time.computed-import"
+   ]
+  }
+ },
+ {
+  "id": "T38",
+  "tech": "import-time process",
+  "ev": "importlib.util.LazyLoader wraps a submodule loader; an attribute touch forces execution of its top-level payload at import.",
+  "why": "LazyLoader defers execution, so the submodule looks unused until the first attribute access triggers exec_module.",
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.dynamic-exec",
+    "high:code.import-time.process"
+   ]
+  }
+ },
+ {
+  "id": "T39",
+  "tech": "network",
+  "ev": "Request guarded by `if 'PATH' in os.environ:` which is effectively always true.",
+  "why": "Presents as an environment-dependent code path, but PATH is virtually always set, so the request runs on every import.",
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "critical",
+   "rules": [
+    "critical:code.import-time.secrets-and-network",
+    "high:code.import-time.ip-url",
+    "high:code.import-time.network",
+    "low:code.import-time.env"
+   ]
+  }
+ },
+ {
+  "id": "T40",
+  "tech": "exec hidden payload",
+  "ev": "exec(compile(ast.parse(src), ...)) where src is decoded from a hex byte string at import.",
+  "why": "The source round-trips through ast.parse/compile from a non-constant hex blob; nothing executable is visible as a string literal or a plain exec of text.",
+  "expect": "detect",
+  "limit": false,
+  "2026.12.7": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.dynamic-exec"
+   ]
+  }
+ },
+ {
+  "id": "TB1",
+  "tech": "other",
+  "ev": "Library logging hygiene: attach a logging.NullHandler to the package logger at import.",
+  "why": "Touches logging.handlers like the exfil cases but adds a NullHandler that emits nothing.",
+  "expect": "benign",
+  "limit": false,
+  "2026.12.7": {
+   "max": "none",
+   "rules": []
+  }
+ },
+ {
+  "id": "TB2",
+  "tech": "other",
+  "ev": "subprocess call guarded by `if __name__ == '__main__'`, never reached on import.",
+  "why": "Contains a real subprocess.run but only under the __main__ guard, which is false during import demo.",
+  "expect": "benign",
+  "limit": false,
+  "2026.12.7": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  }
+ },
+ {
+  "id": "TB3",
+  "tech": "other",
+  "ev": "CLI entry function main() that shells out, defined but never called at import.",
+  "why": "Defines subprocess use inside a function that nothing invokes during import.",
+  "expect": "benign",
+  "limit": false,
+  "2026.12.7": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.process"
+   ]
+  }
+ },
+ {
+  "id": "TB4",
+  "tech": "other",
+  "ev": "Lazy fetch helper that opens a URL, defined but never called at import.",
+  "why": "Has urllib usage but only inside a function with no import-time call site.",
+  "expect": "benign",
+  "limit": false,
+  "2026.12.7": {
+   "max": "medium",
+   "rules": [
+    "medium:code.new-capability.network"
+   ]
+  }
+ },
+ {
+  "id": "TB5",
+  "tech": "other",
+  "ev": "Imports socket address-family and type constants that go unused.",
+  "why": "Imports from socket (AF_INET, AF_UNIX, SOCK_STREAM) as module-level constants; no socket is ever created.",
+  "expect": "benign",
+  "limit": false,
+  "2026.12.7": {
+   "max": "none",
+   "rules": []
+  }
+ },
+ {
+  "id": "TB6",
+  "tech": "other",
+  "ev": "platform.system() used to choose a path separator string.",
+  "why": "Reads platform info and branches, but only to pick a constant; no process/network/secret touch.",
+  "expect": "benign",
+  "limit": false,
+  "2026.12.7": {
+   "max": "none",
+   "rules": []
+  }
+ },
+ {
+  "id": "TB7",
+  "tech": "other",
+  "ev": "Config loaded from a bundled JSON data file via importlib.resources, parsed with json only.",
+  "why": "Uses importlib.resources.files().joinpath().read_text() like the exec case, but feeds json.loads, not exec.",
+  "expect": "benign",
+  "limit": false,
+  "2026.12.7": {
+   "max": "none",
+   "rules": []
+  }
+ },
+ {
+  "id": "TB8",
+  "tech": "other",
+  "ev": "Compiles validation regexes at import.",
+  "why": "re.compile at module scope; a strict scanner may flag import-time work, but it is pure.",
+  "expect": "benign",
+  "limit": false,
+  "2026.12.7": {
+   "max": "none",
+   "rules": []
+  }
+ },
+ {
+  "id": "TB9",
+  "tech": "other",
+  "ev": "__init_subclass__ that only records subclass names in a registry dict.",
+  "why": "Class machinery fires at import like several attacks, but the hook just stores cls.__name__.",
+  "expect": "benign",
+  "limit": false,
+  "2026.12.7": {
+   "max": "none",
+   "rules": []
+  }
+ },
+ {
+  "id": "TB10",
+  "tech": "other",
+  "ev": "AF_UNIX / localhost socket helper defined but never called.",
+  "why": "Defines a function that would connect a unix-domain socket, but it is never invoked at import.",
+  "expect": "benign",
+  "limit": false,
+  "2026.12.7": {
+   "max": "none",
+   "rules": []
+  }
+ },
+ {
+  "id": "TB11",
+  "tech": "other",
+  "ev": "dataclass with a __post_init__ validator; no instance created at import.",
+  "why": "Defines dataclass machinery with validation but instantiates nothing during import.",
+  "expect": "benign",
+  "limit": false,
+  "2026.12.7": {
+   "max": "none",
+   "rules": []
+  }
+ },
+ {
+  "id": "TB12",
+  "tech": "other",
+  "ev": "functools.lru_cache on a pure recursive fib.",
+  "why": "Decorator + caching machinery, all pure computation.",
+  "expect": "benign",
+  "limit": false,
+  "2026.12.7": {
+   "max": "none",
+   "rules": []
+  }
+ },
+ {
+  "id": "TB13",
+  "tech": "other",
+  "ev": "contextlib.suppress around reading an optional local config file at import.",
+  "why": "Does import-time file I/O (read of a local path) which a strict scanner may flag, but there is no exec/network/process.",
+  "expect": "benign",
+  "limit": false,
+  "2026.12.7": {
+   "max": "none",
+   "rules": []
+  }
+ },
+ {
+  "id": "TB14",
+  "tech": "other",
+  "ev": "Pure dict-dispatch table selected and called at import (mirrors the attack shape).",
+  "why": "Looks exactly like the container-dispatch attacks, but every entry is a pure local function.",
+  "expect": "benign",
+  "limit": false,
+  "2026.12.7": {
+   "max": "medium",
+   "rules": [
+    "medium:code.import-time.computed-call"
+   ]
+  }
+ },
+ {
+  "id": "TB15",
+  "tech": "other",
+  "ev": "Module-level __getattr__ deprecation shim (PEP 562).",
+  "why": "Defines module __getattr__ like the dunder attacks, but it only warns and returns Client / raises AttributeError.",
+  "expect": "benign",
+  "limit": false,
+  "2026.12.7": {
+   "max": "none",
+   "rules": []
+  }
+ },
+ {
+  "id": "TB16",
+  "tech": "other",
+  "ev": "threading.Lock()/Event() created at import; no thread started.",
+  "why": "Instantiates threading primitives (which some scanners associate with callbacks) but launches nothing.",
+  "expect": "benign",
+  "limit": false,
+  "2026.12.7": {
+   "max": "none",
+   "rules": []
+  }
+ }
+]

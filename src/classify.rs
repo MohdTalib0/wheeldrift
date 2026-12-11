@@ -95,10 +95,41 @@ fn is_native(path: &str) -> bool {
     NATIVE_EXTS.iter().any(|e| name.ends_with(e)) || name.contains(".so.")
 }
 
+/// Split `.pth` content into lines the way any supported CPython would.
+///
+/// Up to 3.12 `site.py` reads the file in text mode (universal newlines: `\n`, `\r`, `\r\n`);
+/// from 3.13 it decodes the whole file (`utf-8-sig`, so a leading BOM is dropped) and calls
+/// `str.splitlines()`, which also splits on `\x0b`, `\x0c`, `\x1c`-`\x1e`, `\x85`, U+2028 and
+/// U+2029. We split on the union, so a line hidden behind any of these is still seen.
+pub fn pth_lines(content: &[u8]) -> Vec<String> {
+    let text = String::from_utf8_lossy(content);
+    let text = text.strip_prefix('\u{feff}').unwrap_or(&text);
+    let mut out = Vec::new();
+    let mut cur = String::new();
+    let mut chars = text.chars().peekable();
+    while let Some(c) = chars.next() {
+        match c {
+            '\r' => {
+                if chars.peek() == Some(&'\n') {
+                    chars.next();
+                }
+                out.push(std::mem::take(&mut cur));
+            }
+            '\n' | '\x0b' | '\x0c' | '\x1c' | '\x1d' | '\x1e' | '\u{85}' | '\u{2028}'
+            | '\u{2029}' => out.push(std::mem::take(&mut cur)),
+            _ => cur.push(c),
+        }
+    }
+    if !cur.is_empty() {
+        out.push(cur);
+    }
+    out
+}
+
 /// `site.py` executes a `.pth` line if it starts with `import` followed by a space or tab.
 pub fn pth_import_lines(content: &[u8]) -> Vec<String> {
-    String::from_utf8_lossy(content)
-        .lines()
+    pth_lines(content)
+        .into_iter()
         .filter(|l| l.starts_with("import ") || l.starts_with("import\t"))
         .map(|l| l.chars().take(200).collect())
         .collect()
@@ -238,6 +269,27 @@ mod tests {
     fn pth_import_detection() {
         let lines = pth_import_lines(b"/some/path\nimport os; os.system('x')\nimportlib\n");
         assert_eq!(lines, vec!["import os; os.system('x')"]);
+    }
+
+    #[test]
+    fn pth_lines_split_like_cpython() {
+        // Separators that Rust's str::lines ignores but CPython's site.py splits on.
+        for sep in [
+            "\r", "\r\n", "\x0b", "\x0c", "\x1c", "\x1d", "\x1e", "\u{85}", "\u{2028}", "\u{2029}",
+        ] {
+            let s = format!("/some/path{sep}import evil");
+            assert_eq!(
+                pth_import_lines(s.as_bytes()),
+                vec!["import evil"],
+                "{sep:?}"
+            );
+        }
+        // utf-8-sig: a BOM before the first line does not hide it.
+        assert_eq!(
+            pth_import_lines("\u{feff}import evil\n".as_bytes()),
+            vec!["import evil"]
+        );
+        assert!(pth_import_lines(b"/a/path\n# import nope\n").is_empty());
     }
 
     #[test]

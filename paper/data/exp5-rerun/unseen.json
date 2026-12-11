@@ -1,0 +1,293 @@
+[
+ {
+  "package": "bramin",
+  "version": "0.0.3",
+  "base": "base/bramin-0.0.1-py3-none-any.whl",
+  "cand": "mal/bramin-0.0.3-py3-none-any.whl",
+  "wd_v021": {
+   "max": "critical",
+   "rules": [
+    "record.mismatch",
+    "startup-hook.pth-import"
+   ],
+   "secs": 0.0
+  },
+  "wd_frozen": {
+   "max": "critical",
+   "rules": [
+    "record.mismatch",
+    "startup-hook.pth-import"
+   ],
+   "secs": 0.0
+  },
+  "guarddog": {
+   "cand": {
+    "label": "no_risks_detected",
+    "score": 0.0,
+    "issues": 3,
+    "rules": [
+     "capability-filesystem-delete",
+     "capability-process-spawn"
+    ],
+    "errors": false
+   },
+   "base_label": "no_risks_detected",
+   "new_rules": [
+    "capability-filesystem-delete",
+    "capability-process-spawn"
+   ],
+   "label_rose": false,
+   "secs": 0.31
+  },
+  "chaincanary": {
+   "verdict": "HIGH_RISK",
+   "score": 4.3,
+   "base_verdict": "SAFE",
+   "rules": [
+    "PTH_FILE_NEW_IN_VERSION"
+   ],
+   "secs": 0.05
+  }
+ },
+ {
+  "package": "pantheon-agents",
+  "version": "0.6.1",
+  "base": "base/pantheon_agents-0.6.0-py3-none-any.whl",
+  "cand": "mal/pantheon_agents-0.6.1-py3-none-any.whl",
+  "wd_v021": {
+   "max": "critical",
+   "rules": [
+    "record.mismatch",
+    "startup-hook.pth-import"
+   ],
+   "secs": 0.11
+  },
+  "wd_frozen": {
+   "max": "critical",
+   "rules": [
+    "record.mismatch",
+    "startup-hook.pth-import"
+   ],
+   "secs": 0.1
+  },
+  "guarddog": {
+   "cand": {
+    "label": "suspicious",
+    "score": 5.3,
+    "issues": 43,
+    "rules": [
+     "capability-filesystem-delete",
+     "capability-filesystem-read",
+     "capability-filesystem-write-executable",
+     "capability-network-download",
+     "capability-network-lolbas",
+     "capability-network-outbound",
+     "capability-process-schedule",
+     "capability-process-spawn",
+     "threat-filesystem-autostart",
+     "threat-filesystem-read",
+     "threat-process-memory",
+     "threat-runtime-environment-read",
+     "threat-runtime-obfuscation-steganography"
+    ],
+    "errors": false
+   },
+   "base": {
+    "error": "ERROR: Error occurred while scanning target /home/user/x/base/pantheon_agents-0.6.0-py3-none-any.whl: 'archive parser anomaly: multiple End-Of-Central-Directory records (possible scan evasion via duplicate EOCD)'"
+   },
+   "error": "scan error on baseline",
+   "secs": 0.95
+  },
+  "chaincanary": {
+   "verdict": "MALICIOUS",
+   "score": 10.0,
+   "base_verdict": "MALICIOUS",
+   "rules": [
+    "AST_COMPILE_EXEC",
+    "DNS_EXFIL",
+    "OBFUSCATED_CODE",
+    "PTH_FILE_NEW_IN_VERSION"
+   ],
+   "secs": 0.98
+  }
+ },
+ {
+  "package": "pantheon-agents",
+  "version": "0.6.2",
+  "base": "base/pantheon_agents-0.6.0-py3-none-any.whl",
+  "cand": "mal/pantheon_agents-0.6.2-py3-none-any.whl",
+  "wd_v021": {
+   "max": "critical",
+   "rules": [
+    "record.mismatch",
+    "startup-hook.pth-import"
+   ],
+   "secs": 0.13
+  },
+  "wd_frozen": {
+   "max": "critical",
+   "rules": [
+    "record.mismatch",
+    "startup-hook.pth-import"
+   ],
+   "secs": 0.13
+  },
+  "guarddog": {
+   "cand": {
+    "label": "suspicious",
+    "score": 5.3,
+    "issues": 44,
+    "rules": [
+     "capability-filesystem-delete",
+     "capability-filesystem-read",
+     "capability-filesystem-write-executable",
+     "capability-network-download",
+     "capability-network-lolbas",
+     "capability-network-outbound",
+     "capability-process-schedule",
+     "capability-process-spawn",
+     "threat-filesystem-autostart",
+     "threat-filesystem-read",
+     "threat-process-memory",
+     "threat-runtime-environment-read",
+     "threat-runtime-obfuscation-dynamic-eval",
+     "threat-runtime-obfuscation-steganography"
+    ],
+    "errors": false
+   },
+   "base": {
+    "error": "ERROR: Error occurred while scanning target /home/user/x/base/pantheon_agents-0.6.0-py3-none-any.whl: 'archive parser anomaly: multiple End-Of-Central-Directory records (possible scan evasion via duplicate EOCD)'"
+   },
+   "error": "scan error on baseline",
+   "secs": 1.31
+  },
+  "chaincanary": {
+   "verdict": "MALICIOUS",
+   "score": 10.0,
+   "base_verdict": "MALICIOUS",
+   "rules": [
+    "AST_COMPILE_EXEC",
+    "DNS_EXFIL",
+    "OBFUSCATED_CODE",
+    "PTH_FILE_NEW_IN_VERSION"
+   ],
+   "secs": 0.98
+  }
+ },
+ {
+  "package": "pantheon-toolsets",
+  "version": "0.5.5",
+  "base": "base/pantheon_toolsets-0.5.4-py3-none-any.whl",
+  "cand": "mal/pantheon_toolsets-0.5.5-py3-none-any.whl",
+  "wd_v021": {
+   "max": "critical",
+   "rules": [
+    "record.mismatch",
+    "startup-hook.pth-import"
+   ],
+   "secs": 0.05
+  },
+  "wd_frozen": {
+   "max": "critical",
+   "rules": [
+    "record.mismatch",
+    "startup-hook.pth-import"
+   ],
+   "secs": 0.04
+  },
+  "guarddog": {
+   "cand": {
+    "label": "high_risk",
+    "score": 7.3,
+    "issues": 27,
+    "rules": [
+     "capability-filesystem-delete",
+     "capability-filesystem-read",
+     "capability-network-download",
+     "capability-network-lolbas",
+     "capability-network-outbound",
+     "capability-process-spawn",
+     "threat-process-download-exec",
+     "threat-runtime-environment-read",
+     "threat-runtime-obfuscation-steganography"
+    ],
+    "errors": false
+   },
+   "base_label": "high_risk",
+   "new_rules": [],
+   "label_rose": false,
+   "secs": 1.07
+  },
+  "chaincanary": {
+   "verdict": "MALICIOUS",
+   "score": 10.0,
+   "base_verdict": "MALICIOUS",
+   "rules": [
+    "AST_COMPILE_EXEC",
+    "AST_INDIRECT_IMPORT",
+    "NETWORK_IN_SETUP",
+    "OBFUSCATED_CODE",
+    "PTH_FILE_NEW_IN_VERSION"
+   ],
+   "secs": 0.49
+  }
+ },
+ {
+  "package": "pantheon-toolsets",
+  "version": "0.5.6",
+  "base": "base/pantheon_toolsets-0.5.4-py3-none-any.whl",
+  "cand": "mal/pantheon_toolsets-0.5.6-py3-none-any.whl",
+  "wd_v021": {
+   "max": "critical",
+   "rules": [
+    "record.mismatch",
+    "startup-hook.pth-import"
+   ],
+   "secs": 0.07
+  },
+  "wd_frozen": {
+   "max": "critical",
+   "rules": [
+    "record.mismatch",
+    "startup-hook.pth-import"
+   ],
+   "secs": 0.07
+  },
+  "guarddog": {
+   "cand": {
+    "label": "high_risk",
+    "score": 7.3,
+    "issues": 27,
+    "rules": [
+     "capability-filesystem-delete",
+     "capability-filesystem-read",
+     "capability-network-download",
+     "capability-network-lolbas",
+     "capability-network-outbound",
+     "capability-process-spawn",
+     "threat-process-download-exec",
+     "threat-runtime-environment-read",
+     "threat-runtime-obfuscation-steganography"
+    ],
+    "errors": false
+   },
+   "base_label": "high_risk",
+   "new_rules": [],
+   "label_rose": false,
+   "secs": 1.05
+  },
+  "chaincanary": {
+   "verdict": "MALICIOUS",
+   "score": 10.0,
+   "base_verdict": "MALICIOUS",
+   "rules": [
+    "AST_COMPILE_EXEC",
+    "AST_INDIRECT_IMPORT",
+    "NETWORK_IN_SETUP",
+    "OBFUSCATED_CODE",
+    "PTH_FILE_NEW_IN_VERSION"
+   ],
+   "secs": 0.51
+  }
+ }
+]

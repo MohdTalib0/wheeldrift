@@ -1,6 +1,6 @@
 //! Compare two wheels and report capability drift as findings.
 
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 
 use serde::Serialize;
 
@@ -39,6 +39,9 @@ pub struct Report {
     /// PEP 740 provenance of (old, new), when looked up with `--provenance`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub provenance: Option<(crate::provenance::Provenance, crate::provenance::Provenance)>,
+    /// Result of comparing the wheel with its tagged source (`--source-match`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source_match: Option<crate::srcmatch::SourceMatch>,
     /// Findings suppressed by a `wheeldrift.toml` accept entry (not counted for --fail-on).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub accepted: Vec<Accepted>,
@@ -68,7 +71,7 @@ pub struct WheelSummary {
     pub total_size: u64,
 }
 
-pub const RULESET_VERSION: &str = "2026.12.2";
+pub const RULESET_VERSION: &str = "2026.12.9";
 
 fn summary(w: &Wheel) -> WheelSummary {
     WheelSummary {
@@ -100,7 +103,7 @@ pub fn strip_lib_hash(path: &str) -> String {
 /// Key that is stable across versions (archive paths of `.data`/`.dist-info` dirs embed the version).
 /// Some files embed the package's own version in their name,
 /// e.g. `google_cloud_aiplatform-2.9.0-py3.12-nspkg.pth`.
-fn strip_version(path: &str, version: &str) -> String {
+pub(crate) fn strip_version(path: &str, version: &str) -> String {
     if version.is_empty() {
         path.to_string()
     } else {
@@ -323,6 +326,11 @@ fn is_python_source(e: &Entry) -> bool {
     p.ends_with(".py") || p.ends_with(".pyw")
 }
 
+/// The module a reported call belongs to: `subprocess` for `subprocess.run`.
+fn call_module(evidence: &str) -> &str {
+    evidence.split('.').next().unwrap_or(evidence)
+}
+
 /// Test modules are not imported by normal use of a package (only by test runners).
 fn is_test_file(path: &str) -> bool {
     let name = path.rsplit('/').next().unwrap_or(path);
@@ -334,15 +342,185 @@ fn is_test_file(path: &str) -> bool {
             .any(|d| d == "tests" || d == "test" || d == "testing")
 }
 
-fn file_caps(e: &Entry) -> FileCaps {
-    pycap::extract(&String::from_utf8_lossy(&e.head))
+/// Capabilities of every Python file in a wheel, following import-time calls between the
+/// package's own modules (`from ._b import boot; boot()` makes `boot` import-time code in
+/// `_b`).
+fn wheel_caps(w: &Wheel) -> (HashMap<String, FileCaps>, HashSet<String>) {
+    struct Src<'w> {
+        entry: &'w Entry,
+        text: String,
+        module: Option<(String, bool)>,
+    }
+    let files: Vec<Src> = w
+        .entries
+        .values()
+        .filter(|e| is_python_source(e))
+        .map(|e| {
+            let module = (e.scheme == InstallScheme::SitePackages)
+                .then(|| module_name(&e.install_path))
+                .flatten();
+            Src {
+                entry: e,
+                text: String::from_utf8_lossy(&e.head).into_owned(),
+                module,
+            }
+        })
+        .collect();
+    let own_roots: HashSet<String> = files
+        .iter()
+        .filter_map(|f| f.module.as_ref())
+        .map(|(m, _)| m.split('.').next().unwrap_or(m).to_string())
+        .collect();
+    let by_module: HashMap<&str, usize> = files
+        .iter()
+        .enumerate()
+        .filter_map(|(i, f)| f.module.as_ref().map(|(m, _)| (m.as_str(), i)))
+        .collect();
+    let mut seeds: Vec<HashSet<String>> = vec![HashSet::new(); files.len()];
+    let run = |f: &Src, seeds: &HashSet<String>, subst: &HashMap<String, String>| match &f.module {
+        Some((m, is_pkg)) => pycap::extract_module(
+            &f.text,
+            &pycap::ModuleCtx {
+                module: m,
+                is_pkg: *is_pkg,
+                own_roots: &own_roots,
+                seeds,
+                subst,
+            },
+        ),
+        None => pycap::ModuleInfo {
+            caps: pycap::extract(&f.text),
+            calls: Default::default(),
+            defs: Default::default(),
+            reexports: Default::default(),
+            lib_aliases: Default::default(),
+            own_stars: Default::default(),
+        },
+    };
+    let no_subst = HashMap::new();
+    let no_seeds = HashSet::new();
+    let mut infos: Vec<pycap::ModuleInfo> =
+        files.iter().map(|f| run(f, &no_seeds, &no_subst)).collect();
+    // Names a module imports from a library, as seen from the rest of the package.
+    let mut subst: HashMap<String, String> = HashMap::new();
+    for (f, info) in files.iter().zip(&infos) {
+        if let Some((m, _)) = &f.module {
+            for (bound, lib) in &info.lib_aliases {
+                subst.insert(format!("{m}.{bound}"), lib.clone());
+            }
+        }
+    }
+    // Re-analyse the modules that import such a name.
+    for i in 0..files.len() {
+        let uses = infos[i].reexports.values().any(|v| {
+            subst.contains_key(v)
+                || by_module.contains_key(v.as_str())
+                    && !infos[by_module[v.as_str()]].lib_aliases.is_empty()
+        });
+        if uses {
+            infos[i] = run(&files[i], &no_seeds, &subst);
+        }
+    }
+    // Test-named modules that normal code imports are not test-only.
+    let mut imported: HashSet<usize> = HashSet::new();
+    loop {
+        let before = imported.len();
+        for (i, (info, f)) in infos.iter().zip(&files).enumerate() {
+            if is_test_file(&f.entry.install_path) && !imported.contains(&i) {
+                continue;
+            }
+            for v in info.reexports.values().chain(info.own_stars.iter()) {
+                let mut name = v.as_str();
+                loop {
+                    if let Some(&j) = by_module.get(name) {
+                        if is_test_file(&files[j].entry.install_path) {
+                            imported.insert(j);
+                        }
+                        break;
+                    }
+                    match name.rsplit_once('.') {
+                        Some((head, _)) => name = head,
+                        None => break,
+                    }
+                }
+            }
+        }
+        if imported.len() == before {
+            break;
+        }
+    }
+    // `pkg.mod.name` -> (file index, name), following re-exports.
+    let target = |infos: &[pycap::ModuleInfo], dotted: &str| -> Option<(usize, String)> {
+        let mut dotted = dotted.to_string();
+        for _ in 0..6 {
+            let (i, name) = dotted.match_indices('.').rev().find_map(|(at, _)| {
+                let i = *by_module.get(&dotted[..at])?;
+                let name = dotted[at + 1..].split('.').next()?.to_string();
+                Some((i, name))
+            })?;
+            if infos[i].defs.contains(&name) {
+                return Some((i, name));
+            }
+            dotted = infos[i].reexports.get(&name)?.clone();
+        }
+        None
+    };
+    for _ in 0..8 {
+        let mut changed = Vec::new();
+        // Test modules are not imported by normal use, so their calls do not count.
+        for (i, (info, f)) in infos.iter().zip(&files).enumerate() {
+            if is_test_file(&f.entry.install_path) && !imported.contains(&i) {
+                continue;
+            }
+            for c in &info.calls {
+                if let Some((i, name)) = target(&infos, c) {
+                    if seeds[i].insert(name) {
+                        changed.push(i);
+                    }
+                }
+            }
+        }
+        if changed.is_empty() {
+            break;
+        }
+        changed.sort_unstable();
+        changed.dedup();
+        for i in changed {
+            infos[i] = run(&files[i], &seeds[i], &subst);
+        }
+    }
+    let imported_tests = imported
+        .iter()
+        .map(|&i| files[i].entry.archive_path.clone())
+        .collect();
+    let caps = files
+        .iter()
+        .zip(infos)
+        .map(|(f, i)| (f.entry.archive_path.clone(), i.caps))
+        .collect();
+    (caps, imported_tests)
+}
+
+/// `pkg/sub.py` -> (`pkg.sub`, false); `pkg/__init__.py` -> (`pkg`, true).
+fn module_name(install_path: &str) -> Option<(String, bool)> {
+    let stem = install_path
+        .strip_suffix(".py")
+        .or_else(|| install_path.strip_suffix(".pyw"))?;
+    let (stem, is_pkg) = match stem.strip_suffix("/__init__") {
+        Some(p) => (p, true),
+        None => (stem, false),
+    };
+    let ok = stem
+        .split('/')
+        .all(|p| !p.is_empty() && p.chars().all(|c| c.is_alphanumeric() || c == '_'));
+    ok.then(|| (stem.replace('/', "."), is_pkg))
 }
 
 /// Capabilities that matter when they newly appear in import-time code.
 fn import_time_severity(cap: Cap) -> Severity {
     match cap {
         Cap::DecodeExec => Severity::Critical,
-        Cap::EncodedCode => Severity::High,
+        Cap::EncodedCode | Cap::ObfuscatedCall => Severity::High,
         Cap::Network
         | Cap::Process
         | Cap::DynamicExec
@@ -351,6 +529,11 @@ fn import_time_severity(cap: Cap) -> Severity {
         | Cap::IpUrl => Severity::High,
         // A path string alone is common in tooling; with network use it becomes critical below.
         Cap::CredentialPath => Severity::Medium,
+        // Import-time code the analysis cannot explain. A capability function kept as a value
+        // and a computed attribute that is then called are rare in normal releases (0 and 1 of
+        // 2,621 upgrades); computed imports and dispatch tables are common, so they stay medium.
+        Cap::CapabilityRef | Cap::ComputedAttrCall | Cap::RunDropped => Severity::High,
+        Cap::ComputedCall | Cap::ComputedImport => Severity::Medium,
         Cap::Env | Cap::Decode => Severity::Low,
     }
 }
@@ -360,15 +543,22 @@ fn import_time_severity(cap: Cap) -> Severity {
 /// package already had that capability elsewhere.
 fn code_findings(old: Option<&Wheel>, new: &Wheel, out: &mut Vec<Finding>) {
     let mut old_files: BTreeMap<String, (&Entry, FileCaps)> = BTreeMap::new();
-    let mut pkg_import_time: BTreeSet<Cap> = BTreeSet::new();
+    // What the previous release already called at import time, by capability and the module
+    // the call belongs to (`subprocess`, `os`, `ctypes`, ...).
+    let mut pkg_import_time: BTreeSet<(Cap, String)> = BTreeSet::new();
     let mut pkg_any: BTreeSet<Cap> = BTreeSet::new();
+    let (mut new_caps, imported_tests) = wheel_caps(new);
+    // A test-named module that normal code imports is treated as normal code.
+    let is_test =
+        |e: &Entry| is_test_file(&e.install_path) && !imported_tests.contains(&e.archive_path);
     if let Some(o) = old {
+        let (mut old_caps, _) = wheel_caps(o);
         for e in o.entries.values().filter(|e| is_python_source(e)) {
-            let fc = file_caps(e);
-            for (cap, scope) in fc.set() {
-                pkg_any.insert(cap);
-                if scope == Scope::ImportTime {
-                    pkg_import_time.insert(cap);
+            let fc = old_caps.remove(&e.archive_path).unwrap_or_default();
+            for h in &fc.hits {
+                pkg_any.insert(h.cap);
+                if h.scope == Scope::ImportTime {
+                    pkg_import_time.insert((h.cap, call_module(&h.evidence).to_string()));
                 }
             }
             old_files.insert(stable_key(e, &o.version), (e, fc));
@@ -377,16 +567,47 @@ fn code_findings(old: Option<&Wheel>, new: &Wheel, out: &mut Vec<Finding>) {
 
     for e in new.entries.values().filter(|e| is_python_source(e)) {
         let prev = old_files.get(&stable_key(e, &new.version));
+        let fc = new_caps.remove(&e.archive_path).unwrap_or_default();
+        let before = prev.map(|(_, c)| c.set()).unwrap_or_default();
+        // An unchanged file is skipped unless what it does at import changed: another module
+        // may now call one of its functions when the package is imported.
         if let Some((oe, _)) = prev {
-            if oe.sha256 == e.sha256 {
+            if oe.sha256 == e.sha256 && fc.set() == before {
                 continue;
             }
         }
-        let fc = file_caps(e);
-        let before = prev.map(|(_, c)| c.set()).unwrap_or_default();
+        // Code we could not fully analyse hides whatever it contains.
+        if !is_test(e) {
+            let truncated = e.size as usize > e.head.len();
+            let was_clean =
+                prev.is_some_and(|(oe, oc)| !oc.partial && oe.size as usize <= oe.head.len());
+            // Reported for a new file, or when a file that analysed cleanly no longer does.
+            if (fc.partial || truncated) && (prev.is_none() || was_clean) {
+                let what = if truncated {
+                    "is too large to analyse fully"
+                } else {
+                    "does not parse as Python"
+                };
+                let (sev, why) = if was_clean {
+                    (Severity::Medium, "; the previous version analysed cleanly")
+                } else {
+                    (Severity::Low, "")
+                };
+                push(
+                    out,
+                    sev,
+                    "code.unanalysable",
+                    &e.archive_path,
+                    format!("Python file {what}{why}; capabilities in it may be missed"),
+                );
+            }
+        }
         let mut gained_import_time = BTreeSet::new();
         for h in &fc.hits {
-            if before.contains(&(h.cap, h.scope)) {
+            // Moving from import-time code into a function is not a gain.
+            if before.contains(&(h.cap, h.scope))
+                || (h.scope == Scope::Deferred && before.contains(&(h.cap, Scope::ImportTime)))
+            {
                 continue;
             }
             let loc = format!("{}:{}", e.archive_path, h.line);
@@ -396,14 +617,23 @@ fn code_findings(old: Option<&Wheel>, new: &Wheel, out: &mut Vec<Finding>) {
                     gained_import_time.insert(h.cap);
                     let mut sev = import_time_severity(h.cap);
                     let mut note = "";
-                    if h.cap != Cap::DecodeExec
-                        && sev == Severity::High
-                        && pkg_import_time.contains(&h.cap)
+                    if !matches!(
+                        h.cap,
+                        Cap::DecodeExec
+                            | Cap::RunDropped
+                            | Cap::ObfuscatedCall
+                            | Cap::CapabilityRef
+                            | Cap::ComputedAttrCall
+                    ) && sev == Severity::High
+                        // Only through the same module: a package that runs `subprocess.run`
+                        // at import does not explain a new `os.system`.
+                        && pkg_import_time
+                            .contains(&(h.cap, call_module(&h.evidence).to_string()))
                     {
                         sev = Severity::Low;
-                        note = " (package already does this at import time elsewhere)";
+                        note = " (package already does this at import time elsewhere, through the same module)";
                     }
-                    if h.cap != Cap::DecodeExec && is_test_file(&e.install_path) {
+                    if h.cap != Cap::DecodeExec && is_test(e) {
                         sev = Severity::Low;
                         note = " (test module, not imported by normal use)";
                     }
@@ -421,9 +651,17 @@ fn code_findings(old: Option<&Wheel>, new: &Wheel, out: &mut Vec<Finding>) {
                 Scope::Deferred => {
                     let (sev, why) = match h.cap {
                         Cap::DecodeExec => (Some(Severity::High), "decoded data is executed"),
+                        Cap::RunDropped => (
+                            Some(Severity::High),
+                            "makes a file executable and starts a process",
+                        ),
                         Cap::EncodedCode => (
                             Some(Severity::Medium),
                             "Python code hidden in an encoded string",
+                        ),
+                        Cap::ObfuscatedCall => (
+                            Some(Severity::Medium),
+                            "call target name assembled at runtime",
                         ),
                         Cap::CredentialPath | Cap::IpUrl if !pkg_any.contains(&h.cap) => {
                             (Some(Severity::Medium), "first time in this package")
@@ -439,7 +677,7 @@ fn code_findings(old: Option<&Wheel>, new: &Wheel, out: &mut Vec<Finding>) {
                         }
                         _ => (None, ""),
                     };
-                    let sev = if is_test_file(&e.install_path) && h.cap != Cap::DecodeExec {
+                    let sev = if is_test(e) && h.cap != Cap::DecodeExec {
                         sev.map(|_| Severity::Low)
                     } else {
                         sev
@@ -469,7 +707,7 @@ fn code_findings(old: Option<&Wheel>, new: &Wheel, out: &mut Vec<Finding>) {
                 || gained_import_time.contains(&Cap::CredentialPath))
         {
             // Same test-module cap as the individual capabilities above.
-            let (sev, note) = if is_test_file(&e.install_path) {
+            let (sev, note) = if is_test(e) {
                 (Severity::Low, " (test module, not imported by normal use)")
             } else {
                 (Severity::Critical, "")
@@ -671,6 +909,27 @@ pub fn diff(old: Option<&Wheel>, new: &Wheel) -> Report {
         metadata_findings(o, new, &mut findings);
     }
 
+    let old_archive_kinds: BTreeSet<&str> = old
+        .map(|w| w.archive_issues.iter().map(|i| i.kind).collect())
+        .unwrap_or_default();
+    for issue in &new.archive_issues {
+        // Some build tools always produce an odd layout; only a change is drift.
+        if old_archive_kinds.contains(issue.kind) {
+            continue;
+        }
+        let sev = match issue.kind {
+            "inconsistent" => Severity::Critical,
+            "duplicate-name" => Severity::High,
+            _ => Severity::Medium,
+        };
+        push(
+            &mut findings,
+            sev,
+            &format!("archive.{}", issue.kind),
+            &issue.path,
+            issue.problem.clone(),
+        );
+    }
     for path in &new.unsafe_paths {
         push(
             &mut findings,
@@ -716,6 +975,7 @@ pub fn diff(old: Option<&Wheel>, new: &Wheel) -> Report {
         new: summary(new),
         findings,
         provenance: None,
+        source_match: None,
         accepted: Vec::new(),
     }
 }

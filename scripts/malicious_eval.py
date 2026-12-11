@@ -253,7 +253,13 @@ def safe_untar(path, dest):
     return dest
 
 
+# Extra arguments for `diff` only, e.g. WD_DIFF_ARGS=--source-match (needs network in the VM).
+DIFF_ARGS = os.environ.get("WD_DIFF_ARGS", "").split()
+
+
 def run_wd(binary, args):
+    if args and args[0] == "diff":
+        args = [*args, *DIFF_ARGS]
     r = subprocess.run([binary, *args, "--format", "json", "--fail-on", "never"], capture_output=True, text=True)
     if r.returncode != 0:
         return {"error": r.stderr.strip()[-500:]}
