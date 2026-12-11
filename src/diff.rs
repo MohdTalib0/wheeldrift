@@ -71,7 +71,7 @@ pub struct WheelSummary {
     pub total_size: u64,
 }
 
-pub const RULESET_VERSION: &str = "2026.12.7";
+pub const RULESET_VERSION: &str = "2026.12.8";
 
 fn summary(w: &Wheel) -> WheelSummary {
     WheelSummary {
@@ -326,6 +326,11 @@ fn is_python_source(e: &Entry) -> bool {
     p.ends_with(".py") || p.ends_with(".pyw")
 }
 
+/// The module a reported call belongs to: `subprocess` for `subprocess.run`.
+fn call_module(evidence: &str) -> &str {
+    evidence.split('.').next().unwrap_or(evidence)
+}
+
 /// Test modules are not imported by normal use of a package (only by test runners).
 fn is_test_file(path: &str) -> bool {
     let name = path.rsplit('/').next().unwrap_or(path);
@@ -538,7 +543,9 @@ fn import_time_severity(cap: Cap) -> Severity {
 /// package already had that capability elsewhere.
 fn code_findings(old: Option<&Wheel>, new: &Wheel, out: &mut Vec<Finding>) {
     let mut old_files: BTreeMap<String, (&Entry, FileCaps)> = BTreeMap::new();
-    let mut pkg_import_time: BTreeSet<Cap> = BTreeSet::new();
+    // What the previous release already called at import time, by capability and the module
+    // the call belongs to (`subprocess`, `os`, `ctypes`, ...).
+    let mut pkg_import_time: BTreeSet<(Cap, String)> = BTreeSet::new();
     let mut pkg_any: BTreeSet<Cap> = BTreeSet::new();
     let (mut new_caps, imported_tests) = wheel_caps(new);
     // A test-named module that normal code imports is treated as normal code.
@@ -548,10 +555,10 @@ fn code_findings(old: Option<&Wheel>, new: &Wheel, out: &mut Vec<Finding>) {
         let (mut old_caps, _) = wheel_caps(o);
         for e in o.entries.values().filter(|e| is_python_source(e)) {
             let fc = old_caps.remove(&e.archive_path).unwrap_or_default();
-            for (cap, scope) in fc.set() {
-                pkg_any.insert(cap);
-                if scope == Scope::ImportTime {
-                    pkg_import_time.insert(cap);
+            for h in &fc.hits {
+                pkg_any.insert(h.cap);
+                if h.scope == Scope::ImportTime {
+                    pkg_import_time.insert((h.cap, call_module(&h.evidence).to_string()));
                 }
             }
             old_files.insert(stable_key(e, &o.version), (e, fc));
@@ -617,10 +624,13 @@ fn code_findings(old: Option<&Wheel>, new: &Wheel, out: &mut Vec<Finding>) {
                             | Cap::CapabilityRef
                             | Cap::ComputedAttrCall
                     ) && sev == Severity::High
-                        && pkg_import_time.contains(&h.cap)
+                        // Only through the same module: a package that runs `subprocess.run`
+                        // at import does not explain a new `os.system`.
+                        && pkg_import_time
+                            .contains(&(h.cap, call_module(&h.evidence).to_string()))
                     {
                         sev = Severity::Low;
-                        note = " (package already does this at import time elsewhere)";
+                        note = " (package already does this at import time elsewhere, through the same module)";
                     }
                     if h.cap != Cap::DecodeExec && is_test(e) {
                         sev = Severity::Low;

@@ -877,3 +877,57 @@ mod source_match {
         assert_ne!(info.status, "compared");
     }
 }
+
+#[test]
+fn package_wide_downgrade_needs_the_same_module() {
+    // The package already starts a process at import (subprocess.run in _env.py).
+    let d = tempfile::tempdir().unwrap();
+    let env = b"import subprocess\nsubprocess.run(['echo', 'placeholder'])\n".to_vec();
+    let old = build_wheel(
+        d.path(),
+        "demo",
+        "1.0",
+        &[
+            ("demo/__init__.py", b"VERSION = 1\n".to_vec()),
+            ("demo/_env.py", env.clone()),
+        ],
+        None,
+    );
+    // A different call in another file is not explained by it.
+    let new = build_wheel(
+        d.path(),
+        "demo",
+        "1.1",
+        &[
+            (
+                "demo/__init__.py",
+                b"VERSION = 2\nimport os\nos.system('echo placeholder')\n".to_vec(),
+            ),
+            ("demo/_env.py", env.clone()),
+        ],
+        None,
+    );
+    let r = rules(Some(&old), &new);
+    assert!(has(&r, Severity::High, "code.import-time.process"), "{r:?}");
+    // A call through the same module in another file still is.
+    let new = build_wheel(
+        d.path(),
+        "demo",
+        "1.2",
+        &[
+            (
+                "demo/__init__.py",
+                b"VERSION = 2\nimport subprocess\nsubprocess.call(['echo', 'placeholder'])\n"
+                    .to_vec(),
+            ),
+            ("demo/_env.py", env),
+        ],
+        None,
+    );
+    let r = rules(Some(&old), &new);
+    assert!(
+        !has(&r, Severity::High, "code.import-time.process"),
+        "{r:?}"
+    );
+    assert!(has(&r, Severity::Low, "code.import-time.process"), "{r:?}");
+}

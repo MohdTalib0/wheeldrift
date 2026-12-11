@@ -167,7 +167,20 @@ Compares every `.py` and `.pth` file in the wheel with the project's source at t
 
 Files that already did not match in the previous release (generated version files, build output) are not reported here; the wheel-to-wheel comparison still covers them.
 
-On 200 ordinary upgrades (one per package, drawn at random) the comparison ran on 152 (76%). None was reported at high (0 of 152, 95% upper bound 2.5%); 2 got a `source.mismatch` notice, 4 `source.no-tag`, 1 `source.repository-changed`. Data: `paper/data/source-match/measure_200.json`. **How many real hijacks it catches has not been measured.**
+On 200 ordinary upgrades (one per package, drawn at random) the comparison ran on 152 (76%). None was reported at high (0 of 152, 95% upper bound 2.5%); 2 got a `source.mismatch` notice, 4 `source.no-tag`, 1 `source.repository-changed`. Data: `paper/data/source-match/measure_200.json`.
+
+On the 27 real hijacked releases (run statically in a disposable VM; data: `paper/data/source-match/hijacks_27.json`):
+
+| Outcome | Releases |
+|---|---|
+| Compared, `source.mismatch.capability` (high) | 2 (gpsea 0.9.14, telnyx 4.87.1) |
+| Compared, every file identical to the tag (the payload is in the repository) | 1 (memoryos 2.0.34) |
+| `source.no-tag` (medium): no tag for the hijacked version, the previous one was tagged | 16 |
+| No tag, and the previous version was not tagged either: nothing reported | 3 |
+| No repository in the previous release's metadata | 4 (3 of them only because the sample had to be rebuilt from a source tree) |
+| Tags could not be listed | 1 |
+
+So the file comparison itself ran on 3 of 27 and alarmed on 2. For most hijacks there is no tag to compare with, and the signal is the missing tag, which is medium and also appears on 4 of 200 ordinary upgrades. Together with the content rules (25 of 27 at high), every one of the 27 gets at least one finding; the two the content rules miss (ultralytics 8.3.41, 8.3.42) get `source.no-tag` only. These tags were read in December 2026, after the incidents: a maintainer may have deleted a tag since, so the missing-tag count may be higher than it was on the day.
 
 Limits: a tag is a mutable name, so the check says nothing when the attacker can write to the repository; compiled extensions and data files are not compared; it needs a GitHub or GitLab URL in the previous release's metadata and a tag for the version. Source archives are read in memory and never extracted or executed.
 

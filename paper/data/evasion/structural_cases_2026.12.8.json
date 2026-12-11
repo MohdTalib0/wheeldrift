@@ -1,0 +1,58 @@
+[
+ {
+  "id": "V1",
+  "tech": "other",
+  "ev": "unchanged helper newly called at import",
+  "why": "",
+  "expect": "detect",
+  "limit": false,
+  "2026.12.8": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.process"
+   ]
+  }
+ },
+ {
+  "id": "V2",
+  "tech": "other",
+  "ev": "exec constant using enclosing import",
+  "why": "",
+  "expect": "detect",
+  "limit": false,
+  "2026.12.8": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.process"
+   ]
+  }
+ },
+ {
+  "id": "V3",
+  "tech": "other",
+  "ev": "from os import *",
+  "why": "",
+  "expect": "detect",
+  "limit": false,
+  "2026.12.8": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.process"
+   ]
+  }
+ },
+ {
+  "id": "V4",
+  "tech": "other",
+  "ev": "method called at import, package already uses process in a function",
+  "why": "",
+  "expect": "detect",
+  "limit": false,
+  "2026.12.8": {
+   "max": "high",
+   "rules": [
+    "high:code.import-time.process"
+   ]
+  }
+ }
+]

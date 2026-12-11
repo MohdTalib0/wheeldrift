@@ -4,6 +4,10 @@ Release dates refer to tags. Versions before a tag are development milestones.
 
 ## Unreleased
 
+Ruleset 2026.12.8: fixes a regression found on the real hijacks. An import-time gain was downgraded to low whenever the previous release used the same capability at import anywhere in the package. As the analysis learned to follow more code (2026.12.5 to .7), more packages counted as "already doing it", and ultralytics 8.3.45 and 8.3.46 (a new `os.system` in `__init__.py`) fell from high to low: 23 of 27 hijacks at high instead of 25. The downgrade now applies only when the previous release made an import-time call through the same module (`subprocess`, `os`, `ctypes`, ...). Hijacks at high: 25 of 27. Real upgrades at high: 11 of 2,621, the same pairs as 2026.12.7. Case sets unchanged. Rulesets 2026.12.5 to .7 were not checked against the hijacks when they were made; which of them introduced the regression was not determined.
+
+`--source-match` on the 27 real hijacks: the comparison ran on 3 (2 at high, 1 identical to its tag); 16 more have no tag although the previous release was tagged (`source.no-tag`, medium). See README.
+
 `--source-match` (experimental, network): compare the wheel's `.py` and `.pth` files with the project's source at the release tag. Rules `source.mismatch.capability` (high), `source.mismatch`, `source.no-tag`, `source.repository-changed` (medium). The repository is taken from the previous release's metadata; files that already mismatched in the previous release are skipped. On 200 ordinary upgrades the comparison ran on 152, with 0 reported at high and 7 at medium. Detection on real hijacks is not measured. See README.
 
 Ruleset 2026.12.7: structural gaps in what counts as import-time code, from a review of the analysis rather than from a case set. Not a blind result.

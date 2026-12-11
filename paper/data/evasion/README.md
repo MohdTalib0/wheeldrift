@@ -106,6 +106,18 @@ The real-upgrade count is the same but four pairs changed. New: pbr 7.0.3 (a new
 
 Files: `builtin_2026.12.7.json`, `redteam_cases_2026.12.7.json`, `redteam2_cases_2026.12.7.json`, `redteam3_cases_2026.12.7.json`, `benign_2621_2026.12.7.json`, `structural_cases.json`, `structural_cases_2026.12.6.json`, `structural_cases_2026.12.7.json`. No blind round has been scored against 2026.12.6 or 2026.12.7.
 
+
+## Ruleset 2026.12.8 — a regression on real hijacks (commit tagged `ruleset-2026.12.8`)
+
+Running the 27 real hijacked releases again (not done for 2026.12.5 to .7) showed 23 at high, down from 25 for 2026.12.2. ultralytics 8.3.45 and 8.3.46 add `os.system` to `__init__.py`; the gain was downgraded to low because the previous release "already used process at import somewhere", which had become true only because the analysis now follows more code. The fixes made for synthetic cases had cost two real detections and nothing in these case sets showed it. 2026.12.8 limits the downgrade to calls through the same module.
+
+| | Round-1 cases (40) | Round 2 (42) | Round 3 (40) | Round 4 (40) | Real upgrades ≥ high (2,621) | Real hijacks ≥ high (27) |
+|---|---|---|---|---|---|---|
+| 2026.12.7 | 40 | 42 | 40 | 39 | 11 | 23 |
+| 2026.12.8 | 40 | 42 | 40 | 39 | 11 | 25 |
+
+The first fix tried (same call, not same module) gave 13 real upgrades at high; matching on the module gives 11, the same pairs as 2026.12.7. Files: `*_2026.12.8.json`; hijack results in `../source-match/hijacks_27.json` (`content_high_rules`). The real hijacks must be re-run for every ruleset from now on.
+
 ## What the rounds show
 
 - **Fixes do not transfer.** Scores of a ruleset on the round it was fixed against, and on the next blind round: 2026.12.4 gained 13 on round 2 and 1 on round 3; 2026.12.5 gained 23 on round 3 and 0 on round 4. Blind scores of the ruleset current at each round: 29/42, 17/40, 26/40.

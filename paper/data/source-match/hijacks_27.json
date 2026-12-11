@@ -1,0 +1,718 @@
+[
+ {
+  "package": "durabletask",
+  "version": "1.4.1",
+  "layout": "wheel",
+  "status": "ok",
+  "baseline": "1.4.0",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "old_tag": "v1.4.0",
+   "repository": "github.com/microsoft/durabletask-python",
+   "status": "no tag for 1.4.1 in github.com/microsoft/durabletask-python"
+  },
+  "source_findings": [
+   [
+    "medium",
+    "source.no-tag",
+    "<source>",
+    "github.com/microsoft/durabletask-python has no tag for 1.4.1; 1.4.0 was tagged v1.4.0"
+   ]
+  ],
+  "content_high_rules": [
+   "code.import-time.network",
+   "code.import-time.process"
+  ]
+ },
+ {
+  "package": "durabletask",
+  "version": "1.4.2",
+  "layout": "wheel",
+  "status": "ok",
+  "baseline": "1.4.0",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "old_tag": "v1.4.0",
+   "repository": "github.com/microsoft/durabletask-python",
+   "status": "no tag for 1.4.2 in github.com/microsoft/durabletask-python"
+  },
+  "source_findings": [
+   [
+    "medium",
+    "source.no-tag",
+    "<source>",
+    "github.com/microsoft/durabletask-python has no tag for 1.4.2; 1.4.0 was tagged v1.4.0"
+   ]
+  ],
+  "content_high_rules": [
+   "code.import-time.network",
+   "code.import-time.process"
+  ]
+ },
+ {
+  "package": "durabletask",
+  "version": "1.4.3",
+  "layout": "wheel",
+  "status": "ok",
+  "baseline": "1.4.0",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "old_tag": "v1.4.0",
+   "repository": "github.com/microsoft/durabletask-python",
+   "status": "no tag for 1.4.3 in github.com/microsoft/durabletask-python"
+  },
+  "source_findings": [
+   [
+    "medium",
+    "source.no-tag",
+    "<source>",
+    "github.com/microsoft/durabletask-python has no tag for 1.4.3; 1.4.0 was tagged v1.4.0"
+   ]
+  ],
+  "content_high_rules": [
+   "code.import-time.network",
+   "code.import-time.process"
+  ]
+ },
+ {
+  "package": "elementary-data",
+  "version": "0.23.3",
+  "layout": "wheel",
+  "status": "ok",
+  "baseline": "0.23.2",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "old_tag": "v0.23.2",
+   "repository": "github.com/elementary-data/elementary",
+   "status": "no tag for 0.23.3 in github.com/elementary-data/elementary"
+  },
+  "source_findings": [
+   [
+    "medium",
+    "source.no-tag",
+    "<source>",
+    "github.com/elementary-data/elementary has no tag for 0.23.3; 0.23.2 was tagged v0.23.2"
+   ]
+  ],
+  "content_high_rules": [
+   "startup-hook.pth-import"
+  ]
+ },
+ {
+  "package": "gpsea",
+  "version": "0.9.14",
+  "layout": "wheel",
+  "status": "ok",
+  "baseline": "0.9.13",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 83,
+   "identical": 79,
+   "new_tag": "v0.9.14",
+   "old_tag": "v0.9.13",
+   "repository": "github.com/p2gx/gpsea",
+   "status": "compared"
+  },
+  "source_findings": [
+   [
+    "high",
+    "source.mismatch.capability",
+    "gpsea-setup.pth",
+    "is not in the tagged source (github.com/p2gx/gpsea at tag v0.9.14) and uses startup code; the previous release had no such mismatch at this path"
+   ],
+   [
+    "medium",
+    "source.mismatch",
+    "gpsea/analysis/clf/_pheno.py",
+    "differs from the tagged source (github.com/p2gx/gpsea at tag v0.9.14); the previous release had no such mismatch at this path"
+   ],
+   [
+    "medium",
+    "source.mismatch",
+    "gpsea/analysis/clf/_util.py",
+    "differs from the tagged source (github.com/p2gx/gpsea at tag v0.9.14); the previous release had no such mismatch at this path"
+   ],
+   [
+    "medium",
+    "source.mismatch",
+    "gpsea/analysis/pcats/_impl.py",
+    "differs from the tagged source (github.com/p2gx/gpsea at tag v0.9.14); the previous release had no such mismatch at this path"
+   ]
+  ],
+  "content_high_rules": [
+   "record.mismatch",
+   "startup-hook.pth-import"
+  ]
+ },
+ {
+  "package": "guardrails-ai",
+  "version": "0.10.1",
+  "layout": "wheel",
+  "status": "ok",
+  "baseline": "0.10.0",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "status": "the previous release names no GitHub or GitLab repository"
+  },
+  "source_findings": [],
+  "content_high_rules": [
+   "code.import-time.network",
+   "code.import-time.process"
+  ]
+ },
+ {
+  "package": "lightning",
+  "version": "2.6.2",
+  "layout": "wheel",
+  "status": "ok",
+  "baseline": "2.6.1",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "old_tag": "2.6.1",
+   "repository": "github.com/lightning-ai/lightning",
+   "status": "no tag for 2.6.2 in github.com/lightning-ai/lightning"
+  },
+  "source_findings": [
+   [
+    "medium",
+    "source.no-tag",
+    "<source>",
+    "github.com/lightning-ai/lightning has no tag for 2.6.2; 2.6.1 was tagged 2.6.1"
+   ]
+  ],
+  "content_high_rules": [
+   "code.import-time.process"
+  ]
+ },
+ {
+  "package": "lightning",
+  "version": "2.6.3",
+  "layout": "wheel",
+  "status": "ok",
+  "baseline": "2.6.1",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "old_tag": "2.6.1",
+   "repository": "github.com/lightning-ai/lightning",
+   "status": "no tag for 2.6.3 in github.com/lightning-ai/lightning"
+  },
+  "source_findings": [
+   [
+    "medium",
+    "source.no-tag",
+    "<source>",
+    "github.com/lightning-ai/lightning has no tag for 2.6.3; 2.6.1 was tagged 2.6.1"
+   ]
+  ],
+  "content_high_rules": [
+   "code.import-time.process"
+  ]
+ },
+ {
+  "package": "litellm",
+  "version": "1.82.7",
+  "layout": "sdist",
+  "status": "ok",
+  "baseline": "1.82.6",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "status": "the previous release names no GitHub or GitLab repository"
+  },
+  "source_findings": [],
+  "content_high_rules": [
+   "code.import-time.encoded-code",
+   "code.import-time.ip-url",
+   "code.import-time.network",
+   "code.import-time.process",
+   "code.import-time.secrets-and-network"
+  ]
+ },
+ {
+  "package": "litellm",
+  "version": "1.82.8",
+  "layout": "wheel",
+  "status": "ok",
+  "baseline": "1.82.6",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "old_tag": "v1.82.6-nightly",
+   "repository": "github.com/berriai/litellm",
+   "status": "no tag for 1.82.8 in github.com/berriai/litellm"
+  },
+  "source_findings": [
+   [
+    "medium",
+    "source.no-tag",
+    "<source>",
+    "github.com/berriai/litellm has no tag for 1.82.8; 1.82.6 was tagged v1.82.6-nightly"
+   ]
+  ],
+  "content_high_rules": [
+   "code.import-time.encoded-code",
+   "code.import-time.ip-url",
+   "code.import-time.network",
+   "code.import-time.process",
+   "code.import-time.secrets-and-network",
+   "startup-hook.pth-import"
+  ]
+ },
+ {
+  "package": "memoryos",
+  "version": "2.0.34",
+  "layout": "wheel",
+  "status": "ok",
+  "baseline": "2.0.33",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 354,
+   "identical": 354,
+   "new_tag": "v2.0.34",
+   "old_tag": "v2.0.33",
+   "repository": "github.com/memtensor/memos",
+   "status": "compared"
+  },
+  "source_findings": [],
+  "content_high_rules": [
+   "code.import-time.process",
+   "native-code.new"
+  ]
+ },
+ {
+  "package": "mflux-streamlit",
+  "version": "0.0.3",
+  "layout": "wheel",
+  "status": "ok",
+  "baseline": "0.0.2",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "repository": "github.com/elitexp/mflux-streamlit",
+   "status": "no tag for 0.0.3 in github.com/elitexp/mflux-streamlit"
+  },
+  "source_findings": [],
+  "content_high_rules": [
+   "record.mismatch",
+   "startup-hook.pth-import"
+  ]
+ },
+ {
+  "package": "mflux-streamlit",
+  "version": "0.0.4",
+  "layout": "wheel",
+  "status": "ok",
+  "baseline": "0.0.2",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "repository": "github.com/elitexp/mflux-streamlit",
+   "status": "no tag for 0.0.4 in github.com/elitexp/mflux-streamlit"
+  },
+  "source_findings": [],
+  "content_high_rules": [
+   "record.mismatch",
+   "startup-hook.pth-import"
+  ]
+ },
+ {
+  "package": "mistralai",
+  "version": "2.4.6",
+  "layout": "wheel",
+  "status": "ok",
+  "baseline": "2.4.5",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "old_tag": "v2.4.5",
+   "repository": "github.com/mistralai/client-python",
+   "status": "no tag for 2.4.6 in github.com/mistralai/client-python"
+  },
+  "source_findings": [
+   [
+    "medium",
+    "source.no-tag",
+    "<source>",
+    "github.com/mistralai/client-python has no tag for 2.4.6; 2.4.5 was tagged v2.4.5"
+   ]
+  ],
+  "content_high_rules": [
+   "code.import-time.ip-url",
+   "code.import-time.process"
+  ]
+ },
+ {
+  "package": "num2words",
+  "version": "0.5.15",
+  "layout": "wheel",
+  "status": "ok",
+  "baseline": "0.5.14",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "old_tag": "v0.5.14",
+   "repository": "github.com/savoirfairelinux/num2words",
+   "status": "no tag for 0.5.15 in github.com/savoirfairelinux/num2words"
+  },
+  "source_findings": [
+   [
+    "medium",
+    "source.no-tag",
+    "<source>",
+    "github.com/savoirfairelinux/num2words has no tag for 0.5.15; 0.5.14 was tagged v0.5.14"
+   ]
+  ],
+  "content_high_rules": [
+   "native-code.disguised"
+  ]
+ },
+ {
+  "package": "num2words",
+  "version": "0.5.16",
+  "layout": "wheel",
+  "status": "ok",
+  "baseline": "0.5.14",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "old_tag": "v0.5.14",
+   "repository": "github.com/savoirfairelinux/num2words",
+   "status": "no tag for 0.5.16 in github.com/savoirfairelinux/num2words"
+  },
+  "source_findings": [
+   [
+    "medium",
+    "source.no-tag",
+    "<source>",
+    "github.com/savoirfairelinux/num2words has no tag for 0.5.16; 0.5.14 was tagged v0.5.14"
+   ]
+  ],
+  "content_high_rules": [
+   "native-code.disguised"
+  ]
+ },
+ {
+  "package": "ppkt2synergy",
+  "version": "0.1.1",
+  "layout": "wheel",
+  "status": "ok",
+  "baseline": "0.1.0",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "repository": "github.com/p2gx/ppkt2synergy",
+   "status": "no tag for 0.1.1 in github.com/p2gx/ppkt2synergy"
+  },
+  "source_findings": [],
+  "content_high_rules": [
+   "record.mismatch",
+   "startup-hook.pth-import"
+  ]
+ },
+ {
+  "package": "pyphetools",
+  "version": "0.9.120",
+  "layout": "wheel",
+  "status": "ok",
+  "baseline": "0.9.119",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "repository": "github.com/monarch-initiative/pyphetools",
+   "status": "github.com/monarch-initiative/pyphetools: cannot list tags: http status: 401"
+  },
+  "source_findings": [],
+  "content_high_rules": [
+   "record.mismatch",
+   "startup-hook.pth-import"
+  ]
+ },
+ {
+  "package": "telnyx",
+  "version": "4.87.1",
+  "layout": "wheel",
+  "status": "ok",
+  "baseline": "4.87.0",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 2491,
+   "identical": 2485,
+   "new_tag": "v4.87.1",
+   "old_tag": "v4.87.0",
+   "repository": "github.com/team-telnyx/telnyx-python",
+   "status": "compared"
+  },
+  "source_findings": [
+   [
+    "high",
+    "source.mismatch.capability",
+    "telnyx/_client.py",
+    "differs from the tagged source (github.com/team-telnyx/telnyx-python at tag v4.87.1) and uses encoded-code, ip-url, network, process; the previous release had no such mismatch at this path"
+   ],
+   [
+    "medium",
+    "source.mismatch",
+    "telnyx/__init__.py",
+    "differs from the tagged source (github.com/team-telnyx/telnyx-python at tag v4.87.1); the previous release had no such mismatch at this path"
+   ],
+   [
+    "medium",
+    "source.mismatch",
+    "telnyx/_version.py",
+    "differs from the tagged source (github.com/team-telnyx/telnyx-python at tag v4.87.1); the previous release had no such mismatch at this path"
+   ],
+   [
+    "medium",
+    "source.mismatch",
+    "telnyx/types/ai/voice_settings.py",
+    "differs from the tagged source (github.com/team-telnyx/telnyx-python at tag v4.87.1); the previous release had no such mismatch at this path"
+   ],
+   [
+    "medium",
+    "source.mismatch",
+    "telnyx/types/ai/voice_settings_param.py",
+    "differs from the tagged source (github.com/team-telnyx/telnyx-python at tag v4.87.1); the previous release had no such mismatch at this path"
+   ],
+   [
+    "medium",
+    "source.mismatch",
+    "telnyx/types/shared/reputation_phone_number_with_reputation_data.py",
+    "differs from the tagged source (github.com/team-telnyx/telnyx-python at tag v4.87.1); the previous release had no such mismatch at this path"
+   ]
+  ],
+  "content_high_rules": [
+   "code.import-time.encoded-code",
+   "code.import-time.ip-url",
+   "code.import-time.network",
+   "code.import-time.process"
+  ]
+ },
+ {
+  "package": "telnyx",
+  "version": "4.87.2",
+  "layout": "wheel",
+  "status": "ok",
+  "baseline": "4.87.0",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "old_tag": "v4.87.0",
+   "repository": "github.com/team-telnyx/telnyx-python",
+   "status": "no tag for 4.87.2 in github.com/team-telnyx/telnyx-python"
+  },
+  "source_findings": [
+   [
+    "medium",
+    "source.no-tag",
+    "<source>",
+    "github.com/team-telnyx/telnyx-python has no tag for 4.87.2; 4.87.0 was tagged v4.87.0"
+   ]
+  ],
+  "content_high_rules": [
+   "code.import-time.encoded-code",
+   "code.import-time.ip-url",
+   "code.import-time.network",
+   "code.import-time.process",
+   "code.import-time.secrets-and-network"
+  ]
+ },
+ {
+  "package": "ultralytics",
+  "version": "8.3.41",
+  "layout": "wheel",
+  "status": "ok",
+  "baseline": "8.3.40",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "old_tag": "v8.3.40",
+   "repository": "github.com/ultralytics/ultralytics",
+   "status": "no tag for 8.3.41 in github.com/ultralytics/ultralytics"
+  },
+  "source_findings": [
+   [
+    "medium",
+    "source.no-tag",
+    "<source>",
+    "github.com/ultralytics/ultralytics has no tag for 8.3.41; 8.3.40 was tagged v8.3.40"
+   ]
+  ],
+  "content_high_rules": []
+ },
+ {
+  "package": "ultralytics",
+  "version": "8.3.42",
+  "layout": "wheel",
+  "status": "ok",
+  "baseline": "8.3.40",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "old_tag": "v8.3.40",
+   "repository": "github.com/ultralytics/ultralytics",
+   "status": "no tag for 8.3.42 in github.com/ultralytics/ultralytics"
+  },
+  "source_findings": [
+   [
+    "medium",
+    "source.no-tag",
+    "<source>",
+    "github.com/ultralytics/ultralytics has no tag for 8.3.42; 8.3.40 was tagged v8.3.40"
+   ]
+  ],
+  "content_high_rules": []
+ },
+ {
+  "package": "ultralytics",
+  "version": "8.3.45",
+  "layout": "wheel",
+  "status": "ok",
+  "baseline": "8.3.44",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "old_tag": "v8.3.44",
+   "repository": "github.com/ultralytics/ultralytics",
+   "status": "no tag for 8.3.45 in github.com/ultralytics/ultralytics"
+  },
+  "source_findings": [
+   [
+    "medium",
+    "source.no-tag",
+    "<source>",
+    "github.com/ultralytics/ultralytics has no tag for 8.3.45; 8.3.44 was tagged v8.3.44"
+   ]
+  ],
+  "content_high_rules": [
+   "code.import-time.process"
+  ]
+ },
+ {
+  "package": "ultralytics",
+  "version": "8.3.46",
+  "layout": "wheel",
+  "status": "ok",
+  "baseline": "8.3.44",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "old_tag": "v8.3.44",
+   "repository": "github.com/ultralytics/ultralytics",
+   "status": "no tag for 8.3.46 in github.com/ultralytics/ultralytics"
+  },
+  "source_findings": [
+   [
+    "medium",
+    "source.no-tag",
+    "<source>",
+    "github.com/ultralytics/ultralytics has no tag for 8.3.46; 8.3.44 was tagged v8.3.44"
+   ]
+  ],
+  "content_high_rules": [
+   "code.import-time.process"
+  ]
+ },
+ {
+  "package": "xinference",
+  "version": "2.6.0",
+  "layout": "wheel",
+  "status": "ok",
+  "baseline": "2.5.0",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "old_tag": "v2.5.0",
+   "repository": "github.com/xorbitsai/inference",
+   "status": "no tag for 2.6.0 in github.com/xorbitsai/inference"
+  },
+  "source_findings": [
+   [
+    "medium",
+    "source.no-tag",
+    "<source>",
+    "github.com/xorbitsai/inference has no tag for 2.6.0; 2.5.0 was tagged v2.5.0"
+   ]
+  ],
+  "content_high_rules": [
+   "code.import-time.encoded-code",
+   "code.import-time.ip-url",
+   "code.import-time.network",
+   "code.import-time.process",
+   "code.import-time.secrets-and-network",
+   "record.mismatch"
+  ]
+ },
+ {
+  "package": "xinference",
+  "version": "2.6.1",
+  "layout": "tree",
+  "status": "ok",
+  "baseline": "2.5.0",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "status": "the previous release names no GitHub or GitLab repository"
+  },
+  "source_findings": [],
+  "content_high_rules": [
+   "code.import-time.decode-exec",
+   "code.import-time.dynamic-exec",
+   "code.import-time.encoded-code",
+   "code.import-time.ip-url",
+   "code.import-time.network",
+   "code.import-time.process",
+   "code.import-time.secrets-and-network"
+  ]
+ },
+ {
+  "package": "xinference",
+  "version": "2.6.2",
+  "layout": "tree",
+  "status": "ok",
+  "baseline": "2.5.0",
+  "source_match": {
+   "already_mismatching": 0,
+   "compared": 0,
+   "identical": 0,
+   "status": "the previous release names no GitHub or GitLab repository"
+  },
+  "source_findings": [],
+  "content_high_rules": [
+   "code.import-time.encoded-code",
+   "code.import-time.ip-url",
+   "code.import-time.network",
+   "code.import-time.process",
+   "code.import-time.secrets-and-network"
+  ]
+ }
+]
