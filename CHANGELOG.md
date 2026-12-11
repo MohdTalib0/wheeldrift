@@ -2,7 +2,9 @@
 
 Release dates refer to tags. Versions before a tag are development milestones.
 
-## Unreleased
+## 0.4.0 (2027-01-12)
+
+Ruleset 2026.12.9. One behaviour change: `lock-diff` no longer applies accept entries added by the change under review (see below).
 
 Security hardening of the default path (from a threat model of the tool itself):
 

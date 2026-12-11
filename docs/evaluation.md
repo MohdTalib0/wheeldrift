@@ -382,6 +382,21 @@ GuardDog re-downloads a bundled popular-package list on every scan once the list
 - **Not each tool's intended use.** GuardDog targets new malicious packages, where it has no baseline to compare with. chaincanary also checks known-bad hashes and typosquats, which do not apply here. Its own `diff` was replaced by its library calls on local files.
 - **Rebuilt archives.** The Experiment 4 reconstruction caveats apply to all tools equally.
 
+## Ruleset 2026.12.9 and releases after the freeze
+
+Rulesets 2026.12.3 to 2026.12.9 followed the experiments above; each is described in [CHANGELOG.md](../CHANGELOG.md). They were tuned on synthetic evasions (`paper/data/evasion/`) and, for the last two, on the 27 real hijacks, so none of the figures below is a frozen-rules result except the last.
+
+| Check | Ruleset 2026.12.9 | Data |
+|---|---|---|
+| 27 Datadog hijacks at high or above (tuned on these) | 27 | `paper/data/hijacks/hijacks_27_2026.12.9.json` |
+| 5 further Hades releases (campaign also in the 27) | 5 | `paper/data/hijacks/hades_5_2026.12.9.json` |
+| 2,621 normal upgrades at high or above (includes fixes developed on these sets) | 12 (0.46%) | `paper/data/evasion/benign_2621_2026.12.9.json` |
+| Releases published after the freeze, content rules | 1 of 153 (0.65%, 95% CI 0.1–3.6%) | `paper/data/watch/replay_2026.12.9.jsonl` |
+
+**Releases after the freeze.** A scheduled job (`scripts/watch.py`) records every new final release of the top 1,500 packages. The ruleset was tagged (`ruleset-2026.12.9`) and a binary built from it before any of these results was read; `scripts/watch_replay.py` then ran that binary on the recorded releases. The one release at high is gcsfs 2026.12.0, which gained a `ctypes.PyDLL` call at import: a real capability change, and a false alarm for a hijack gate. This is the only false-alarm figure for 2026.12.9 that the rules could not have been fitted to. It covers three days and 112 packages, so the interval is wide.
+
+The same file also holds `--source-match` results from that binary. Two releases show `source.mismatch.capability` at high for a versioned `*-nspkg.pth` file; that was a bug in the experimental source comparison, fixed after the binary was built, and it is not counted above.
+
 ## Release-by-release record of known hijacks (2024–2026)
 
 For each hijacked release with a usable clean baseline (Experiments 4 and 5), this records whether `wheeldrift lock-diff` with v0.2.1 would have failed CI on an upgrade from the last clean release. Dates are those in the Datadog sample file names, which record when the sample was captured. The Hades samples come from pypi_malregistry, dated June 2026 from vendor reports.
