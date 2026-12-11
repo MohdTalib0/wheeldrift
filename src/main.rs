@@ -106,10 +106,10 @@ struct Opts {
     /// config file, with this reason, for the versions seen. Review the diff before committing.
     #[arg(long, value_name = "REASON")]
     accept: Option<String>,
-    /// lock-diff only: `head` (default) applies every entry of the accepted-changes file and
-    /// warns about findings accepted by entries added since --base; `base` applies only the
-    /// entries already present at --base, so a change cannot accept its own findings.
-    #[arg(long, value_enum, default_value_t = AcceptFrom::Head)]
+    /// lock-diff only: `base` (default) applies only the entries of the accepted-changes file
+    /// already present at --base, so a change cannot accept its own findings; `head` applies
+    /// every entry and warns about findings accepted by entries added since --base.
+    #[arg(long, value_enum, default_value_t = AcceptFrom::Base)]
     accept_from: AcceptFrom,
     /// Also write a SARIF 2.1.0 file (for GitHub code scanning).
     #[arg(long, value_name = "PATH")]
@@ -505,11 +505,12 @@ fn run(cli: Cli) -> Result<bool> {
     if !added.accept.is_empty() {
         if opts.accept_from == AcceptFrom::Base {
             run.warnings.push(format!(
-                "{} accept entr{} in {} added since {} not applied (--accept-from base)",
+                "{} accept entr{} in {} added since {} not applied: merge {} in a separate reviewed change, or pass --accept-from head",
                 added.accept.len(),
                 if added.accept.len() == 1 { "y" } else { "ies" },
                 opts.config.display(),
-                base_rev.as_deref().unwrap_or("")
+                base_rev.as_deref().unwrap_or(""),
+                if added.accept.len() == 1 { "it" } else { "them" }
             ));
         } else {
             let mut n = 0;
@@ -521,7 +522,7 @@ fn run(cli: Cli) -> Result<bool> {
             }
             if n > 0 {
                 run.warnings.push(format!(
-                    "{n} finding(s) accepted by entries added to {} in this change: review them, or use --accept-from base",
+                    "{n} finding(s) accepted by entries added to {} in this change: review them (--accept-from head)",
                     opts.config.display()
                 ));
             }
