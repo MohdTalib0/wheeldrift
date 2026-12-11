@@ -195,7 +195,7 @@ Every high finding reviewed so far reflects a real change in what the package do
 
 ## Data and method
 
-- **Source:** the Datadog malicious-software-packages dataset (Apache-2.0, cloned 9 Dec 2026), the largest public set of PyPI malware *samples* (OSV/OpenSSF reports carry no files). Every sample was triaged by Datadog analysts; most were first found by GuardDog, so the set inherits GuardDog's selection bias.
+- **Source:** the Datadog malicious-software-packages dataset (Apache-2.0, cloned 9 Dec 2026), a public set of malware *samples* that labels compromised legitimate libraries separately (OSV/OpenSSF reports carry no files; pypi_malregistry holds more PyPI samples but with noisier labels). Every sample was triaged by Datadog analysts; most were first found by GuardDog, so the set inherits GuardDog's selection bias.
 - **Group B, hijacked legitimate packages** (`compromised_lib`): 29 samples, 17 packages (litellm, telnyx, mistralai, ultralytics, lightning, xinference, durabletask and others). Each is compared with the latest earlier release that the dataset does not list as malicious, downloaded from PyPI (hash-checked). This is wheeldrift's intended use.
 - **Group A, malicious-intent packages:** 2,503 samples (1,816 packages). There is no good earlier release, so each is run through `inspect`, which reports capabilities in absolute terms.
 - **Group C, DevGating (2026):** not measurable. None of these packages is in the Datadog dataset or in pypi_malregistry; they were removed from PyPI before being archived. They remain covered only by synthetic fixtures.
@@ -317,6 +317,7 @@ Without a baseline, `high` separates malicious from benign packages poorly, beca
 - **Frozen rules.** Ruleset 2026.12.2 was tagged `freeze-2026.12.2` (commit `fb94cb4`) before any new sample was fetched.
 - **Unseen hijacks.** These are releases of legitimate packages, confirmed as hijacks by an independent advisory (OSV `MAL-` entries, or vendor reports of the June 2026 Hades wave), whose original files survive in [pypi_malregistry](https://github.com/lxyeternal/pypi_malregistry) and that have a clean earlier release on PyPI.
   - Only 5 samples qualified: bramin 0.0.3, pantheon-agents 0.6.1 and 0.6.2, and pantheon-toolsets 0.5.5 and 0.5.6. They come from 3 packages, all in the Hades campaign.
+  - These are unseen releases, not an unseen attack: OSV and vendor reports place 5 of the 27 Datadog samples (gpsea, mflux-streamlit 0.0.3 and 0.0.4, ppkt2synergy, pyphetools) in the same campaign, with the same `*-setup.pth` mechanism, so ruleset 2026.12.2 was tuned on that campaign. Advisories also list bramin 0.0.2 and 0.0.4 as malicious; only 0.0.3 survives in the registry.
   - The Datadog dataset lists ensmallen 0.8.101 but holds no file for it.
   - pypi_malregistry also lists versions of live projects that no advisory reports as malicious (for example 16 litellm releases after 1.82.8, and xinference 2.5.0). Those were not used.
 - **Tools.**
