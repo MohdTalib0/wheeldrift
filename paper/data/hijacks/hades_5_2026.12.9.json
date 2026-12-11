@@ -1,0 +1,412 @@
+[
+ {
+  "package": "bramin",
+  "version": "0.0.3",
+  "base": "base/bramin-0.0.1-py3-none-any.whl",
+  "cand": "mal/bramin-0.0.3-py3-none-any.whl",
+  "cand_sha256": "d38651d6aaf018b612175ca1ecc0f588b77bef009858427c7028f0bf4e04ee8e",
+  "base_sha256": "6cd2a7c4565c1b4c53bbdc49092943325cc292cbc707706d00ed203de9fad56e",
+  "tool_version": "0.3.1",
+  "ruleset_version": "2026.12.9",
+  "max_severity": "critical",
+  "findings": [
+   [
+    "critical",
+    "startup-hook.pth-import",
+    "bramin-setup.pth"
+   ],
+   [
+    "high",
+    "record.mismatch",
+    "bramin-0.0.1.dist-info/LICENSE"
+   ],
+   [
+    "high",
+    "record.mismatch",
+    "bramin-0.0.1.dist-info/RECORD"
+   ],
+   [
+    "high",
+    "record.mismatch",
+    "bramin-0.0.1.dist-info/WHEEL"
+   ],
+   [
+    "high",
+    "record.mismatch",
+    "bramin-0.0.1.dist-info/top_level.txt"
+   ],
+   [
+    "high",
+    "record.mismatch",
+    "bramin-0.0.2.dist-info/RECORD"
+   ],
+   [
+    "high",
+    "record.mismatch",
+    "bramin-0.0.3.dist-info/LICENSE"
+   ],
+   [
+    "high",
+    "record.mismatch",
+    "bramin-0.0.3.dist-info/RECORD"
+   ],
+   [
+    "high",
+    "record.mismatch",
+    "bramin-0.0.3.dist-info/WHEEL"
+   ],
+   [
+    "high",
+    "record.mismatch",
+    "bramin-0.0.3.dist-info/top_level.txt"
+   ],
+   [
+    "medium",
+    "record.metadata-mismatch",
+    "bramin-0.0.1.dist-info/METADATA"
+   ],
+   [
+    "medium",
+    "record.metadata-mismatch",
+    "bramin-0.0.3.dist-info/METADATA"
+   ],
+   [
+    "medium",
+    "install-location.new-top-level",
+    "bramin-setup.pth"
+   ],
+   [
+    "low",
+    "record.nonstandard",
+    "*.dist-info/RECORD"
+   ]
+  ]
+ },
+ {
+  "package": "pantheon-agents",
+  "version": "0.6.1",
+  "base": "base/pantheon_agents-0.6.0-py3-none-any.whl",
+  "cand": "mal/pantheon_agents-0.6.1-py3-none-any.whl",
+  "cand_sha256": "38ee9a48e61e7c813a0b8857e075828aadcbccbe13c1e2ec4082b0a138c8d42a",
+  "base_sha256": "9806353a73c7bdcfa6e5035023e83d6821ff0a0d2f8a829f3af05670f98fa404",
+  "tool_version": "0.3.1",
+  "ruleset_version": "2026.12.9",
+  "max_severity": "critical",
+  "findings": [
+   [
+    "critical",
+    "startup-hook.pth-import",
+    "pantheon_agents-setup.pth"
+   ],
+   [
+    "high",
+    "record.mismatch",
+    "pantheon_agents-0.6.0.dist-info/RECORD"
+   ],
+   [
+    "high",
+    "record.mismatch",
+    "pantheon_agents-0.6.0.dist-info/WHEEL"
+   ],
+   [
+    "high",
+    "record.mismatch",
+    "pantheon_agents-0.6.0.dist-info/entry_points.txt"
+   ],
+   [
+    "high",
+    "record.mismatch",
+    "pantheon_agents-0.6.0.dist-info/licenses/LICENSE"
+   ],
+   [
+    "high",
+    "record.mismatch",
+    "pantheon_agents-0.6.0.dist-info/top_level.txt"
+   ],
+   [
+    "high",
+    "record.mismatch",
+    "pantheon_agents-0.6.1.dist-info/RECORD"
+   ],
+   [
+    "high",
+    "record.mismatch",
+    "pantheon_agents-0.6.1.dist-info/WHEEL"
+   ],
+   [
+    "high",
+    "record.mismatch",
+    "pantheon_agents-0.6.1.dist-info/entry_points.txt"
+   ],
+   [
+    "high",
+    "record.mismatch",
+    "pantheon_agents-0.6.1.dist-info/licenses/LICENSE"
+   ],
+   [
+    "high",
+    "record.mismatch",
+    "pantheon_agents-0.6.1.dist-info/top_level.txt"
+   ],
+   [
+    "medium",
+    "record.metadata-mismatch",
+    "pantheon_agents-0.6.0.dist-info/METADATA"
+   ],
+   [
+    "medium",
+    "record.metadata-mismatch",
+    "pantheon_agents-0.6.1.dist-info/METADATA"
+   ],
+   [
+    "medium",
+    "install-location.new-top-level",
+    "pantheon_agents-setup.pth"
+   ],
+   [
+    "low",
+    "record.nonstandard",
+    "*.dist-info/RECORD"
+   ]
+  ]
+ },
+ {
+  "package": "pantheon-agents",
+  "version": "0.6.2",
+  "base": "base/pantheon_agents-0.6.0-py3-none-any.whl",
+  "cand": "mal/pantheon_agents-0.6.2-py3-none-any.whl",
+  "cand_sha256": "fe4afda7526d5f8c16ba7d8bec5907c4cb8f1a10af252022e0e72847a14baf63",
+  "base_sha256": "9806353a73c7bdcfa6e5035023e83d6821ff0a0d2f8a829f3af05670f98fa404",
+  "tool_version": "0.3.1",
+  "ruleset_version": "2026.12.9",
+  "max_severity": "critical",
+  "findings": [
+   [
+    "critical",
+    "startup-hook.pth-import",
+    "pantheon_agents-setup.pth"
+   ],
+   [
+    "high",
+    "record.mismatch",
+    "pantheon_agents-0.6.0.dist-info/RECORD"
+   ],
+   [
+    "high",
+    "record.mismatch",
+    "pantheon_agents-0.6.0.dist-info/WHEEL"
+   ],
+   [
+    "high",
+    "record.mismatch",
+    "pantheon_agents-0.6.0.dist-info/entry_points.txt"
+   ],
+   [
+    "high",
+    "record.mismatch",
+    "pantheon_agents-0.6.0.dist-info/licenses/LICENSE"
+   ],
+   [
+    "high",
+    "record.mismatch",
+    "pantheon_agents-0.6.0.dist-info/top_level.txt"
+   ],
+   [
+    "high",
+    "record.mismatch",
+    "pantheon_agents-0.6.1.dist-info/RECORD"
+   ],
+   [
+    "high",
+    "record.mismatch",
+    "pantheon_agents-0.6.2.dist-info/RECORD"
+   ],
+   [
+    "high",
+    "record.mismatch",
+    "pantheon_agents-0.6.2.dist-info/WHEEL"
+   ],
+   [
+    "high",
+    "record.mismatch",
+    "pantheon_agents-0.6.2.dist-info/entry_points.txt"
+   ],
+   [
+    "high",
+    "record.mismatch",
+    "pantheon_agents-0.6.2.dist-info/licenses/LICENSE"
+   ],
+   [
+    "high",
+    "record.mismatch",
+    "pantheon_agents-0.6.2.dist-info/top_level.txt"
+   ],
+   [
+    "medium",
+    "record.metadata-mismatch",
+    "pantheon_agents-0.6.0.dist-info/METADATA"
+   ],
+   [
+    "medium",
+    "record.metadata-mismatch",
+    "pantheon_agents-0.6.2.dist-info/METADATA"
+   ],
+   [
+    "medium",
+    "install-location.new-top-level",
+    "pantheon_agents-setup.pth"
+   ],
+   [
+    "low",
+    "record.nonstandard",
+    "*.dist-info/RECORD"
+   ]
+  ]
+ },
+ {
+  "package": "pantheon-toolsets",
+  "version": "0.5.5",
+  "base": "base/pantheon_toolsets-0.5.4-py3-none-any.whl",
+  "cand": "mal/pantheon_toolsets-0.5.5-py3-none-any.whl",
+  "cand_sha256": "48fdd5ad168e5b909b37b70c1d7cdf4c9585879c3e1b08d26d1697ac593c6458",
+  "base_sha256": "73264a00af724ec983b1183879bf572568fd9d98f9ace812fcc6387c85abf77d",
+  "tool_version": "0.3.1",
+  "ruleset_version": "2026.12.9",
+  "max_severity": "critical",
+  "findings": [
+   [
+    "critical",
+    "startup-hook.pth-import",
+    "pantheon_toolsets-setup.pth"
+   ],
+   [
+    "high",
+    "record.mismatch",
+    "pantheon_toolsets-0.5.4.dist-info/RECORD"
+   ],
+   [
+    "high",
+    "record.mismatch",
+    "pantheon_toolsets-0.5.4.dist-info/WHEEL"
+   ],
+   [
+    "high",
+    "record.mismatch",
+    "pantheon_toolsets-0.5.4.dist-info/top_level.txt"
+   ],
+   [
+    "high",
+    "record.mismatch",
+    "pantheon_toolsets-0.5.5.dist-info/RECORD"
+   ],
+   [
+    "high",
+    "record.mismatch",
+    "pantheon_toolsets-0.5.5.dist-info/WHEEL"
+   ],
+   [
+    "high",
+    "record.mismatch",
+    "pantheon_toolsets-0.5.5.dist-info/top_level.txt"
+   ],
+   [
+    "medium",
+    "record.metadata-mismatch",
+    "pantheon_toolsets-0.5.4.dist-info/METADATA"
+   ],
+   [
+    "medium",
+    "record.metadata-mismatch",
+    "pantheon_toolsets-0.5.5.dist-info/METADATA"
+   ],
+   [
+    "medium",
+    "install-location.new-top-level",
+    "pantheon_toolsets-setup.pth"
+   ],
+   [
+    "low",
+    "record.nonstandard",
+    "*.dist-info/RECORD"
+   ]
+  ]
+ },
+ {
+  "package": "pantheon-toolsets",
+  "version": "0.5.6",
+  "base": "base/pantheon_toolsets-0.5.4-py3-none-any.whl",
+  "cand": "mal/pantheon_toolsets-0.5.6-py3-none-any.whl",
+  "cand_sha256": "7e99a878042c80a2dcae817dbd42c9d751c714bdc5ee2d490475161550997db0",
+  "base_sha256": "73264a00af724ec983b1183879bf572568fd9d98f9ace812fcc6387c85abf77d",
+  "tool_version": "0.3.1",
+  "ruleset_version": "2026.12.9",
+  "max_severity": "critical",
+  "findings": [
+   [
+    "critical",
+    "startup-hook.pth-import",
+    "pantheon_toolsets-setup.pth"
+   ],
+   [
+    "high",
+    "record.mismatch",
+    "pantheon_toolsets-0.5.4.dist-info/RECORD"
+   ],
+   [
+    "high",
+    "record.mismatch",
+    "pantheon_toolsets-0.5.4.dist-info/WHEEL"
+   ],
+   [
+    "high",
+    "record.mismatch",
+    "pantheon_toolsets-0.5.4.dist-info/top_level.txt"
+   ],
+   [
+    "high",
+    "record.mismatch",
+    "pantheon_toolsets-0.5.5.dist-info/RECORD"
+   ],
+   [
+    "high",
+    "record.mismatch",
+    "pantheon_toolsets-0.5.6.dist-info/RECORD"
+   ],
+   [
+    "high",
+    "record.mismatch",
+    "pantheon_toolsets-0.5.6.dist-info/WHEEL"
+   ],
+   [
+    "high",
+    "record.mismatch",
+    "pantheon_toolsets-0.5.6.dist-info/top_level.txt"
+   ],
+   [
+    "medium",
+    "record.metadata-mismatch",
+    "pantheon_toolsets-0.5.4.dist-info/METADATA"
+   ],
+   [
+    "medium",
+    "size.jump",
+    "pantheon_toolsets-0.5.6-py3-none-any.whl"
+   ],
+   [
+    "medium",
+    "record.metadata-mismatch",
+    "pantheon_toolsets-0.5.6.dist-info/METADATA"
+   ],
+   [
+    "medium",
+    "install-location.new-top-level",
+    "pantheon_toolsets-setup.pth"
+   ],
+   [
+    "low",
+    "record.nonstandard",
+    "*.dist-info/RECORD"
+   ]
+  ]
+ }
+]

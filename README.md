@@ -31,7 +31,7 @@ Scanners that judge one release at a time don't use this signal. On the same 27 
 | Public data; rules frozen before each detection and false-alarm test | Result |
 |---|---|
 | Hijacked releases that fail CI (high or above, the default), v0.2.1 | 18 of 27 |
-| Unseen hijacks, June 2026 Hades campaign (3 packages; v0.2.1 also catches all 5) | 5 of 5 |
+| Further releases from the June 2026 Hades campaign, collected after the freeze (3 packages; the campaign is also in the 27; v0.2.1 also catches all 5) | 5 of 5 |
 | Normal upgrades that fail CI, unseen packages ranked 501–1,500² | 0.31–0.67% (0.82–1.1% with `--provenance`) |
 | Analysis time per upgrade (median, excluding download) | about 10 ms |
 
