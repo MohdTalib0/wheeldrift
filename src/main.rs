@@ -106,6 +106,11 @@ struct Opts {
     /// config file, with this reason, for the versions seen. Review the diff before committing.
     #[arg(long, value_name = "REASON")]
     accept: Option<String>,
+    /// lock-diff only: `head` (default) applies every entry of the accepted-changes file and
+    /// warns about findings accepted by entries added since --base; `base` applies only the
+    /// entries already present at --base, so a change cannot accept its own findings.
+    #[arg(long, value_enum, default_value_t = AcceptFrom::Head)]
+    accept_from: AcceptFrom,
     /// Also write a SARIF 2.1.0 file (for GitHub code scanning).
     #[arg(long, value_name = "PATH")]
     sarif: Option<PathBuf>,
@@ -166,6 +171,12 @@ impl FailOn {
 }
 
 /// Compare two local wheels (or inspect one), optionally with provenance.
+#[derive(Clone, Copy, PartialEq, Eq, ValueEnum)]
+enum AcceptFrom {
+    Head,
+    Base,
+}
+
 /// Optional network checks.
 #[derive(Default)]
 struct Checks {
@@ -395,6 +406,8 @@ fn emit(run: &Run, opts: &Opts, single: bool) -> Result<()> {
 }
 
 fn run(cli: Cli) -> Result<bool> {
+    // The revision the change is compared with (lock-diff only).
+    let mut base_rev: Option<String> = None;
     let (mut run, opts, single) = match cli.cmd {
         Cmd::Diff { old, new, opts } => {
             let checks = Checks::new(&opts);
@@ -452,6 +465,7 @@ fn run(cli: Cli) -> Result<bool> {
             net,
         } => {
             let checks = Checks::new(&opts);
+            base_rev = Some(base.clone());
             let run = lock_diff(
                 lockfile,
                 &base,
@@ -471,9 +485,47 @@ fn run(cli: Cli) -> Result<bool> {
         Config::default()
     };
     let today = wheeldrift::config::today();
+    // Entries added by the change under review are the change accepting its own findings.
+    let (config, added) = match &base_rev {
+        Some(rev) => {
+            let text = lock::read_at_rev(&opts.config, rev).unwrap_or_default();
+            let base_cfg = if text.trim().is_empty() {
+                Config::default()
+            } else {
+                Config::parse(&text, &opts.config)?
+            };
+            config.split_by(&base_cfg)
+        }
+        None => (config, Config::default()),
+    };
     for r in &mut run.reports {
         let w = config.apply(r, &today);
         run.warnings.extend(w);
+    }
+    if !added.accept.is_empty() {
+        if opts.accept_from == AcceptFrom::Base {
+            run.warnings.push(format!(
+                "{} accept entr{} in {} added since {} not applied (--accept-from base)",
+                added.accept.len(),
+                if added.accept.len() == 1 { "y" } else { "ies" },
+                opts.config.display(),
+                base_rev.as_deref().unwrap_or("")
+            ));
+        } else {
+            let mut n = 0;
+            for r in &mut run.reports {
+                let before = r.accepted.len();
+                let w = added.apply(r, &today);
+                run.warnings.extend(w);
+                n += r.accepted.len() - before;
+            }
+            if n > 0 {
+                run.warnings.push(format!(
+                    "{n} finding(s) accepted by entries added to {} in this change: review them, or use --accept-from base",
+                    opts.config.display()
+                ));
+            }
+        }
     }
     if let Some(reason) = &opts.accept {
         if reason.trim().is_empty() {

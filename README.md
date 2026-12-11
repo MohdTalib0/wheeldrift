@@ -94,6 +94,8 @@ reason = "duckdb 2.0 moved its extension module; reviewed"
 expires = "2027-03-01"          # optional
 ```
 
+A pull request that upgrades a package can also add the entry that accepts the finding. `lock-diff` compares `wheeldrift.toml` with the copy at `--base`. By default it still applies entries added by the change, and prints a warning that says how many findings they accepted, so the reviewer knows to read them. With `--accept-from base` (`accept-from: base` in the Action) only entries already on the base revision apply: a new entry has to be merged on its own first. An edited entry counts as new.
+
 ### GitHub Action
 
 ```yaml
@@ -104,7 +106,7 @@ expires = "2027-03-01"          # optional
     sarif: wheeldrift.sarif        # optional; upload with github/codeql-action/upload-sarif
 ```
 
-On pull requests it compares the lockfile with the PR base branch, annotates findings, writes a job summary and fails at `fail-on`. The action downloads a release binary, checks its SHA-256 and verifies its build attestation. See [examples/github-workflow.yml](examples/github-workflow.yml).
+On pull requests it compares the lockfile with the PR base branch, annotates findings, writes a job summary and fails at `fail-on`. The action downloads a release binary, checks its SHA-256 and verifies its build attestation with the `gh` CLI. The checksum comes from the same release as the binary, so the attestation is the check that matters: the step fails if `gh` is missing, unless you set `verify-attestation: "false"`. See [examples/github-workflow.yml](examples/github-workflow.yml).
 
 Exit codes:
 

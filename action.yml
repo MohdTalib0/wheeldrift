@@ -21,6 +21,12 @@ inputs:
   provenance:
     description: Also compare PEP 740 Trusted Publisher provenance ("true" / "false").
     default: "true"
+  accept-from:
+    description: '"head" applies every entry of wheeldrift.toml and warns about findings accepted by entries the change itself adds; "base" applies only entries already on the base revision.'
+    default: head
+  verify-attestation:
+    description: Verify the build provenance attestation of the wheeldrift binary with the gh CLI ("true" / "false"). When "true" and gh is missing, the step fails.
+    default: "true"
   sarif:
     description: Path to write a SARIF file to (upload it with github/codeql-action/upload-sarif). Empty = none.
     default: ""
@@ -44,6 +50,7 @@ runs:
       env:
         WD_VERSION: ${{ inputs.version }}
         WD_REPO: ${{ github.action_repository || 'MohdTalib0/wheeldrift' }}
+        WD_VERIFY: ${{ inputs.verify-attestation }}
         GH_TOKEN: ${{ github.token }}
       run: |
         set -euo pipefail
@@ -63,9 +70,15 @@ runs:
         curl -fsSL --retry 3 -o "$dir/wd.sha256" "$base/wheeldrift-${target}.tar.gz.sha256"
         if command -v sha256sum >/dev/null; then sum=(sha256sum); else sum=(shasum -a 256); fi
         (cd "$dir" && echo "$(cut -d' ' -f1 wd.sha256)  wd.tar.gz" | "${sum[@]}" -c -)
-        # Verify the build provenance attestation when the gh CLI is available.
-        if command -v gh >/dev/null; then
+        # The checksum comes from the same release as the archive, so on its own it only
+        # catches a corrupted download. The attestation ties the archive to the build workflow.
+        if [[ "$WD_VERIFY" != "false" ]]; then
+          if ! command -v gh >/dev/null; then
+            echo "::error::wheeldrift: the gh CLI is needed to verify the binary's attestation (set verify-attestation: \"false\" to skip)"; exit 2
+          fi
           gh attestation verify "$dir/wd.tar.gz" --repo "$WD_REPO"
+        else
+          echo "::warning::wheeldrift: binary attestation not verified (verify-attestation is false)"
         fi
         tar -xzf "$dir/wd.tar.gz" -C "$dir"
         echo "$dir" >> "$GITHUB_PATH"
@@ -95,6 +108,7 @@ runs:
         WD_LOCKFILE: ${{ inputs.lockfile }}
         WD_FAIL_ON: ${{ inputs.fail-on }}
         WD_PROVENANCE: ${{ inputs.provenance }}
+        WD_ACCEPT_FROM: ${{ inputs.accept-from }}
         WD_SARIF: ${{ inputs.sarif }}
         WD_ARGS: ${{ inputs.args }}
       run: |
@@ -102,6 +116,7 @@ runs:
         args=(lock-diff --base "$WD_RESOLVED_BASE" --fail-on "$WD_FAIL_ON" --format github --summary "$GITHUB_STEP_SUMMARY")
         [[ -n "$WD_LOCKFILE" ]] && args=("${args[@]:0:1}" "$WD_LOCKFILE" "${args[@]:1}")
         [[ "$WD_PROVENANCE" == "true" ]] && args+=(--provenance)
+        [[ "$WD_ACCEPT_FROM" == "base" ]] && args+=(--accept-from base)
         [[ -n "$WD_SARIF" ]] && args+=(--sarif "$WD_SARIF")
         # Word-split extra args deliberately; they come from the workflow author, not the PR.
         # shellcheck disable=SC2206

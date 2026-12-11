@@ -27,7 +27,7 @@ pub struct Config {
     pub accept: Vec<Accept>,
 }
 
-#[derive(Debug, Clone, Deserialize, Serialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct Accept {
     pub package: String,
@@ -114,8 +114,21 @@ impl Config {
     pub fn load(path: &Path) -> Result<Config> {
         let text =
             std::fs::read_to_string(path).with_context(|| format!("read {}", path.display()))?;
+        Config::parse(&text, path)
+    }
+
+    /// Split into the entries that are also in `base` and those that are not.
+    pub fn split_by(self, base: &Config) -> (Config, Config) {
+        let (old, new) = self
+            .accept
+            .into_iter()
+            .partition(|a| base.accept.contains(a));
+        (Config { accept: old }, Config { accept: new })
+    }
+
+    pub fn parse(text: &str, path: &Path) -> Result<Config> {
         let c: Config =
-            toml::from_str(&text).with_context(|| format!("parse {}", path.display()))?;
+            toml::from_str(text).with_context(|| format!("parse {}", path.display()))?;
         for a in &c.accept {
             if a.reason.trim().is_empty() {
                 bail!(
@@ -210,6 +223,24 @@ impl Config {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn entries_added_since_base_are_split_off() {
+        let p = Path::new("wheeldrift.toml");
+        let old = "[[accept]]\npackage = \"a\"\nrule = \"r\"\nreason = \"ok\"\n";
+        let new = format!("{old}[[accept]]\npackage = \"b\"\nrule = \"r\"\nreason = \"mine\"\n");
+        let base = Config::parse(old, p).unwrap();
+        let (kept, added) = Config::parse(&new, p).unwrap().split_by(&base);
+        assert_eq!(kept.accept.len(), 1);
+        assert_eq!(kept.accept[0].package, "a");
+        assert_eq!(added.accept.len(), 1);
+        assert_eq!(added.accept[0].package, "b");
+        // An edited entry (wider scope, new reason) counts as added.
+        let edited = old.replace("\"ok\"", "\"wider\"");
+        let (kept, added) = Config::parse(&edited, p).unwrap().split_by(&base);
+        assert!(kept.accept.is_empty());
+        assert_eq!(added.accept.len(), 1);
+    }
 
     fn finding(rule: &str, path: &str) -> Finding {
         Finding {

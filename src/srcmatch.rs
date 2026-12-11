@@ -66,6 +66,10 @@ pub struct SourceMatch {
     pub identical: usize,
     /// Files that do not match the tag now and did not match in the previous release either.
     pub already_mismatching: usize,
+    /// There was no previous release, so the repository was named by the release under
+    /// test: a match only says the wheel agrees with a repository of its own choosing.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub repository_unverified: bool,
 }
 
 /// Python and `.pth` files of a source tree, by path relative to the repository root.
@@ -631,6 +635,7 @@ pub fn check(client: &Client, old_w: Option<&Wheel>, new_w: &Wheel) -> (Vec<Find
         return (out, info);
     };
     info.repository = Some(repo.to_string());
+    info.repository_unverified = old_w.is_none();
     if let (Some(_), Some(n)) = (old_w, &new_repo) {
         if *n != repo {
             out.push(Finding {

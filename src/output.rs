@@ -76,6 +76,12 @@ pub fn text(run: &Run) -> String {
                     _ => String::new(),
                 }
             );
+            if m.repository_unverified {
+                let _ = writeln!(
+                    s,
+                    "  source match: the repository is named by this release itself (no previous release to take it from), so a match proves little"
+                );
+            }
         }
         if !r.accepted.is_empty() {
             let _ = writeln!(s, "  {} accepted by wheeldrift.toml", r.accepted.len());
