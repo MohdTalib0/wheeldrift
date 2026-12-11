@@ -50,6 +50,9 @@ pub enum Cap {
     /// A process, network or exec function used as a value at import time (stored in a
     /// container or attribute, or passed along) instead of being called directly.
     CapabilityRef,
+    /// One function both makes a file executable (`os.chmod`) and starts a process: the shape
+    /// of code that runs a file it has just written or downloaded.
+    RunDropped,
 }
 
 impl Cap {
@@ -71,6 +74,7 @@ impl Cap {
             Cap::ComputedImport => "computed-import",
             Cap::ComputedAttrCall => "computed-attr-call",
             Cap::CapabilityRef => "capability-ref",
+            Cap::RunDropped => "run-dropped-file",
         }
     }
 }
@@ -379,6 +383,9 @@ struct Collector<'s> {
     fn_refs: Vec<HashSet<String>>,
     /// Library modules star-imported (`from os import *`).
     lib_stars: Vec<String>,
+    /// Per enclosing function (module level first): where it makes a file executable, and
+    /// whether it starts a process.
+    frames: Vec<(Option<u32>, bool)>,
     subst: HashMap<String, String>,
 }
 
@@ -738,6 +745,11 @@ impl<'s> Collector<'s> {
         // Metaclasses and decorators often generate code with exec/eval (namedtuple,
         // dataclass-style records, annotation evaluation); there, plain dynamic exec is
         // treated as deferred. Decoded data executed there is still decode-exec.
+        if cap == Cap::Process {
+            if let Some(f) = self.frames.last_mut() {
+                f.1 = true;
+            }
+        }
         let scope = if cap == Cap::DynamicExec && self.in_hook > 0 {
             Scope::Deferred
         } else {
@@ -754,6 +766,47 @@ impl<'s> Collector<'s> {
             line,
             evidence,
         });
+    }
+
+    /// Leave a function (or the module): report it if it both made a file executable and
+    /// started a process.
+    fn end_frame(&mut self) {
+        if let Some((Some(at), true)) = self.frames.pop() {
+            self.hit(
+                Cap::RunDropped,
+                at,
+                "chmod and a process start in the same function".to_string(),
+            );
+        }
+    }
+
+    /// `os.chmod(path, mode)` / `path.chmod(mode)` that can set an execute bit.
+    fn note_chmod(&mut self, call: &ruff_python_ast::ExprCall, at: u32) {
+        let mode = match self.resolve(&call.func).as_deref() {
+            Some("os.chmod" | "os.fchmod" | "os.lchmod") => call.arguments.args.get(1),
+            _ => match &*call.func {
+                Expr::Attribute(a) if a.attr.as_str() == "chmod" => call.arguments.args.first(),
+                _ => return,
+            },
+        };
+        let mode = mode.or_else(|| {
+            call.arguments
+                .keywords
+                .iter()
+                .find(|k| k.arg.as_ref().is_some_and(|a| a.as_str() == "mode"))
+                .map(|k| &k.value)
+        });
+        // A constant mode with no execute bit (0o644) is not what we are looking for.
+        if let Some(Expr::NumberLiteral(n)) = mode {
+            if let ruff_python_ast::Number::Int(i) = &n.value {
+                if i.as_u64().is_some_and(|v| v & 0o111 == 0) {
+                    return;
+                }
+            }
+        }
+        if let Some(f) = self.frames.last_mut() {
+            f.0.get_or_insert(at);
+        }
     }
 
     /// Resolve an expression to a dotted name through the file's import aliases.
@@ -1092,9 +1145,11 @@ impl<'a> Visitor<'a> for Collector<'_> {
                     self.in_hook += 1;
                 }
                 self.nest += 1;
+                self.frames.push((None, false));
                 for s in &f.body {
                     self.visit_stmt(s);
                 }
+                self.end_frame();
                 self.nest -= 1;
                 if hook {
                     self.in_hook -= 1;
@@ -1196,6 +1251,7 @@ impl<'a> Visitor<'a> for Collector<'_> {
             }
             Expr::Call(call) => {
                 let at = expr.range().start().to_u32();
+                self.note_chmod(call, at);
                 // __import__(<decoded>) / getattr(m, <decoded>): the name is hidden in data.
                 if let Some(f) = self.resolve(&call.func) {
                     if LOOKUPS.contains(&f.as_str()) {
@@ -2373,6 +2429,7 @@ fn extract_inner(
         defs: defs.clone(),
         fn_refs: Vec::new(),
         lib_stars,
+        frames: vec![(None, false)],
         subst: ctx.map(|c| c.subst.clone()).unwrap_or_default(),
     };
     if depth == 0 {
@@ -2389,6 +2446,7 @@ fn extract_inner(
     for s in &module.body {
         c.visit_stmt(s);
     }
+    c.end_frame();
     ModuleInfo {
         caps: FileCaps {
             hits: c.hits,
@@ -2896,6 +2954,19 @@ mod tests {
             [(Cap::Process, Scope::Deferred)].into_iter().collect(),
             "{s:?}"
         );
+        // Making a file executable and starting a process in one function.
+        let s = caps("import os, subprocess\ndef go(p):\n    os.chmod(p, 0o770)\n    subprocess.Popen([p])\n");
+        assert!(s.contains(&(Cap::RunDropped, Scope::Deferred)), "{s:?}");
+        let s = caps("import subprocess\ndef go(p):\n    p.chmod(p.stat().st_mode | 0o111)\n    subprocess.run([str(p)])\n");
+        assert!(s.contains(&(Cap::RunDropped, Scope::Deferred)), "{s:?}");
+        // Not: a mode without execute bits, or the two in different functions.
+        for src in [
+            "import os, subprocess\ndef go(p):\n    os.chmod(p, 0o644)\n    subprocess.Popen(['ls'])\n",
+            "import os, subprocess\ndef a(p):\n    os.chmod(p, 0o755)\ndef b():\n    subprocess.Popen(['ls'])\n",
+        ] {
+            let s = caps(src);
+            assert!(!s.iter().any(|(c, _)| *c == Cap::RunDropped), "{src} {s:?}");
+        }
         // A method name called on something else does not make an unused class's method run.
         let s =
             caps("import os\nclass C:\n    def get(self):\n        os.system('x')\n{}.get('k')\n");

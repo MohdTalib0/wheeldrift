@@ -71,7 +71,7 @@ pub struct WheelSummary {
     pub total_size: u64,
 }
 
-pub const RULESET_VERSION: &str = "2026.12.8";
+pub const RULESET_VERSION: &str = "2026.12.9";
 
 fn summary(w: &Wheel) -> WheelSummary {
     WheelSummary {
@@ -532,7 +532,7 @@ fn import_time_severity(cap: Cap) -> Severity {
         // Import-time code the analysis cannot explain. A capability function kept as a value
         // and a computed attribute that is then called are rare in normal releases (0 and 1 of
         // 2,621 upgrades); computed imports and dispatch tables are common, so they stay medium.
-        Cap::CapabilityRef | Cap::ComputedAttrCall => Severity::High,
+        Cap::CapabilityRef | Cap::ComputedAttrCall | Cap::RunDropped => Severity::High,
         Cap::ComputedCall | Cap::ComputedImport => Severity::Medium,
         Cap::Env | Cap::Decode => Severity::Low,
     }
@@ -620,6 +620,7 @@ fn code_findings(old: Option<&Wheel>, new: &Wheel, out: &mut Vec<Finding>) {
                     if !matches!(
                         h.cap,
                         Cap::DecodeExec
+                            | Cap::RunDropped
                             | Cap::ObfuscatedCall
                             | Cap::CapabilityRef
                             | Cap::ComputedAttrCall
@@ -650,6 +651,10 @@ fn code_findings(old: Option<&Wheel>, new: &Wheel, out: &mut Vec<Finding>) {
                 Scope::Deferred => {
                     let (sev, why) = match h.cap {
                         Cap::DecodeExec => (Some(Severity::High), "decoded data is executed"),
+                        Cap::RunDropped => (
+                            Some(Severity::High),
+                            "makes a file executable and starts a process",
+                        ),
                         Cap::EncodedCode => (
                             Some(Severity::Medium),
                             "Python code hidden in an encoded string",

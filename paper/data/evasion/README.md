@@ -118,6 +118,18 @@ Running the 27 real hijacked releases again (not done for 2026.12.5 to .7) showe
 
 The first fix tried (same call, not same module) gave 13 real upgrades at high; matching on the module gives 11, the same pairs as 2026.12.7. Files: `*_2026.12.8.json`; hijack results in `../source-match/hijacks_27.json` (`content_high_rules`). The real hijacks must be re-run for every ruleset from now on.
 
+
+## Ruleset 2026.12.9 — the last two real hijacks (commit tagged `ruleset-2026.12.9`)
+
+ultralytics 8.3.41 and 8.3.42 put the payload in a method that runs when a user creates a model, and reach it through a new helper in a file that already used `subprocess`: no import-time code, no file gaining a capability. `run-dropped-file` reports a function that makes a file executable and starts a process. It fires on 7 of the 27 hijacks (4 packages) and on 1 of 2,621 real upgrades.
+
+| | Round-1 cases (40) | Round 2 (42) | Round 3 (40) | Round 4 (40) | Real upgrades ≥ high (2,621) | Real hijacks ≥ high (27) |
+|---|---|---|---|---|---|---|
+| 2026.12.8 | 40 | 42 | 40 | 39 | 11 | 25 |
+| 2026.12.9 | 40 | 42 | 40 | 39 | 12 | 27 |
+
+The 27 of 27 is tuned on the 27. Files: `*_2026.12.9.json`, `../hijacks/hijacks_27_2026.12.9.json`.
+
 ## What the rounds show
 
 - **Fixes do not transfer.** Scores of a ruleset on the round it was fixed against, and on the next blind round: 2026.12.4 gained 13 on round 2 and 1 on round 3; 2026.12.5 gained 23 on round 3 and 0 on round 4. Blind scores of the ruleset current at each round: 29/42, 17/40, 26/40.
