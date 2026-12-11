@@ -11,6 +11,7 @@ use wheeldrift::index::{default_cache_dir, Index, IndexFile, WheelPrefs};
 use wheeldrift::lock::{self, LockKind};
 use wheeldrift::output::{self, Run};
 use wheeldrift::provenance;
+use wheeldrift::srcmatch;
 use wheeldrift::wheel::read_wheel;
 
 /// Report what a new Python package release can do that the previous one could not.
@@ -91,6 +92,10 @@ struct Opts {
     /// Also compare PEP 740 Trusted Publisher provenance (network).
     #[arg(long)]
     provenance: bool,
+    /// Also compare the Python files with the project's tagged source on GitHub or GitLab
+    /// (network). The repository is taken from the previous release's metadata.
+    #[arg(long)]
+    source_match: bool,
     /// PyPI-compatible JSON/Integrity API base, used by --provenance.
     #[arg(long, default_value = "https://pypi.org")]
     pypi_url: String,
@@ -161,7 +166,25 @@ impl FailOn {
 }
 
 /// Compare two local wheels (or inspect one), optionally with provenance.
-fn analyse(old: Option<&Path>, new: &Path, prov: Option<&provenance::Client>) -> Result<Report> {
+/// Optional network checks.
+#[derive(Default)]
+struct Checks {
+    prov: Option<provenance::Client>,
+    source: Option<srcmatch::Client>,
+}
+
+impl Checks {
+    fn new(opts: &Opts) -> Checks {
+        Checks {
+            prov: opts
+                .provenance
+                .then(|| provenance::Client::new(&opts.pypi_url)),
+            source: opts.source_match.then(srcmatch::Client::new),
+        }
+    }
+}
+
+fn analyse(old: Option<&Path>, new: &Path, checks: &Checks) -> Result<Report> {
     let new_w = read_wheel(new)?;
     let old_w = old.map(read_wheel).transpose()?;
     if let Some(o) = &old_w {
@@ -170,7 +193,12 @@ fn analyse(old: Option<&Path>, new: &Path, prov: Option<&provenance::Client>) ->
         }
     }
     let mut report = diff(old_w.as_ref(), &new_w);
-    if let (Some(client), Some(o), Some(op)) = (prov, &old_w, old) {
+    if let Some(client) = &checks.source {
+        let (found, info) = srcmatch::check(client, old_w.as_ref(), &new_w);
+        report.add_findings(found);
+        report.source_match = Some(info);
+    }
+    if let (Some(client), Some(o), Some(op)) = (&checks.prov, &old_w, old) {
         let po = client.lookup(
             &o.dist_name,
             &o.version,
@@ -269,7 +297,7 @@ fn lock_diff(
     inspect_new: bool,
     jobs: usize,
     net: &Net,
-    prov: Option<&provenance::Client>,
+    checks: &Checks,
 ) -> Result<Run> {
     let path = match lockfile {
         Some(p) => p,
@@ -323,7 +351,7 @@ fn lock_diff(
                 };
                 let r = fetcher
                     .fetch(&c.package, c.old.as_deref(), &c.new, false)
-                    .and_then(|(o, n)| analyse(o.as_deref(), &n, prov));
+                    .and_then(|(o, n)| analyse(o.as_deref(), &n, checks));
                 results.lock().unwrap().push((i, label, r));
             });
         }
@@ -369,10 +397,8 @@ fn emit(run: &Run, opts: &Opts, single: bool) -> Result<()> {
 fn run(cli: Cli) -> Result<bool> {
     let (mut run, opts, single) = match cli.cmd {
         Cmd::Diff { old, new, opts } => {
-            let client = opts
-                .provenance
-                .then(|| provenance::Client::new(&opts.pypi_url));
-            let r = analyse(Some(&old), &new, client.as_ref())?;
+            let checks = Checks::new(&opts);
+            let r = analyse(Some(&old), &new, &checks)?;
             (
                 Run {
                     reports: vec![r],
@@ -383,7 +409,7 @@ fn run(cli: Cli) -> Result<bool> {
             )
         }
         Cmd::Inspect { wheel, opts } => {
-            let r = analyse(None, &wheel, None)?;
+            let r = analyse(None, &wheel, &Checks::new(&opts))?;
             (
                 Run {
                     reports: vec![r],
@@ -399,16 +425,14 @@ fn run(cli: Cli) -> Result<bool> {
             opts,
             net,
         } => {
-            let client = opts
-                .provenance
-                .then(|| provenance::Client::new(&opts.pypi_url));
+            let checks = Checks::new(&opts);
             let (old, new) = match versions.as_slice() {
                 [n] => (None, n.as_str()),
                 [o, n] => (Some(o.as_str()), n.as_str()),
                 _ => unreachable!(),
             };
             let (op, np) = Fetcher::new(&net)?.fetch(&package, old, new, true)?;
-            let r = analyse(op.as_deref(), &np, client.as_ref())?;
+            let r = analyse(op.as_deref(), &np, &checks)?;
             (
                 Run {
                     reports: vec![r],
@@ -427,9 +451,7 @@ fn run(cli: Cli) -> Result<bool> {
             opts,
             net,
         } => {
-            let client = opts
-                .provenance
-                .then(|| provenance::Client::new(&opts.pypi_url));
+            let checks = Checks::new(&opts);
             let run = lock_diff(
                 lockfile,
                 &base,
@@ -437,7 +459,7 @@ fn run(cli: Cli) -> Result<bool> {
                 inspect_new,
                 jobs,
                 &net,
-                client.as_ref(),
+                &checks,
             )?;
             (run, opts, false)
         }

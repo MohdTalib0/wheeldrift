@@ -63,6 +63,20 @@ pub fn text(run: &Run) -> String {
             );
             let _ = writeln!(s, "             {}", f.message);
         }
+        if let Some(m) = &r.source_match {
+            let _ = writeln!(
+                s,
+                "  source match: {}{}",
+                m.status,
+                match (&m.repository, &m.new_tag) {
+                    (Some(repo), Some(tag)) if m.status == "compared" => format!(
+                        " with {repo} at {tag}: {} of {} Python files identical, {} already differed in the previous release",
+                        m.identical, m.compared, m.already_mismatching
+                    ),
+                    _ => String::new(),
+                }
+            );
+        }
         if !r.accepted.is_empty() {
             let _ = writeln!(s, "  {} accepted by wheeldrift.toml", r.accepted.len());
         }

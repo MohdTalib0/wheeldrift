@@ -39,6 +39,9 @@ pub struct Report {
     /// PEP 740 provenance of (old, new), when looked up with `--provenance`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub provenance: Option<(crate::provenance::Provenance, crate::provenance::Provenance)>,
+    /// Result of comparing the wheel with its tagged source (`--source-match`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub source_match: Option<crate::srcmatch::SourceMatch>,
     /// Findings suppressed by a `wheeldrift.toml` accept entry (not counted for --fail-on).
     #[serde(skip_serializing_if = "Vec::is_empty")]
     pub accepted: Vec<Accepted>,
@@ -957,6 +960,7 @@ pub fn diff(old: Option<&Wheel>, new: &Wheel) -> Report {
         new: summary(new),
         findings,
         provenance: None,
+        source_match: None,
         accepted: Vec::new(),
     }
 }

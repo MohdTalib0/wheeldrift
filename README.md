@@ -150,6 +150,27 @@ This looks up each wheel's PEP 740 Trusted Publisher attestation through PyPI's 
 
 This only helps packages that already attest: about 35–43% of release pairs in our samples.
 
+
+### Source match (`--source-match`, network, experimental)
+
+```bash
+wheeldrift check requests 2.34.2 --source-match
+```
+
+Compares every `.py` and `.pth` file in the wheel with the project's source at the release tag on GitHub or GitLab. A release uploaded with stolen index credentials usually contains code that is not in the repository, however that code is written, so this check does not depend on recognising what the code does.
+
+- The repository comes from the **previous** release's metadata, never from the release under test.
+- `source.mismatch.capability` (high): a file that is missing from the tag or differs from it, did not mismatch in the previous release, and has a capability (network, process, dynamic execution, native code, ...) that the tagged file lacks.
+- `source.mismatch` (medium): the same without a capability.
+- `source.no-tag` (medium): no tag for this version, although the previous version was tagged.
+- `source.repository-changed` (medium): the metadata now names a different repository.
+
+Files that already did not match in the previous release (generated version files, build output) are not reported here; the wheel-to-wheel comparison still covers them.
+
+On 200 ordinary upgrades (one per package, drawn at random) the comparison ran on 152 (76%). None was reported at high (0 of 152, 95% upper bound 2.5%); 2 got a `source.mismatch` notice, 4 `source.no-tag`, 1 `source.repository-changed`. Data: `paper/data/source-match/measure_200.json`. **How many real hijacks it catches has not been measured.**
+
+Limits: a tag is a mutable name, so the check says nothing when the attacker can write to the repository; compiled extensions and data files are not compared; it needs a GitHub or GitLab URL in the previous release's metadata and a tag for the version. Source archives are read in memory and never extracted or executed.
+
 ### File-level rules
 
 | Rule | Severity | Catches |

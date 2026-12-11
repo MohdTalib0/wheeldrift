@@ -4,6 +4,8 @@ Release dates refer to tags. Versions before a tag are development milestones.
 
 ## Unreleased
 
+`--source-match` (experimental, network): compare the wheel's `.py` and `.pth` files with the project's source at the release tag. Rules `source.mismatch.capability` (high), `source.mismatch`, `source.no-tag`, `source.repository-changed` (medium). The repository is taken from the previous release's metadata; files that already mismatched in the previous release are skipped. On 200 ordinary upgrades the comparison ran on 152, with 0 reported at high and 7 at medium. Detection on real hijacks is not measured. See README.
+
 Ruleset 2026.12.7: structural gaps in what counts as import-time code, from a review of the analysis rather than from a case set. Not a blind result.
 
 - An unchanged file is no longer skipped when what it does at import changed: a helper that another module now calls at import is reported, even though the helper's bytes are identical.

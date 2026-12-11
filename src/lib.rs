@@ -12,5 +12,6 @@ pub mod metadata;
 pub mod output;
 pub mod provenance;
 pub mod pycap;
+pub mod srcmatch;
 pub mod version;
 pub mod wheel;

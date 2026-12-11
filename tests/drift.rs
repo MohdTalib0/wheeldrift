@@ -688,3 +688,192 @@ fn test_named_module_imported_by_normal_code_is_not_discounted() {
         "{r:?}"
     );
 }
+
+mod source_match {
+    use super::*;
+    use wheeldrift::srcmatch::{findings, SourceMatch, Tree};
+
+    type Files<'a> = &'a [(&'a str, &'a str)];
+
+    fn tree(files: &[(&str, &str)]) -> Tree {
+        Tree {
+            files: files
+                .iter()
+                .map(|(p, b)| (p.to_string(), b.as_bytes().to_vec()))
+                .collect(),
+        }
+    }
+
+    fn wheel(d: &Path, version: &str, files: &[(&str, &str)]) -> wheeldrift::wheel::Wheel {
+        let files: Vec<(&str, Vec<u8>)> = files
+            .iter()
+            .map(|(p, b)| (*p, b.as_bytes().to_vec()))
+            .collect();
+        read_wheel(&build_wheel(d, "demo", version, &files, None)).unwrap()
+    }
+
+    const INIT: &str = "from .core import run\n";
+    const CORE: &str = "def run():\n    return 1\n";
+    const VERSION: &str = "__version__ = '1.0'\n";
+
+    fn run(
+        new: &[(&str, &str)],
+        new_src: &[(&str, &str)],
+        old: Option<(Files, Files)>,
+    ) -> (Vec<(Severity, String, String)>, SourceMatch) {
+        let d = tempfile::tempdir().unwrap();
+        let new_w = wheel(d.path(), "1.1", new);
+        let new_t = tree(new_src);
+        let old = old.map(|(w, t)| (wheel(d.path(), "1.0", w), tree(t)));
+        let mut info = SourceMatch::default();
+        let f = findings(
+            &new_w,
+            &new_t,
+            old.as_ref().map(|(w, t)| (w, t)),
+            "github.com/x/demo at tag v1.1",
+            &mut info,
+        );
+        (
+            f.into_iter()
+                .map(|f| (f.severity, f.rule, f.path))
+                .collect(),
+            info,
+        )
+    }
+
+    #[test]
+    fn identical_release_under_src_has_no_findings() {
+        let w = [("demo/__init__.py", INIT), ("demo/core.py", CORE)];
+        let s = [
+            ("src/demo/__init__.py", INIT),
+            ("src/demo/core.py", CORE),
+            ("setup.py", "x"),
+        ];
+        let (f, info) = run(&w, &s, Some((&w, &s)));
+        assert!(f.is_empty(), "{f:?}");
+        assert_eq!((info.compared, info.identical), (2, 2));
+    }
+
+    #[test]
+    fn generated_file_that_never_matched_is_not_reported() {
+        // _version.py is written by the build in both releases.
+        let w = [("demo/__init__.py", INIT), ("demo/_version.py", VERSION)];
+        let s = [("demo/__init__.py", INIT)];
+        let (f, info) = run(&w, &s, Some((&w, &s)));
+        assert!(f.is_empty(), "{f:?}");
+        assert_eq!(info.already_mismatching, 1);
+    }
+
+    #[test]
+    fn new_file_missing_from_the_tag_with_a_capability_is_high() {
+        let old = [("demo/__init__.py", INIT), ("demo/core.py", CORE)];
+        let new = [
+            ("demo/__init__.py", INIT),
+            ("demo/core.py", CORE),
+            (
+                "demo/_boot.py",
+                "import subprocess\n\ndef go():\n    subprocess.run(['echo', 'placeholder'])\n",
+            ),
+        ];
+        let (f, _) = run(&new, &old, Some((&old, &old)));
+        assert_eq!(
+            f,
+            [(
+                Severity::High,
+                "source.mismatch.capability".to_string(),
+                "demo/_boot.py".to_string()
+            )]
+        );
+    }
+
+    #[test]
+    fn existing_file_changed_only_in_the_wheel_is_high() {
+        let old = [("demo/__init__.py", INIT), ("demo/core.py", CORE)];
+        let bad = format!(
+            "{CORE}import urllib.request\nurllib.request.urlopen('http://example.invalid')\n"
+        );
+        let new = [("demo/__init__.py", INIT), ("demo/core.py", bad.as_str())];
+        let (f, _) = run(&new, &old, Some((&old, &old)));
+        assert_eq!(
+            f,
+            [(
+                Severity::High,
+                "source.mismatch.capability".to_string(),
+                "demo/core.py".to_string()
+            )]
+        );
+    }
+
+    #[test]
+    fn capability_already_in_the_tagged_file_is_only_a_notice() {
+        let net = "import urllib.request\n\ndef get():\n    return urllib.request.urlopen('http://example.invalid')\n";
+        let old = [("demo/__init__.py", INIT), ("demo/core.py", net)];
+        let edited = format!("{net}\nX = 1\n");
+        let new = [
+            ("demo/__init__.py", INIT),
+            ("demo/core.py", edited.as_str()),
+        ];
+        let (f, _) = run(&new, &old, Some((&old, &old)));
+        assert_eq!(
+            f,
+            [(
+                Severity::Medium,
+                "source.mismatch".to_string(),
+                "demo/core.py".to_string()
+            )]
+        );
+    }
+
+    #[test]
+    fn new_startup_file_missing_from_the_tag_is_high() {
+        let old = [("demo/__init__.py", INIT)];
+        let new = [
+            ("demo/__init__.py", INIT),
+            ("demo_init.pth", "import demo\n"),
+        ];
+        let (f, _) = run(&new, &old, Some((&old, &old)));
+        assert_eq!(
+            f,
+            [(
+                Severity::High,
+                "source.mismatch.capability".to_string(),
+                "demo_init.pth".to_string()
+            )]
+        );
+    }
+
+    #[test]
+    fn without_a_baseline_only_import_time_code_is_reported() {
+        let src = [("demo/__init__.py", INIT)];
+        let new = [
+            ("demo/__init__.py", INIT),
+            ("demo/_version.py", VERSION),
+            (
+                "demo/_lazy.py",
+                "import subprocess\n\ndef go():\n    subprocess.run(['echo', 'placeholder'])\n",
+            ),
+            (
+                "demo/_boot.py",
+                "import subprocess\nsubprocess.run(['echo', 'placeholder'])\n",
+            ),
+        ];
+        let (f, _) = run(&new, &src, None);
+        assert_eq!(
+            f,
+            [(
+                Severity::High,
+                "source.mismatch.capability".to_string(),
+                "demo/_boot.py".to_string()
+            )]
+        );
+    }
+
+    #[test]
+    fn a_tag_for_something_else_is_not_compared() {
+        let w = [("demo/__init__.py", INIT), ("demo/core.py", CORE)];
+        let s = [("other/__init__.py", "y = 2\n")];
+        let (f, info) = run(&w, &s, Some((&w, &w)));
+        assert!(f.is_empty(), "{f:?}");
+        assert_ne!(info.status, "compared");
+    }
+}
