@@ -948,3 +948,156 @@ fn package_wide_downgrade_needs_the_same_module() {
     );
     assert!(has(&r, Severity::Low, "code.import-time.process"), "{r:?}");
 }
+
+/// Serves a PEP 691 index for the given wheels on a local port, for `lock-diff` tests.
+fn serve_index(wheels: Vec<PathBuf>) -> String {
+    use std::io::{Read, Write};
+    let listener = std::net::TcpListener::bind("127.0.0.1:0").unwrap();
+    let origin = format!("http://{}", listener.local_addr().unwrap());
+    let files: Vec<serde_json::Value> = wheels
+        .iter()
+        .map(|p| {
+            let name = p.file_name().unwrap().to_string_lossy().to_string();
+            serde_json::json!({
+                "filename": name,
+                "url": format!("{origin}/files/{name}"),
+                "hashes": {"sha256": wheeldrift::provenance::sha256_hex(p).unwrap()},
+                "yanked": false,
+            })
+        })
+        .collect();
+    let listing =
+        serde_json::json!({"meta": {"api-version": "1.0"}, "name": "demo", "files": files})
+            .to_string()
+            .into_bytes();
+    std::thread::spawn(move || {
+        for stream in listener.incoming() {
+            let Ok(mut s) = stream else { continue };
+            let mut buf = [0u8; 4096];
+            let n = s.read(&mut buf).unwrap_or(0);
+            let req = String::from_utf8_lossy(&buf[..n]).to_string();
+            let path = req.split_whitespace().nth(1).unwrap_or("");
+            let (ctype, body) = match path.strip_prefix("/files/") {
+                Some(name) => (
+                    "application/octet-stream",
+                    wheels
+                        .iter()
+                        .find(|p| p.file_name().unwrap().to_string_lossy() == name)
+                        .map(|p| std::fs::read(p).unwrap()),
+                ),
+                None => (
+                    "application/vnd.pypi.simple.v1+json",
+                    (path == "/simple/demo/").then(|| listing.clone()),
+                ),
+            };
+            let (status, body) = match body {
+                Some(b) => ("200 OK", b),
+                None => ("404 Not Found", Vec::new()),
+            };
+            let head = format!(
+                "HTTP/1.1 {status}\r\nContent-Type: {ctype}\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",
+                body.len()
+            );
+            let _ = s.write_all(head.as_bytes());
+            let _ = s.write_all(&body);
+        }
+    });
+    origin
+}
+
+fn git(dir: &Path, args: &[&str]) {
+    let ok = Command::new("git")
+        .arg("-C")
+        .arg(dir)
+        .args(["-c", "user.name=t", "-c", "user.email=t@example.invalid"])
+        .args(["-c", "commit.gpgsign=false"])
+        .args(args)
+        .output()
+        .unwrap()
+        .status
+        .success();
+    assert!(ok, "git {args:?}");
+}
+
+/// A change that upgrades a package and adds the entry accepting the finding must still
+/// fail by default; the entry counts only once it is on the base revision.
+#[test]
+fn lock_diff_does_not_apply_accept_entries_added_by_the_change() {
+    let d = tempfile::tempdir().unwrap();
+    let wheels = d.path().join("wheels");
+    std::fs::create_dir(&wheels).unwrap();
+    let old = build_wheel(&wheels, "demo", "1.0", &base(), None);
+    let mut files = base();
+    files.push(("demo_init.pth", b"import demo_placeholder\n".to_vec()));
+    let bad = build_wheel(&wheels, "demo", "1.1", &files, None);
+    let origin = serve_index(vec![old, bad]);
+
+    let repo = d.path().join("repo");
+    std::fs::create_dir(&repo).unwrap();
+    let entry = "[[accept]]\npackage = \"demo\"\nrule = \"*\"\nreason = \"self-approved\"\n";
+    git(&repo, &["init", "-q"]);
+    std::fs::write(repo.join("requirements.txt"), "demo==1.0\n").unwrap();
+    git(&repo, &["add", "."]);
+    git(&repo, &["commit", "-q", "-m", "base"]);
+
+    let run = |extra: &[&str]| {
+        Command::new(env!("CARGO_BIN_EXE_wheeldrift"))
+            .current_dir(&repo)
+            .args(["lock-diff", "requirements.txt", "--base", "HEAD"])
+            .arg("--index-url")
+            .arg(format!("{origin}/simple"))
+            .arg("--cache-dir")
+            .arg(d.path().join("cache"))
+            .args(extra)
+            .output()
+            .unwrap()
+    };
+    let err = |o: &std::process::Output| {
+        format!(
+            "{}{}",
+            String::from_utf8_lossy(&o.stdout),
+            String::from_utf8_lossy(&o.stderr)
+        )
+    };
+
+    // The change upgrades the package and accepts its own finding.
+    std::fs::write(repo.join("requirements.txt"), "demo==1.1\n").unwrap();
+    std::fs::write(repo.join("wheeldrift.toml"), entry).unwrap();
+
+    let out = run(&[]);
+    assert_eq!(out.status.code(), Some(1), "{}", err(&out));
+    assert!(err(&out).contains("1 accept entry in wheeldrift.toml added since HEAD not applied"));
+
+    let out = run(&["--accept-from", "base"]);
+    assert_eq!(out.status.code(), Some(1), "{}", err(&out));
+
+    let out = run(&["--accept-from", "head"]);
+    assert_eq!(out.status.code(), Some(0), "{}", err(&out));
+    assert!(err(&out).contains("accepted by entries added to wheeldrift.toml in this change"));
+
+    // Editing an entry that is on the base revision does not make it apply.
+    std::fs::write(repo.join("requirements.txt"), "demo==1.0\n").unwrap();
+    std::fs::write(
+        repo.join("wheeldrift.toml"),
+        entry.replace("\"*\"", "\"record.mismatch\""),
+    )
+    .unwrap();
+    git(&repo, &["add", "."]);
+    git(&repo, &["commit", "-q", "-m", "narrow entry"]);
+    std::fs::write(repo.join("requirements.txt"), "demo==1.1\n").unwrap();
+    std::fs::write(repo.join("wheeldrift.toml"), entry).unwrap();
+    let out = run(&[]);
+    assert_eq!(out.status.code(), Some(1), "{}", err(&out));
+
+    // Once the entry itself is on the base revision, the upgrade passes.
+    std::fs::write(repo.join("requirements.txt"), "demo==1.0\n").unwrap();
+    git(&repo, &["add", "."]);
+    git(
+        &repo,
+        &["commit", "-q", "-m", "accept entry, reviewed on its own"],
+    );
+    std::fs::write(repo.join("requirements.txt"), "demo==1.1\n").unwrap();
+    let out = run(&[]);
+    assert_eq!(out.status.code(), Some(0), "{}", err(&out));
+    assert!(!err(&out).contains("not applied"));
+}
