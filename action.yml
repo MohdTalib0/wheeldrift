@@ -8,7 +8,7 @@ branding:
 inputs:
   version:
     description: wheeldrift release to install (without the leading v).
-    default: "0.3.1"
+    default: "0.4.0"
   lockfile:
     description: Lockfile to check (uv.lock, pylock.toml, poetry.lock, pdm.lock, requirements*.txt); empty means auto-detect.
     default: ""

@@ -7,8 +7,8 @@ authors:
     given-names: Mohd
 repository-code: "https://github.com/MohdTalib0/wheeldrift"
 license: Apache-2.0
-version: 0.3.1
-date-released: "2026-12-10"
+version: 0.4.0
+date-released: "2026-12-12"
 keywords:
   - software supply chain
   - PyPI

@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v7
-      - uses: MohdTalib0/wheeldrift@v0.3.1   # pin to the release commit SHA in production
+      - uses: MohdTalib0/wheeldrift@v0.4.0   # pin to the release commit SHA in production
 ```
 
 ```bash
@@ -28,15 +28,18 @@ A hijacked release ships under a name you already trust, so allow-lists and repu
 
 Scanners that judge one release at a time don't use this signal. On the same 27 hijacks, GuardDog 3.2.0 flags 22, but it also flags the clean release before the hijack in 12 of the 27 pairs, and 6.3% of normal upgrades.¹
 
-| Public data; rules frozen before each detection and false-alarm test | Result |
+| Public data; tuned figures are marked | Result |
 |---|---|
-| Hijacked releases that fail CI (high or above, the default), v0.2.1 | 18 of 27 |
+| Hijacked releases that fail CI (high or above, the default), rules frozen before the samples were analysed (v0.2.1) | 18 of 27 |
+| Same releases, current ruleset 2026.12.9 (tuned on these samples) | 27 of 27 |
 | Further releases from the June 2026 Hades campaign, collected after the freeze (3 packages; the campaign is also in the 27; v0.2.1 also catches all 5) | 5 of 5 |
-| Normal upgrades that fail CI, unseen packages ranked 501–1,500² | 0.31–0.67% (0.82–1.1% with `--provenance`) |
+| Normal upgrades that fail CI, unseen packages ranked 501–1,500, rules frozen before each set² | 0.31–0.67% (0.82–1.1% with `--provenance`) |
+| Releases published after ruleset 2026.12.9 was frozen (top 1,500 packages, 9–11 Dec 2026)³ | 1 of 153 (0.65%) |
 | Analysis time per upgrade (median, excluding download) | about 10 ms |
 
 ¹ GuardDog is built for new packages, and most of these samples were first found by GuardDog, which favours it. Read as a change in its label between releases, GuardDog flags 11 of 27 hijacks and 0.27% of normal upgrades (7 of 2,621); a first run gave 10 and 0.04%, before a cache problem that made its scans time out was fixed.
-² Measured with earlier frozen rule versions. Ruleset 2026.12.2 gives 0.31% (8 of 2,621), but was not frozen for those sets.
+² Measured with earlier frozen rule versions. Ruleset 2026.12.9 gives 0.46% (12 of 2,621), but was not frozen for those sets.
+³ 95% interval 0.1–3.6%. The one release is gcsfs 2026.12.0, which gained a `ctypes.PyDLL` call at import. Data: `paper/data/watch/`. <!-- release sweep: update with the final replay -->
 
 Method, per-sample results and threats to validity: [docs/evaluation.md](docs/evaluation.md).
 
@@ -244,7 +247,7 @@ The rules are tuned on one set of benign release pairs, then frozen before being
 
 Every high finding reviewed so far was a real change in what the package does or who publishes it.
 
-**Known-malicious releases** (Experiment 4, Datadog malware dataset, analysed statically in a disposable VM): on 27 hijacked releases of legitimate packages, such as litellm, telnyx, mistralai and ultralytics, each compared with its last good version, the frozen v0.2.1 rules failed the default gate on **18 (67%)**. The rules after that experiment (ruleset 2026.12.2) fail it on 25 (93%) with no new false alarms on the benign sets. That second figure was tuned on the same samples, so it is optimistic. Without a baseline (`inspect` on 2,467 samples of new malicious packages), critical findings catch 12.8% at a 0.3% benign rate. Most new-package malware attacks through `setup.py`, which wheel installs never run. **Compared on the same data** (Experiment 5): GuardDog 3.2.0 rates 22 of the 27 hijacks `high_risk`, but also the clean release before the hijack in 12 of the 27 pairs, and 6.3% of normal upgrades. chaincanary 0.2.0 flags 18 hijacks and 20.5% of normal upgrades. On 5 further releases from the June 2026 Hades campaign (3 packages), collected after the freeze, both v0.2.1 and ruleset 2026.12.2 flag all 5; that campaign is also represented in the 27, so these are unseen releases, not an unseen attack.
+**Known-malicious releases** (Experiment 4, Datadog malware dataset, analysed statically in a disposable VM): on 27 hijacked releases of legitimate packages, such as litellm, telnyx, mistralai and ultralytics, each compared with its last good version, the frozen v0.2.1 rules failed the default gate on **18 (67%)**. The rules after that experiment (ruleset 2026.12.2) fail it on 25 (93%) with no new false alarms on the benign sets. That second figure was tuned on the same samples, so it is optimistic. The current ruleset, 2026.12.9, fails all 27 (also tuned; the last two through a rule written after reading them) and 0.46% of the 2,621 benign upgrades. Without a baseline (`inspect` on 2,467 samples of new malicious packages), critical findings catch 12.8% at a 0.3% benign rate. Most new-package malware attacks through `setup.py`, which wheel installs never run. **Compared on the same data** (Experiment 5): GuardDog 3.2.0 rates 22 of the 27 hijacks `high_risk`, but also the clean release before the hijack in 12 of the 27 pairs, and 6.3% of normal upgrades. chaincanary 0.2.0 flags 18 hijacks and 20.5% of normal upgrades. On 5 further releases from the June 2026 Hades campaign (3 packages), collected after the freeze, both v0.2.1 and ruleset 2026.12.2 flag all 5; that campaign is also represented in the 27, so these are unseen releases, not an unseen attack.
 
 Method, per-finding review and threats to validity are in [docs/evaluation.md](docs/evaluation.md), and the study design is in [docs/study-plan.md](docs/study-plan.md).
 
@@ -258,9 +261,10 @@ Wheels are treated as untrusted zip archives. wheeldrift never extracts, install
 
 ## Status
 
-v0.3.1 (ruleset 2026.12.2), on [PyPI](https://pypi.org/project/wheeldrift/) and [GitHub Releases](https://github.com/MohdTalib0/wheeldrift/releases). Apache-2.0. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+v0.4.0 (ruleset 2026.12.9, frozen 11 Dec 2026), on [PyPI](https://pypi.org/project/wheeldrift/) and [GitHub Releases](https://github.com/MohdTalib0/wheeldrift/releases). Apache-2.0. Changes are listed in [CHANGELOG.md](CHANGELOG.md).
 
 Planned next:
-- comparing a wheel with its tagged source, for attacks that add no new capability (ultralytics 8.3.41);
+- source match against the commit named in the release's attestation, instead of a tag;
+- a stronger sandbox for the behavioural trace (gVisor or a microVM);
 - sdist and `setup.py` support;
 - an opt-in pull-request comment.
