@@ -34,12 +34,12 @@ Scanners that judge one release at a time don't use this signal. On the same 27 
 | Same releases, current ruleset 2026.12.9 (tuned on these samples) | 27 of 27 |
 | Further releases from the June 2026 Hades campaign, collected after the freeze (3 packages; the campaign is also in the 27; v0.2.1 also catches all 5) | 5 of 5 |
 | Normal upgrades that fail CI, unseen packages ranked 501–1,500, rules frozen before each set² | 0.31–0.67% (0.82–1.1% with `--provenance`) |
-| Releases published after ruleset 2026.12.9 was frozen (top 1,500 packages, 9–11 Dec 2026)³ | 1 of 153 (0.65%) |
+| Releases published after ruleset 2026.12.9 was frozen (top 1,500 packages, 9–14 Dec 2026)³ | 2 of 267 (0.75%) |
 | Analysis time per upgrade (median, excluding download) | about 10 ms |
 
 ¹ GuardDog is built for new packages, and most of these samples were first found by GuardDog, which favours it. Read as a change in its label between releases, GuardDog flags 11 of 27 hijacks and 0.27% of normal upgrades (7 of 2,621); a first run gave 10 and 0.04%, before a cache problem that made its scans time out was fixed.
 ² Measured with earlier frozen rule versions. Ruleset 2026.12.9 gives 0.46% (12 of 2,621), but was not frozen for those sets.
-³ 95% interval 0.1–3.6%. The one release is gcsfs 2026.12.0, which gained a `ctypes.PyDLL` call at import. Data: `paper/data/watch/`. <!-- release sweep: update with the final replay -->
+³ 95% interval 0.2–2.7%. The two releases are gcsfs 2026.12.0, which gained a `ctypes.PyDLL` call at import, and pyopengl 4.0.0, which gained a `marshal.loads` call at import. Data: `paper/data/watch/`. <!-- release sweep: update with the final replay -->
 
 Method, per-sample results and threats to validity: [docs/evaluation.md](docs/evaluation.md).
 
