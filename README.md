@@ -34,12 +34,12 @@ Scanners that judge one release at a time don't use this signal. On the same 27 
 | Same releases, current ruleset 2026.12.9 (tuned on these samples) | 27 of 27 |
 | Further releases from the June 2026 Hades campaign, collected after the freeze (3 packages; the campaign is also in the 27; v0.2.1 also catches all 5) | 5 of 5 |
 | Normal upgrades that fail CI, unseen packages ranked 501–1,500, rules frozen before each set² | 0.31–0.67% (0.82–1.1% with `--provenance`) |
-| Releases published after ruleset 2026.12.9 was frozen (top 1,500 packages, 9–14 Dec 2026)³ | 2 of 267 (0.75%) |
+| New releases not looked at before ruleset 2026.12.9 was frozen (top 1,500 packages, 9–22 Dec 2026)³ | 6 of 801 (0.75%) |
 | Analysis time per upgrade (median, excluding download) | about 10 ms |
 
 ¹ GuardDog is built for new packages, and most of these samples were first found by GuardDog, which favours it. Read as a change in its label between releases, GuardDog flags 11 of 27 hijacks and 0.27% of normal upgrades (7 of 2,621); a first run gave 10 and 0.04%, before a cache problem that made its scans time out was fixed.
 ² Measured with earlier frozen rule versions. Ruleset 2026.12.9 gives 0.46% (12 of 2,621), but was not frozen for those sets.
-³ 95% interval 0.2–2.7%. The two releases are gcsfs 2026.12.0, which gained a `ctypes.PyDLL` call at import, and pyopengl 4.0.0, which gained a `marshal.loads` call at import. Data: `paper/data/watch/`. <!-- release sweep: update with the final replay -->
+³ 95% interval 0.3–1.6%. The six releases are gcsfs 2026.12.0, pyopengl 4.0.0, huggingface-hub 2.8.0, torch 2.16.0, ddtrace-internal 0.5.0 and mlflow-skinny 3.19.0; what triggered each is in [docs/evaluation.md](docs/evaluation.md). We read the flagged code and found nothing malicious, so we count all six as false alarms. Data: `paper/data/watch/`. <!-- release sweep: update with the final replay -->
 
 Method, per-sample results and threats to validity: [docs/evaluation.md](docs/evaluation.md).
 
@@ -227,6 +227,7 @@ Files are matched across versions by install location, not by archive path, so `
 ## Known limitations
 
 - **It reports new capabilities, not malice.** A hijack that adds nothing new is not reported. ultralytics 8.3.41 and 8.3.42 hid the payload in a module that already started processes; the current ruleset catches them only through a rule written after reading them.
+- **Code that runs only when called is usually rated medium, so it passes the default gate.** A payload inside an ordinary library function, with nothing at import, is the main known gap. Of 66 releases of new malicious packages built that way (28 package names, each compared with an empty package), 7 were rated high or critical. These were not hijacked releases, so this is not a hijack detection rate. One real hijack, zotero-mcp-server 0.18.1 (10 Dec 2026), called its loader from `main()` in a file that already used `subprocess`; rebuilt from the project's public history, it gets no finding.
 - **The static rules can be evaded.** Against evasions written without knowledge of the tool they reported 40–69% at first sight, and fixes for one round did not carry over to the next (data: [paper/data/evasion](paper/data/evasion/README.md)).
 - **Wheels only.** sdists and `setup.py` are not analysed; a package that could not be checked passes unless `--strict` is set.
 - **Analysis errors fail open** without `--strict`: a wheel that cannot be downloaded or parsed is a warning, not a failure.

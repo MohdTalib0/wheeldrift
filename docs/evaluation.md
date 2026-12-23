@@ -391,9 +391,18 @@ Rulesets 2026.12.3 to 2026.12.9 followed the experiments above; each is describe
 | 27 Datadog hijacks at high or above (tuned on these) | 27 | `paper/data/hijacks/hijacks_27_2026.12.9.json` |
 | 5 further Hades releases (campaign also in the 27) | 5 | `paper/data/hijacks/hades_5_2026.12.9.json` |
 | 2,621 normal upgrades at high or above (includes fixes developed on these sets) | 12 (0.46%) | `paper/data/evasion/benign_2621_2026.12.9.json` |
-| Releases published after the freeze, content rules | 2 of 267 (0.75%, 95% CI 0.2–2.7%) | `paper/data/watch/replay_2026.12.9.jsonl` |
+| New releases not looked at before the freeze, content rules | 6 of 801 (0.75%, 95% CI 0.3–1.6%) | `paper/data/watch/replay_2026.12.9.jsonl` |
 
-**Releases after the freeze.** A scheduled job (`scripts/watch.py`) records every new final release of the top 1,500 packages. The ruleset was tagged (`ruleset-2026.12.9`) and a binary built from it before any of these results was read; `scripts/watch_replay.py` then ran that binary on the recorded releases. The two releases at high are gcsfs 2026.12.0, which gained a `ctypes.PyDLL` call at import, and pyopengl 4.0.0, which gained a `marshal.loads` call at import: real capability changes, and false alarms for a hijack gate. This is the only false-alarm figure for 2026.12.9 that the rules could not have been fitted to. It covers five days (9–14 December) and 167 packages, so the interval is still wide. One further recorded release (http-ece 1.2.2) could not be analysed and is not counted.
+**New releases, not looked at before the freeze.** A scheduled job (`scripts/watch.py`) records every new final release of the top 1,500 packages. The ruleset was tagged (`ruleset-2026.12.9`) and a binary built from it before any of these results was read; `scripts/watch_replay.py` then ran that binary on the recorded releases. The six releases at high are:
+
+- gcsfs 2026.12.0: a `ctypes.PyDLL` call at import.
+- pyopengl 4.0.0: `marshal.loads`, reading the package's own declaration tables.
+- huggingface-hub 2.8.0: a new `pytest11` entry point, for a plugin that hides access tokens in test reports.
+- torch 2.16.0: runs its own generated code from a cache file, and reads a function's `__builtins__` attribute.
+- ddtrace-internal 0.5.0: a new compressed archive holding one text file.
+- mlflow-skinny 3.19.0: `httpx.ASGITransport`, an in-process HTTP client inside a request handler.
+
+We read the flagged code (for torch, in its GitHub source rather than the wheel) and found nothing malicious, so all six count as false alarms for a hijack gate. None of the 801 releases had a malware advisory in OSV on 24 December 2026, so this set says nothing about detection. This is the only false-alarm figure for 2026.12.9 that the rules could not have been fitted to. It covers 9–22 December and 343 packages. Six further recorded releases could not be analysed and are not counted: http-ece 1.2.2 (no earlier wheel), audioop-lts 0.3.0 and 0.3.1 and pandera 0.37.0 (no matching wheel), and mlflow 3.19.0 and jaxlib 0.12.2 (timeout). Source matching was run only on the first 267.
 
 The same file also holds `--source-match` results from that binary. Two releases show `source.mismatch.capability` at high for a versioned `*-nspkg.pth` file; that was a bug in the experimental source comparison, fixed after the binary was built, and it is not counted above.
 
